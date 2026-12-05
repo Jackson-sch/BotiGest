@@ -248,10 +248,10 @@ export function RegistroForm({ planes = [] }: RegistroFormProps) {
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 min-w-0">
               <label className="text-xs font-medium text-[#f5f5f7]">Plan Solicitado *</label>
               <Select value={plan} onValueChange={(v) => setPlan(v)}>
-                <SelectTrigger className="rounded-xl border-white/10 bg-white/[0.03] text-[#f5f5f7]">
+                <SelectTrigger className="w-full max-w-full [&>span]:truncate rounded-xl border-white/10 bg-white/[0.03] text-[#f5f5f7]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -461,8 +461,8 @@ export function RegistroForm({ planes = [] }: RegistroFormProps) {
         </Button>
       </div>
 
-      <div className="px-7 py-3.5 bg-black/30 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[10px] text-[#86868b]">
-        <ShieldCheck className="h-3.5 w-3.5 text-[#30d158]" />
+      <div className="px-4 sm:px-7 py-3.5 bg-black/30 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[10px] text-[#86868b] text-center">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#30d158] shrink-0" />
         <span>Verificación manual por Superadministrador para proteger la plataforma</span>
       </div>
     </form>

@@ -251,7 +251,7 @@ export function CopiasSeguridadView() {
       <Card className="p-5 rounded-2xl apple-glass border border-border space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-foreground">Gestión de Copias de Seguridad</h3>
               <Badge variant="outline" className="border-emerald-500/30 text-emerald-600 bg-emerald-500/5 text-[10px] gap-1">
                 <ShieldCheck className="h-3 w-3" />
@@ -276,7 +276,7 @@ export function CopiasSeguridadView() {
               <span>{isUploading ? 'Subiendo archivo...' : 'Subir Copia Externa'}</span>
             </Button>
 
-            <div className="w-36">
+            <div className="w-full sm:w-36">
               <Select
                 value={tipoSeleccionado}
                 onValueChange={(val) => setTipoSeleccionado(val as 'sql' | 'dump')}
@@ -441,20 +441,20 @@ export function CopiasSeguridadView() {
         {/* Ventana de Terminal */}
         <div className="rounded-2xl border border-zinc-800 bg-[#0d1117] shadow-2xl overflow-hidden font-mono text-xs">
           {/* Barra Superior estilo macOS / Terminal */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[#161b22] border-b border-zinc-800/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#161b22] border-b border-zinc-800/80">
             {/* Botones de ventana (Semáforo macOS) */}
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e]/40 shadow-xs" />
-              <div className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123]/40 shadow-xs" />
-              <div className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29]/40 shadow-xs" />
-              <span className="ml-2 text-[11px] text-zinc-400 font-medium select-none">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-3 h-3 shrink-0 rounded-full bg-[#ff5f56] border border-[#e0443e]/40 shadow-xs" />
+              <div className="w-3 h-3 shrink-0 rounded-full bg-[#ffbd2e] border border-[#dea123]/40 shadow-xs" />
+              <div className="w-3 h-3 shrink-0 rounded-full bg-[#27c93f] border border-[#1aab29]/40 shadow-xs" />
+              <span className="ml-2 text-[11px] text-zinc-400 font-medium select-none min-w-0 truncate">
                 {terminalTab === 'windows' ? 'powershell.exe — botigest-backup' : 'bash — botica@server:~/backup'}
               </span>
             </div>
 
             {/* Selector de SO y Botón Copiar */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center p-0.5 bg-black/40 rounded-lg border border-zinc-800 text-[11px]">
+            <div className="flex flex-wrap items-center gap-2 max-w-full">
+              <div className="flex items-center p-0.5 bg-black/40 rounded-lg border border-zinc-800 text-[11px] max-w-full overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setTerminalTab('windows')}
@@ -630,7 +630,7 @@ export function CopiasSeguridadView() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4"
             >
               {/* Header */}
               <div className="flex items-start justify-between">
@@ -664,7 +664,7 @@ export function CopiasSeguridadView() {
                 <p className="font-medium leading-relaxed">
                   Esta acción reemplazará la información actual de la base de datos con los datos contenidos en esta copia de seguridad.
                 </p>
-                <div className="pt-1 border-t border-amber-500/20 text-[11px] font-mono space-y-0.5">
+                <div className="pt-1 border-t border-amber-500/20 text-[11px] font-mono space-y-0.5 break-all">
                   <div><strong>Archivo:</strong> {backupParaRestablecer.filename}</div>
                   <div><strong>Tamaño:</strong> {backupParaRestablecer.sizeFormatted}</div>
                   <div><strong>Fecha:</strong> {backupParaRestablecer.createdAt}</div>
@@ -694,7 +694,7 @@ export function CopiasSeguridadView() {
               </div>
 
               {/* Botones de acción */}
-              <div className="pt-2 flex items-center justify-end gap-2.5">
+              <div className="pt-2 flex flex-wrap items-center justify-end gap-2.5">
                 <Button
                   type="button"
                   variant="ghost"

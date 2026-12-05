@@ -284,13 +284,13 @@ export function ProductosTable({
         pageSizeOptions={[10, 20, 50, 100]}
         emptyMessage="No se encontraron fármacos que coincidan con la búsqueda."
         toolbarContent={
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto max-w-full min-w-0">
             {/* Filtros rápidos por condición con altura exacta h-9 sin scrollbar */}
-            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs w-full sm:w-auto max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setFilterCondicion('todas')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterCondicion === 'todas'
                     ? 'bg-primary/10 text-primary font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -301,7 +301,7 @@ export function ProductosTable({
               <button
                 type="button"
                 onClick={() => setFilterCondicion('sin_receta')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterCondicion === 'sin_receta'
                     ? 'bg-emerald-500/15 text-emerald-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -312,7 +312,7 @@ export function ProductosTable({
               <button
                 type="button"
                 onClick={() => setFilterCondicion('con_receta')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterCondicion === 'con_receta'
                     ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -323,7 +323,7 @@ export function ProductosTable({
               <button
                 type="button"
                 onClick={() => setFilterCondicion('controlados')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterCondicion === 'controlados'
                     ? 'bg-purple-500/15 text-purple-300 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -334,7 +334,7 @@ export function ProductosTable({
               <button
                 type="button"
                 onClick={() => setFilterCondicion('frio')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all gap-1 ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all gap-1 whitespace-nowrap shrink-0 ${
                   filterCondicion === 'frio'
                     ? 'bg-cyan-500/15 text-cyan-300 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'

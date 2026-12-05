@@ -14,6 +14,13 @@ export function BotiGestIcon({
   hasShadow = true,
   ...props
 }: BotiGestIconProps) {
+  const uid = React.useId().replace(/:/g, '');
+  const bgId = `bgGrad-${uid}`;
+  const specularId = `specularGlow-${uid}`;
+  const depthId = `depthGlow-${uid}`;
+  const crossId = `crossGrad-${uid}`;
+  const shadowId = `softShadow-${uid}`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -25,83 +32,61 @@ export function BotiGestIcon({
       {...props}
     >
       <defs>
-        <linearGradient id="bgGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0A84FF" />
-          <stop offset="50%" stopColor="#0066CC" />
-          <stop offset="100%" stopColor="#004399" />
+        <linearGradient id={bgId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#1A9CFF" />
+          <stop offset="52%" stopColor="#0071E3" />
+          <stop offset="100%" stopColor="#003D99" />
         </linearGradient>
 
-        <radialGradient id="specularGlowIcon" cx="25%" cy="20%" r="60%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.32" />
-          <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.06" />
+        <radialGradient id={specularId} cx="24%" cy="16%" r="65%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
+          <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.05" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
 
-        <linearGradient id="vitalityGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#30D158" />
-          <stop offset="100%" stopColor="#34C759" />
-        </linearGradient>
+        <radialGradient id={depthId} cx="85%" cy="88%" r="55%">
+          <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#003D99" stopOpacity="0" />
+        </radialGradient>
 
-        <linearGradient id="cyanAccentIcon" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#64D2FF" />
-          <stop offset="100%" stopColor="#0A84FF" />
+        <linearGradient id={crossId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#5EF29A" />
+          <stop offset="100%" stopColor="#16C45B" />
         </linearGradient>
 
         {hasShadow && (
-          <filter id="softShadowIcon" x="-10%" y="-10%" width="125%" height="125%">
-            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#001844" floodOpacity="0.35" />
+          <filter id={shadowId} x="-15%" y="-15%" width="135%" height="135%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#001B4D" floodOpacity="0.32" />
           </filter>
         )}
       </defs>
 
-      {/* Superellipse Squircle */}
-      <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGradIcon)" />
-      <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#specularGlowIcon)" />
+      {/* Base Apple-style Squircle */}
+      <rect x="16" y="16" width="480" height="480" rx="116" fill={`url(#${bgId})`} />
+      <rect x="16" y="16" width="480" height="480" rx="116" fill={`url(#${specularId})`} />
+      <rect x="16" y="16" width="480" height="480" rx="116" fill={`url(#${depthId})`} />
       <rect
-        x="25"
-        y="25"
-        width="462"
-        height="462"
-        rx="111"
-        stroke="rgba(255,255,255,0.25)"
-        strokeWidth="2"
+        x="18"
+        y="18"
+        width="476"
+        height="476"
+        rx="114"
+        stroke="rgba(255,255,255,0.24)"
+        strokeWidth="4"
       />
 
-      {/* Center Emblem: Pharmaceutical 'B' + Medical Cross Fusion */}
-      <g filter={hasShadow ? 'url(#softShadowIcon)' : undefined}>
-        {/* Vertical Medical Column */}
-        <rect x="148" y="128" width="60" height="256" rx="30" fill="#FFFFFF" />
-
-        {/* Top Loop 'B' */}
+      {/* Center Emblem: Sculpted Geometric 'B' + Pharmaceutical Cross */}
+      <g filter={hasShadow ? `url(#${shadowId})` : undefined}>
         <path
-          d="M178 128 H284 C330 128 360 156 360 196 C360 236 330 256 284 256 H178"
-          stroke="#FFFFFF"
-          strokeWidth="56"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
+          fill="#FFFFFF"
+          fillRule="evenodd"
+          d="M 146 120 H 246 C 296 120 324 148 324 186 C 324 218 304 241 278 248 C 316 256 348 282 348 322 C 348 364 316 392 260 392 H 146 C 130 392 118 380 118 364 V 148 C 118 132 130 120 146 120 Z M 182 166 H 234 C 254 166 266 178 266 195 C 266 212 254 224 234 224 H 182 Z M 182 274 H 252 C 276 274 290 288 290 309 C 290 330 276 344 252 344 H 182 Z"
         />
 
-        {/* Bottom Loop 'B' */}
-        <path
-          d="M178 256 H304 C352 256 384 286 384 328 C384 370 352 384 304 384 H178"
-          stroke="#FFFFFF"
-          strokeWidth="56"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-
-        {/* Horizontal Cross Bar */}
-        <rect x="100" y="228" width="156" height="56" rx="28" fill="#FFFFFF" />
-
-        {/* Vitality Core (Green / Cyan Core Beacon) */}
-        <circle cx="282" cy="256" r="22" fill="url(#vitalityGradIcon)" />
-        <circle cx="282" cy="256" r="14" fill="#FFFFFF" opacity="0.9" />
-
-        {/* Upper & Lower Capsule Inner Accents */}
-        <circle cx="280" cy="196" r="10" fill="url(#cyanAccentIcon)" opacity="0.85" />
-        <circle cx="294" cy="328" r="12" fill="url(#cyanAccentIcon)" opacity="0.85" />
+        {/* Pharmaceutical Cross (+) */}
+        <rect x="350" y="109" width="28" height="74" rx="14" fill={`url(#${crossId})`} />
+        <rect x="327" y="132" width="74" height="28" rx="14" fill={`url(#${crossId})`} />
+        <rect x="354" y="113" width="20" height="10" rx="5" fill="#FFFFFF" opacity="0.32" />
       </g>
     </svg>
   );

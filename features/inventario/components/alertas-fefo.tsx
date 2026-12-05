@@ -85,7 +85,7 @@ export function AlertasFefo({ alertas, onAccionLote }: AlertasFefoProps) {
             alertas.map((a) => (
               <div key={a.lote_id} className="py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-xs text-foreground">
                       {a.nombre_comercial}
                     </span>
@@ -93,7 +93,7 @@ export function AlertasFefo({ alertas, onAccionLote }: AlertasFefoProps) {
                       Vence en {a.dias_para_vencer} días
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted-foreground">
                     <span className="font-mono">Lote: {a.numero_lote}</span>
                     <span>·</span>
                     <span>Fecha límite: {a.fecha_vencimiento}</span>

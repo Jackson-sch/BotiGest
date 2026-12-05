@@ -157,7 +157,7 @@ export function TicketTermicoModal({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10 print:m-0 print:p-0 print:border-none print:shadow-none print:w-full print:max-w-none print:max-h-none print:bg-white print:overflow-visible"
+          className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10 print:m-0 print:p-0 print:border-none print:shadow-none print:w-full print:max-w-none print:max-h-none print:bg-white print:overflow-visible"
         >
           {/* Header de la ventana (oculto al imprimir) */}
           <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-sidebar/50 print:hidden">
@@ -329,14 +329,14 @@ export function TicketTermicoModal({
           </div>
 
           {/* Botones de Acción (ocultos al imprimir) */}
-          <div className="p-4 border-t border-border bg-sidebar/50 flex items-center justify-between gap-3 print:hidden">
+          <div className="p-4 border-t border-border bg-sidebar/50 flex flex-wrap items-center justify-between gap-2 print:hidden">
             <Button
               variant="outline"
               onClick={handlePrint}
               className="rounded-xl gap-2 font-medium"
             >
               <Printer className="h-4 w-4" />
-              <span>Imprimir [Ctrl+P]</span>
+              <span>Imprimir <span className="hidden sm:inline">[Ctrl+P]</span></span>
             </Button>
 
             <Button

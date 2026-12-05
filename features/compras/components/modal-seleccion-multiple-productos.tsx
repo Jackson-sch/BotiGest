@@ -165,7 +165,7 @@ export function ModalSeleccionMultipleProductos({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-4xl h-[85vh] bg-white dark:bg-[#161618] rounded-3xl border border-border shadow-2xl z-10 flex flex-col overflow-hidden"
+            className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-4xl h-[85vh] max-h-[90vh] bg-white dark:bg-[#161618] rounded-3xl border border-border shadow-2xl z-10 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between shrink-0 bg-black/[0.02] dark:bg-white/[0.02]">
@@ -268,7 +268,7 @@ export function ModalSeleccionMultipleProductos({
             )}
 
             {/* Lista de Productos con Checkbox y Cantidad */}
-            <div className="flex-1 overflow-y-auto p-3">
+            <div className="flex-1 overflow-auto p-3">
               <table className="w-full text-xs">
                 <thead className="bg-muted/40 text-muted-foreground border-b border-border sticky top-0 backdrop-blur-md">
                   <tr>
@@ -351,7 +351,7 @@ export function ModalSeleccionMultipleProductos({
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t border-border bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-between shrink-0">
+            <div className="p-4 border-t border-border bg-black/[0.02] dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-2 shrink-0">
               <Button
                 type="button"
                 variant="outline"

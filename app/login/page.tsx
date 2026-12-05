@@ -25,7 +25,7 @@ export default function LoginPage() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[radial-gradient(ellipse_50%_40%_at_50%_100%,rgba(41,151,255,0.06),transparent_70%)] pointer-events-none" />
 
       {/* ── Barra Superior Ambiental Estilo Apple ── */}
-      <header className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+      <header className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-2">
         <BotiGestLogo size="md" showTagline={true} />
 
         {/* Badges de Estado Regulatorio Oficial */}
@@ -45,7 +45,7 @@ export default function LoginPage() {
       </header>
 
       {/* ── Escenario Principal: Hero + Apple Glass Login ── */}
-      <main className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 lg:py-10 flex-1 flex items-center">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-10 flex-1 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Columna Izquierda: Tipografía Apple & Pilares Sanitarios */}
@@ -125,14 +125,14 @@ export default function LoginPage() {
       </main>
 
       {/* ── Pie de Página (Sobrio & Minimalista) ── */}
-      <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 pb-12 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#86868b] border-t border-white/[0.06]">
-        <div className="flex items-center gap-2">
+      <footer className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-12 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#86868b] border-t border-white/[0.06]">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <span>© 2026 BotiGest</span>
           <span>·</span>
           <span>Sistema de Gestión Farmacéutica</span>
         </div>
 
-        <div className="flex items-center gap-3 text-[#86868b]">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-[#86868b]">
           <span>Normativa Sanitaria Ley 29459</span>
           <span>·</span>
           <span className="font-mono text-[#a1a1a6]">Cifrado HMAC SHA-256</span>

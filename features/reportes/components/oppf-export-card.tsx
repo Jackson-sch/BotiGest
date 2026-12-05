@@ -151,11 +151,11 @@ export function OppfExportCard({ items }: OppfExportCardProps) {
       {/* Banner Informativo DIGEMID */}
       <div className="p-4 rounded-3xl bg-purple-500/10 border border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
+          <div className="h-10 w-10 shrink-0 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <h4 className="text-sm font-semibold text-foreground flex flex-wrap items-center gap-2">
               Observatorio Peruano de Productos Farmacéuticos (OPPF)
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 R.M. 040-2010/MINSA

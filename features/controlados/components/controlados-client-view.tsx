@@ -68,11 +68,11 @@ export function ControladosClientView({
   return (
     <div className="space-y-6">
       {/* Selector de Pestañas Reguladoras DIGEMID */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setSubTab('libro')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 ${
             subTab === 'libro'
               ? 'bg-white dark:bg-white/10 text-[#af52de] dark:text-[#bf5af2] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -88,7 +88,7 @@ export function ControladosClientView({
         <button
           type="button"
           onClick={() => setSubTab('temperatura')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 ${
             subTab === 'temperatura'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -106,7 +106,7 @@ export function ControladosClientView({
         <>
           {/* Saldos Permanentes de Sustancias Fiscalizadas */}
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <h2 className="text-base font-semibold tracking-apple-title text-foreground">
                 Balances Físicos Permanentes
               </h2>
@@ -120,7 +120,7 @@ export function ControladosClientView({
 
           {/* Asientos Inmutables del Libro */}
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <h2 className="text-base font-semibold tracking-apple-title text-foreground">
                 Asientos de Entradas y Salidas
               </h2>

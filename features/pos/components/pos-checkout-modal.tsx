@@ -402,7 +402,7 @@ export function PosCheckoutModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-xl bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 overflow-hidden"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-xl bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
           >
             <div className="space-y-5">
                 {/* Header del Modal */}
@@ -430,7 +430,7 @@ export function PosCheckoutModal() {
                 </div>
 
                 {/* Resumen de Monto a Pagar */}
-                <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-xs text-muted-foreground">Total de la Operación</span>
                     <div className="text-3xl font-extrabold font-mono tracking-tight text-[#0071e3] dark:text-[#2997ff]">
@@ -566,7 +566,7 @@ export function PosCheckoutModal() {
                 {/* Controles para Efectivo y Vuelto */}
                 {metodo === 'efectivo' && (
                   <div className="space-y-3 p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border">
-                    <div className="flex items-center justify-between gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1 flex-1">
                         <label className="text-xs font-medium text-foreground">Monto Recibido</label>
                         <Input
@@ -592,7 +592,7 @@ export function PosCheckoutModal() {
                           placeholder="0.00"
                         />
                       </div>
-                      <div className="space-y-1 flex-1 text-right">
+                      <div className="space-y-1 flex-1 sm:text-right">
                         <label className="text-xs font-medium text-muted-foreground">Vuelto a Entregar</label>
                         <div className="font-mono text-xl font-bold text-[#34c759] dark:text-[#30d158]">
                           {formatMoney(vuelto)}
@@ -690,7 +690,7 @@ export function PosCheckoutModal() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2.5 ml-auto">
+                    <div className="flex flex-wrap items-center justify-end gap-2.5 ml-auto w-full sm:w-auto">
                       <Button
                         variant="ghost"
                         onClick={() => setCheckoutModalOpen(false)}

@@ -151,7 +151,7 @@ export function NuevaCompraModal({ isOpen, onClose, onSuccess }: NuevaCompraModa
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-3xl bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-3xl bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-3">
@@ -298,12 +298,12 @@ export function NuevaCompraModal({ isOpen, onClose, onSuccess }: NuevaCompraModa
               </div>
 
               {/* Totales */}
-              <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex justify-between items-center text-xs">
+              <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div className="text-muted-foreground space-x-4">
                   <span>Subtotal: <strong className="font-mono text-foreground">{formatMoney(subtotal)}</strong></span>
                   <span>IGV (18%): <strong className="font-mono text-foreground">{formatMoney(igv)}</strong></span>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="text-muted-foreground mr-2">TOTAL COMPRA:</span>
                   <span className="font-mono text-lg font-bold text-[#34c759] dark:text-[#30d158]">
                     {formatMoney(total)}
@@ -311,7 +311,7 @@ export function NuevaCompraModal({ isOpen, onClose, onSuccess }: NuevaCompraModa
                 </div>
               </div>
 
-              <div className="pt-2 flex justify-end gap-2.5">
+              <div className="pt-2 flex flex-wrap justify-end gap-2.5">
                 <Button type="button" variant="ghost" onClick={onClose} className="rounded-xl">
                   Cancelar
                 </Button>

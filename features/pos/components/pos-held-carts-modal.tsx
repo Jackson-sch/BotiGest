@@ -75,10 +75,10 @@ export function PosHeldCartsModal() {
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-xl max-h-[85vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-sidebar/50">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border bg-sidebar/50">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-2xl bg-[#ff9f0a]/15 text-[#ff9f0a] flex items-center justify-center">
                 <Clock className="h-5 w-5" />
@@ -150,8 +150,8 @@ export function PosHeldCartsModal() {
                   </div>
 
                   {/* Resumen del Cliente y Comprobante */}
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border/50">
-                    <div className="flex items-center gap-1.5 truncate max-w-[280px]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground pt-1 border-t border-border/50">
+                    <div className="flex items-center gap-1.5 truncate min-w-0 flex-1">
                       <User className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">
                         {held.cliente?.nombres
@@ -159,7 +159,7 @@ export function PosHeldCartsModal() {
                           : 'Clientes Varios'}
                       </span>
                     </div>
-                    <span className="uppercase text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-black/[0.04] dark:bg-white/[0.06]">
+                    <span className="uppercase text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-black/[0.04] dark:bg-white/[0.06] shrink-0">
                       {held.tipo_comprobante}
                     </span>
                   </div>
@@ -167,11 +167,11 @@ export function PosHeldCartsModal() {
                   {/* Items resumidos */}
                   <div className="p-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] text-xs space-y-1">
                     {held.items.map((it) => (
-                      <div key={it.id} className="flex justify-between items-center text-muted-foreground">
-                        <span className="truncate max-w-[280px]">
+                      <div key={it.id} className="flex justify-between items-center gap-2 text-muted-foreground">
+                        <span className="truncate min-w-0 flex-1">
                           <strong className="text-foreground">{it.cantidad}x</strong> {it.nombre_comercial} ({it.presentacion_nombre})
                         </span>
-                        <span className="font-mono text-foreground text-[11px]">
+                        <span className="font-mono text-foreground text-[11px] shrink-0">
                           {formatMoney(it.total)}
                         </span>
                       </div>

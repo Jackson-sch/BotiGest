@@ -29,7 +29,7 @@ export function ModalNuevaForma({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
-      <div className="relative w-full max-w-sm rounded-3xl bg-white dark:bg-[#161618] border border-border p-6 shadow-2xl space-y-4">
+      <div className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-3xl bg-white dark:bg-[#161618] border border-border p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-2 border-b border-border/60">
           <h3 className="text-sm font-bold text-foreground">Nueva Forma Farmacéutica</h3>
           <button

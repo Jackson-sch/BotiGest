@@ -96,7 +96,7 @@ export function RegistroBpaView({ registros, activeSucursalId }: BPAViewProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold tracking-tight">Control de Temperatura y Humedad (BPA)</h2>
             <Badge variant="outline" className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20 text-[10px]">
               DIGEMID / BPA
@@ -133,7 +133,7 @@ export function RegistroBpaView({ registros, activeSucursalId }: BPAViewProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-md bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export function RegistroBpaView({ registros, activeSucursalId }: BPAViewProps) {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Área / Zona de Control</label>
                     <Select
@@ -220,7 +220,7 @@ export function RegistroBpaView({ registros, activeSucursalId }: BPAViewProps) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Temperatura (°C)</label>
                     <Input

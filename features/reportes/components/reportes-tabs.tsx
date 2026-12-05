@@ -46,11 +46,11 @@ export function ReportesTabs({
   return (
     <div className="space-y-6 w-full">
       {/* Tab Navigation (Oculta al imprimir) */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit overflow-x-auto print:hidden">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden print:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('oppf')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'oppf'
               ? 'bg-white dark:bg-white/10 text-purple-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -66,7 +66,7 @@ export function ReportesTabs({
         <button
           type="button"
           onClick={() => setActiveTab('balance')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'balance'
               ? 'bg-white dark:bg-white/10 text-amber-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -82,7 +82,7 @@ export function ReportesTabs({
         <button
           type="button"
           onClick={() => setActiveTab('sire')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'sire'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -98,7 +98,7 @@ export function ReportesTabs({
         <button
           type="button"
           onClick={() => setActiveTab('gerencial')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'gerencial'
               ? 'bg-white dark:bg-white/10 text-emerald-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'

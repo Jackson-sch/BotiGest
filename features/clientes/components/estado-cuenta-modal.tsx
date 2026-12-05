@@ -124,10 +124,10 @@ export function EstadoCuentaModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
           >
             {/* Header */}
-            <div className="p-6 pb-4 border-b border-border/60 bg-muted/20">
+            <div className="p-4 sm:p-6 pb-4 border-b border-border/60 bg-muted/20">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -163,7 +163,7 @@ export function EstadoCuentaModal({
                 </div>
 
                 {/* Botones de acción principales */}
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -220,7 +220,7 @@ export function EstadoCuentaModal({
             </div>
 
             {/* Tarjetas KPI de Estado de Cuenta */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-6 pb-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 sm:p-6 pb-2">
               <div className="rounded-2xl border border-border/60 bg-muted/20 p-3 shadow-xs">
                 <span className="text-[11px] font-medium text-muted-foreground uppercase flex items-center gap-1">
                   <CreditCard className="h-3 w-3" /> Línea de Crédito
@@ -263,12 +263,12 @@ export function EstadoCuentaModal({
             </div>
 
             {/* Tabs: Movimientos y Ventas */}
-            <div className="flex-1 overflow-hidden p-6 pt-2 flex flex-col">
-              <div className="flex items-center gap-2 mb-3">
+            <div className="flex-1 min-h-0 overflow-hidden p-4 sm:p-6 pt-2 flex flex-col">
+              <div className="flex items-center gap-2 mb-3 max-w-full overflow-x-auto [scrollbar-width:none]">
                 <button
                   type="button"
                   onClick={() => setActiveTab('movimientos')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                     activeTab === 'movimientos'
                       ? 'bg-primary/10 text-primary font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
@@ -280,7 +280,7 @@ export function EstadoCuentaModal({
                 <button
                   type="button"
                   onClick={() => setActiveTab('ventas')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                     activeTab === 'ventas'
                       ? 'bg-primary/10 text-primary font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'

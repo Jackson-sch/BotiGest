@@ -30,7 +30,7 @@ export function LoginForm() {
       {/* ── Tarjeta de Material Translúcido Estilo Apple (Translucent Depth) ── */}
       <div className="relative rounded-3xl border border-white/10 border-t-white/20 bg-[rgba(20,20,22,0.85)] backdrop-blur-3xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300">
         {/* Cabecera de la Marca */}
-        <div className="p-7 pb-5 text-center relative border-b border-white/[0.06]">
+        <div className="p-5 sm:p-7 pb-5 text-center relative border-b border-white/[0.06]">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#0071e3]/15 rounded-full blur-2xl pointer-events-none" />
 
           <div className="relative mx-auto mb-3.5 h-13 w-13 rounded-2xl bg-gradient-to-b from-[#0071e3] to-[#0051a8] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(0,113,227,0.35)] border border-white/20">
@@ -56,7 +56,7 @@ export function LoginForm() {
         </div>
 
         {/* Formulario Único de Acceso por DNI + PIN */}
-        <form action={formAction} className="p-7 space-y-4">
+        <form action={formAction} className="p-5 sm:p-7 space-y-4">
           {state?.error && (
             <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#ff453a]/10 border border-[#ff453a]/25 text-[#ff453a] text-xs animate-in fade-in duration-200">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -147,7 +147,7 @@ export function LoginForm() {
           </Button>
 
           {/* Registro de Nueva Botica */}
-          <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+          <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[#86868b]">¿Eres dueño de una botica?</span>
             <Link
               href="/registro"

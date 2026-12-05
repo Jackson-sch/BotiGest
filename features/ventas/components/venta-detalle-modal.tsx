@@ -49,7 +49,7 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-2xl bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-2xl bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
           >
             {/* Header del Comprobante */}
             <div className="flex items-center justify-between pb-3.5 border-b border-border">
@@ -58,7 +58,7 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-semibold text-base tracking-apple-title text-foreground">
                       {venta.tipo_comprobante.toUpperCase()} {venta.correlativo}
                     </h3>
@@ -112,7 +112,7 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
                     {venta.receta.retenida ? 'Retenida en Botica' : 'Receta Simple'}
                   </Badge>
                 </div>
-                <div className="grid grid-cols-2 gap-2 pt-1 text-muted-foreground">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-muted-foreground">
                   <div>Médico: <strong className="text-foreground">{venta.receta.medico_nombre}</strong> (CMP {venta.receta.medico_cmp})</div>
                   <div>Paciente: <strong className="text-foreground">{venta.receta.paciente_nombre}</strong></div>
                 </div>
@@ -123,7 +123,8 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
             <div className="space-y-2">
               <span className="text-xs font-semibold text-foreground">Ítems & Despacho por Lote</span>
               <div className="rounded-2xl border border-border overflow-hidden">
-                <table className="w-full text-left text-xs">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full text-left text-xs">
                   <thead className="bg-black/[0.02] dark:bg-white/[0.03] border-b border-border text-muted-foreground font-semibold">
                     <tr>
                       <th className="px-4 py-2.5">Descripción & Lote Salida</th>
@@ -162,6 +163,7 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
 

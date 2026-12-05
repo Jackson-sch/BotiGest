@@ -24,6 +24,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { formatMoney } from '@/lib/utils';
+import { useIsMobile } from '@/hooks/use-mobile';
 import {
   TrendingUp,
   BarChart3,
@@ -123,7 +124,7 @@ export function VentasTendenciaChart({ data }: { data: Ventas7DiasItem[] }) {
   }, [data]);
 
   return (
-    <Card className="lg:col-span-7 p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
+    <Card className="lg:col-span-7 min-w-0 overflow-hidden p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
       {/* Encabezado con Controles y Métricas Clave */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-border/50 gap-3">
         <div className="flex items-center gap-2.5">
@@ -276,15 +277,17 @@ export function VentasTendenciaChart({ data }: { data: Ventas7DiasItem[] }) {
  * Implementado con shadcn BarChart vertical y visualización enriquecida.
  */
 export function TopProductosChart({ data }: { data: TopProductoItem[] }) {
+  const isMobile = useIsMobile();
   const chartData = React.useMemo(() => {
+    const maxLen = isMobile ? 15 : 22;
     return data.map((d) => ({
       ...d,
-      nombreCorto: d.nombre.length > 22 ? d.nombre.slice(0, 20) + '...' : d.nombre,
+      nombreCorto: d.nombre.length > maxLen ? d.nombre.slice(0, maxLen - 2) + '...' : d.nombre,
     }));
-  }, [data]);
+  }, [data, isMobile]);
 
   return (
-    <Card className="lg:col-span-5 p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
+    <Card className="lg:col-span-5 min-w-0 overflow-hidden p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-border/50">
         <div className="flex items-center gap-2.5">
@@ -325,7 +328,7 @@ export function TopProductosChart({ data }: { data: TopProductoItem[] }) {
                 type="category"
                 tickLine={false}
                 axisLine={false}
-                width={120}
+                width={isMobile ? 92 : 120}
                 className="text-[10px] font-medium fill-foreground"
               />
 
@@ -401,7 +404,7 @@ export function InventarioSaludChart({ data }: { data: FefoResumenItem }) {
   ].filter((d) => d.valor > 0);
 
   return (
-    <Card className="lg:col-span-5 p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
+    <Card className="lg:col-span-5 min-w-0 overflow-hidden p-5 apple-glass border-border/60 flex flex-col justify-between space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-border/50">
         <div className="flex items-center gap-2.5">

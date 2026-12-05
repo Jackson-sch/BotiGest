@@ -134,7 +134,7 @@ export function KardexView({ movimientos }: KardexViewProps) {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="w-72 bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-1.5 shadow-2xl z-50"
+            className="w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-1.5 shadow-2xl z-50"
           >
             <DropdownMenuItem
               onClick={handleExportarExcel}

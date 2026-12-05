@@ -301,7 +301,7 @@ export function PlanesManager({ initialPlanes }: PlanesManagerProps) {
 
                 {/* Datos Comerciales */}
                 <div className="space-y-3">
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div className="col-span-2 space-y-1">
                       <label className="text-[11px] font-medium text-muted-foreground">
                         Nombre comercial
@@ -363,7 +363,7 @@ export function PlanesManager({ initialPlanes }: PlanesManagerProps) {
                     <span className="text-[10px] text-muted-foreground">Vacío = Ilimitado</span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div className="space-y-1">
                       <label className="text-[10px] text-muted-foreground flex items-center gap-1">
                         <Building2 className="h-3 w-3" /> Sedes
@@ -501,7 +501,7 @@ export function PlanesManager({ initialPlanes }: PlanesManagerProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={appleSprings.snappy}
-              className="relative z-10 w-full max-w-lg rounded-3xl apple-glass border border-white/10 p-6 shadow-2xl space-y-4"
+              className="relative z-10 w-full max-w-[calc(100vw-2rem)] sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl apple-glass border border-white/10 p-4 sm:p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -523,7 +523,7 @@ export function PlanesManager({ initialPlanes }: PlanesManagerProps) {
               </div>
 
               <form onSubmit={handleCrearPlan} className="space-y-3.5">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-medium">Código interno *</label>
                     <Input
@@ -563,7 +563,7 @@ export function PlanesManager({ initialPlanes }: PlanesManagerProps) {
                   />
                 </div>
 
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div className="space-y-1">
                     <label className="text-[11px] text-muted-foreground">Precio (S/)</label>
                     <Input

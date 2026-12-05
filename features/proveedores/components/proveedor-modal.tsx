@@ -179,7 +179,7 @@ export function ProveedorModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={appleSprings.snappy}
-          className="relative w-full max-w-lg rounded-3xl p-6 border border-border shadow-2xl z-10 bg-white dark:bg-[#161618] max-h-[90vh] overflow-y-auto"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 bg-white dark:bg-[#161618] max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-border/60">
@@ -210,7 +210,7 @@ export function ProveedorModal({
           <form onSubmit={handleSubmit} className="space-y-4 pt-4">
             {/* RUC + Consulta SUNAT */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground flex items-center justify-between">
+              <label className="text-xs font-semibold text-foreground flex flex-wrap items-center justify-between gap-1">
                 <span>RUC del Proveedor (SUNAT) *</span>
                 {sunatStatus?.estado && (
                   <span
@@ -224,7 +224,7 @@ export function ProveedorModal({
                   </span>
                 )}
               </label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   placeholder="20XXXXXXXXX"
                   value={formData.ruc}

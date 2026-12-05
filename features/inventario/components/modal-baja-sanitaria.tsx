@@ -114,16 +114,16 @@ export function ModalBajaSanitaria({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-lg bg-white dark:bg-[#161618] border border-rose-500/30 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg max-h-[90vh] bg-white dark:bg-[#161618] border border-rose-500/30 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col"
         >
           {/* Header */}
-          <div className="flex items-center justify-between p-5 border-b border-border/50 bg-rose-500/10">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400">
+          <div className="flex items-center justify-between gap-2 p-4 sm:p-5 border-b border-border/50 bg-rose-500/10 shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-10 w-10 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
                 <Trash2 className="h-5 w-5" />
               </div>
-              <div>
-                <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold text-foreground flex flex-wrap items-center gap-2">
                   Baja y Destrucción Sanitaria
                   <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30">
                     DIGEMID BPA
@@ -143,7 +143,7 @@ export function ModalBajaSanitaria({
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-5 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
             {/* Lote Summary Box */}
             <div className="p-3.5 rounded-xl bg-muted/40 border border-border/40 text-xs space-y-2">
               <div className="flex items-start justify-between">
@@ -190,7 +190,7 @@ export function ModalBajaSanitaria({
                 <FileWarning className="h-3.5 w-3.5 text-rose-400" />
                 Causal de Baja Sanitaria:
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {TIPOS_BAJA.map((tipo) => (
                   <button
                     key={tipo.id}
@@ -275,7 +275,7 @@ export function ModalBajaSanitaria({
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-border/40">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-border/40">
               <Button
                 type="button"
                 variant="outline"

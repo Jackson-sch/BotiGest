@@ -24,6 +24,7 @@ import { formatMoney } from '@/lib/utils';
 import { SunatBadge } from './sunat-badge';
 import type { VentaResumen } from '../types';
 import { useAuth } from '@/components/providers/auth-provider';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { exportVentasToExcel } from '@/lib/excel-export';
 import {
   DataTable,
@@ -70,6 +71,7 @@ export function VentasTable({
   onAnular,
 }: VentasTableProps) {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
   const canAnular = mounted && Boolean(user && ['administrador', 'propietario', 'director_tecnico'].includes(user.rol));
@@ -365,10 +367,10 @@ export function VentasTable({
         pageSizeOptions={[10, 20, 50, 100]}
         emptyMessage="No se encontraron comprobantes de venta con los filtros seleccionados."
         toolbarContent={
-          <div className="flex flex-col gap-2 w-full lg:w-auto">
-            <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex flex-col gap-2 w-full lg:w-auto min-w-0 max-w-full">
+            <div className="flex items-center gap-2 flex-wrap min-w-0 max-w-full">
               {/* Selector por Período de Fecha */}
-              <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] overflow-x-auto [scrollbar-width:none]">
+              <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] overflow-x-auto max-w-full [scrollbar-width:none]">
                 {[
                   { id: 'todas', label: 'Todas' },
                   { id: 'hoy', label: 'Hoy' },
@@ -401,7 +403,7 @@ export function VentasTable({
                     <button
                       type="button"
                       title="Seleccionar rango de fechas en el calendario"
-                      className={`h-7 px-2.5 flex items-center gap-1.5 justify-center text-xs font-medium rounded-lg transition-all apple-press-feedback cursor-pointer ${
+                      className={`h-7 px-2.5 flex items-center gap-1.5 justify-center text-xs font-medium rounded-lg transition-all apple-press-feedback whitespace-nowrap shrink-0 cursor-pointer ${
                         filtroPeriodo === 'personalizado'
                           ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                           : 'text-muted-foreground hover:text-foreground'
@@ -437,7 +439,7 @@ export function VentasTable({
                     </button>
                   </PopoverTrigger>
                   <PopoverContent
-                    className="w-auto p-0 rounded-2xl border border-border/80 shadow-2xl bg-popover z-50 overflow-hidden"
+                    className="w-auto max-w-[calc(100vw-1.5rem)] p-0 rounded-2xl border border-border/80 shadow-2xl bg-popover z-50 overflow-x-auto"
                     align="end"
                   >
                     <div className="p-3 border-b border-border/60 flex items-center justify-between bg-black/[0.02] dark:bg-white/[0.02]">
@@ -469,12 +471,12 @@ export function VentasTable({
                         defaultMonth={selectedDateRange?.from || new Date()}
                         selected={selectedDateRange}
                         onSelect={handleRangeSelect}
-                        numberOfMonths={2}
+                        numberOfMonths={isMobile ? 1 : 2}
                         locale={es}
                       />
                     </div>
 
-                    <div className="p-2.5 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground bg-black/[0.01] dark:bg-white/[0.01]">
+                    <div className="p-2.5 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground bg-black/[0.01] dark:bg-white/[0.01]">
                       <span className="font-mono text-[11px]">
                         {selectedDateRange?.from && selectedDateRange.to
                           ? `${format(selectedDateRange.from, 'dd/MM/yyyy')} al ${format(selectedDateRange.to, 'dd/MM/yyyy')}`
@@ -497,13 +499,13 @@ export function VentasTable({
               </div>
 
               {/* Segmented Control por Tipo de Comprobante */}
-              <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] overflow-x-auto [scrollbar-width:none]">
+              <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] overflow-x-auto max-w-full [scrollbar-width:none]">
                 {['todos', 'boleta', 'factura', 'nota_venta'].map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setFiltroTipo(t)}
-                    className={`h-7 px-3 flex items-center justify-center text-xs font-medium rounded-lg capitalize transition-all apple-press-feedback whitespace-nowrap cursor-pointer ${
+                    className={`h-7 px-3 flex items-center justify-center text-xs font-medium rounded-lg capitalize transition-all apple-press-feedback whitespace-nowrap shrink-0 cursor-pointer ${
                       filtroTipo === t
                         ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                         : 'text-muted-foreground hover:text-foreground'

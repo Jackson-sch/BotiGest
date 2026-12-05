@@ -248,15 +248,15 @@ export function ModalProductoForm({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 14 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-2xl bg-white dark:bg-[#161618] border border-border shadow-2xl rounded-3xl overflow-hidden z-10 flex flex-col max-h-[90vh]"
+          className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-2xl bg-white dark:bg-[#161618] border border-border shadow-2xl rounded-3xl overflow-hidden z-10 flex flex-col max-h-[90vh]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-border/40 bg-muted/20">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-[#0071e3]/15 border border-[#0071e3]/30 flex items-center justify-center text-[#2997ff]">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 border-b border-border/40 bg-muted/20">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-10 w-10 rounded-2xl bg-[#0071e3]/15 border border-[#0071e3]/30 flex items-center justify-center text-[#2997ff] shrink-0">
                 <Pill className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-base font-semibold text-foreground">
                   {isEditing ? 'Editar Fármaco / Producto' : 'Nuevo Fármaco en Catálogo'}
                 </h3>
@@ -275,7 +275,7 @@ export function ModalProductoForm({
           </div>
 
           {/* Form Scrollable Body */}
-          <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5 overflow-y-auto">
             {/* 1. SECCIÓN: IDENTIFICACIÓN PRINCIPAL */}
             <div className="space-y-3">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -481,7 +481,7 @@ export function ModalProductoForm({
 
             {/* 3. SECCIÓN: PRESENTACIONES Y PRECIOS AL PÚBLICO */}
             <div className="space-y-3 pt-3 border-t border-border/40">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <Layers className="h-3.5 w-3.5 text-amber-400" />

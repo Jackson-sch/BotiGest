@@ -108,15 +108,15 @@ export function ModalCajaForm({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 14 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-md bg-white dark:bg-[#161618] border border-border shadow-2xl rounded-3xl overflow-hidden z-10 flex flex-col"
+          className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md max-h-[90vh] bg-white dark:bg-[#161618] border border-border shadow-2xl rounded-3xl overflow-hidden z-10 flex flex-col"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-border/40 bg-muted/20">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border/40 bg-muted/20 shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-10 w-10 shrink-0 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <Store className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-base font-semibold text-foreground">
                   Nuevo Terminal de Caja
                 </h3>
@@ -128,14 +128,14 @@ export function ModalCajaForm({
             <button
               onClick={onClose}
               disabled={isSubmitting}
-              className="h-8 w-8 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+              className="h-8 w-8 shrink-0 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Form Body */}
-          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
             <div className="space-y-1">
               <label className="text-[11px] font-medium text-foreground flex items-center gap-1.5">
                 <Building className="h-3.5 w-3.5 text-muted-foreground" />
@@ -173,7 +173,7 @@ export function ModalCajaForm({
                 Series de Comprobantes SUNAT (4 caracteres)
               </span>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div className="space-y-1">
                   <label className="text-[10px] text-muted-foreground">Boleta</label>
                   <Input

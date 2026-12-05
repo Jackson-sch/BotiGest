@@ -15,22 +15,22 @@ export const metadata = {
 function PerfilSkeleton() {
   return (
     <div className="w-full space-y-6 pb-12 animate-pulse">
-      <div className="flex justify-between items-center">
-        <div className="space-y-2">
-          <Skeleton className="h-7 w-60 rounded-lg" />
-          <Skeleton className="h-4 w-96 rounded-lg" />
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div className="space-y-2 w-full min-w-0">
+          <Skeleton className="h-7 w-48 sm:w-60 max-w-full rounded-lg" />
+          <Skeleton className="h-4 w-full max-w-96 rounded-lg" />
         </div>
-        <Skeleton className="h-9 w-32 rounded-xl" />
+        <Skeleton className="h-9 w-32 rounded-xl shrink-0" />
       </div>
-      <Card className="p-6 rounded-2xl flex items-center justify-between apple-glass">
-        <div className="flex items-center gap-4">
-          <Skeleton className="h-16 w-16 rounded-2xl" />
-          <div className="space-y-2">
-            <Skeleton className="h-5 w-48 rounded-lg" />
-            <Skeleton className="h-4 w-64 rounded-lg" />
+      <Card className="p-4 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 apple-glass">
+        <div className="flex items-center gap-4 w-full min-w-0 flex-1">
+          <Skeleton className="h-16 w-16 rounded-2xl shrink-0" />
+          <div className="space-y-2 flex-1 min-w-0">
+            <Skeleton className="h-5 w-40 sm:w-48 max-w-full rounded-lg" />
+            <Skeleton className="h-4 w-full max-w-64 rounded-lg" />
           </div>
         </div>
-        <Skeleton className="h-8 w-32 rounded-xl" />
+        <Skeleton className="h-8 w-32 rounded-xl shrink-0" />
       </Card>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-6">

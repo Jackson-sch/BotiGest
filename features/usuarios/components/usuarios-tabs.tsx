@@ -42,11 +42,11 @@ export function UsuariosTabs({ usuarios, sucursales }: UsuariosTabsProps) {
   return (
     <div className="space-y-6 w-full">
       {/* Tabs Header */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('personal')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'personal'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -62,7 +62,7 @@ export function UsuariosTabs({ usuarios, sucursales }: UsuariosTabsProps) {
         <button
           type="button"
           onClick={() => setActiveTab('sedes')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'sedes'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'

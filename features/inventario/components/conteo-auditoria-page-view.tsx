@@ -213,7 +213,7 @@ export function ConteoAuditoriaPageView({ toma, itemsIniciales }: ConteoAuditori
             </Link>
           </Button>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                 Toma de Inventario: {toma.codigo}
               </h1>
@@ -228,7 +228,7 @@ export function ConteoAuditoriaPageView({ toma, itemsIniciales }: ConteoAuditori
                 {esCerrada ? 'Finalizado & Aplicado' : 'Conteo en Progreso'}
               </Badge>
             </div>
-            <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-3">
+            <p className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="flex items-center gap-1">
                 <Building2 className="w-3.5 h-3.5" /> {toma.sucursal_nombre}
               </span>
@@ -264,7 +264,7 @@ export function ConteoAuditoriaPageView({ toma, itemsIniciales }: ConteoAuditori
               <Barcode className="h-6 w-6" />
             </div>
             <div className="flex-1 w-full space-y-0.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold text-foreground">Registro Rápido con Pistola / Lector de Barras</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-[#0071e3]/15 text-[#0071e3] font-mono">
                   Auto +1 por escaneo
@@ -325,7 +325,7 @@ export function ConteoAuditoriaPageView({ toma, itemsIniciales }: ConteoAuditori
 
       {/* Barra de Filtros */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06]">
+        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none]">
           {[
             { id: 'todos', label: 'Todos los Lotes', badge: `${items.length}` },
             { id: 'diferencias', label: 'Con Diferencias', badge: `${totalFaltantes + totalSobrantes}` },
@@ -335,7 +335,7 @@ export function ConteoAuditoriaPageView({ toma, itemsIniciales }: ConteoAuditori
               key={tab.id}
               type="button"
               onClick={() => setFiltroEstado(tab.id as any)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                 filtroEstado === tab.id
                   ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'

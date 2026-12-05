@@ -77,9 +77,9 @@ export function MetricasGerencialesView({ metricas }: MetricasGerencialesViewPro
 
       {/* Top 5 Fármacos Más Vendidos */}
       <Card className="p-5 border-border/50 bg-sidebar/50 backdrop-blur-xl rounded-3xl space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h4 className="font-semibold text-foreground text-sm flex items-center gap-2">
+            <h4 className="font-semibold text-foreground text-sm flex flex-wrap items-center gap-2">
               Top 5 Fármacos de Mayor Rotación (Rotación A)
             </h4>
             <p className="text-xs text-muted-foreground">

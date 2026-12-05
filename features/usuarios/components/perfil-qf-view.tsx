@@ -245,7 +245,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
                 {roleConfig.label}
               </span>
             </div>
-            <p className="text-xs text-muted-foreground flex items-center gap-2">
+            <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>DNI: <strong className="font-mono text-foreground">{dni || '---'}</strong></span>
               <span>·</span>
               {isSuperAdmin ? (
@@ -293,9 +293,9 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
           {/* Card: Matrícula & Dirección Técnica */}
           {!isSuperAdmin && (
           <div className="bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-border/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border/60">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                <div className="h-8 w-8 shrink-0 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
                   <FileBadge className="h-4 w-4" />
                 </div>
                 <div>
@@ -355,7 +355,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
 
             {/* Sello Oficial Farmacéutico DIGEMID Live Preview */}
             <div className="pt-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground mb-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted-foreground mb-2.5">
                 <span className="flex items-center gap-1.5 text-foreground">
                   <ShieldCheck className="h-4 w-4 text-purple-500" />
                   <span>Sello Reglamentario Oficial (Vista Previa en Documentos)</span>
@@ -381,7 +381,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
                 <p className="text-[10px] text-muted-foreground uppercase font-medium">
                   Director Técnico · {currentUser.tenantNombre || 'Botica Farmacéutica'}
                 </p>
-                <div className="pt-2 flex items-center justify-center gap-2">
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
                   <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-semibold border border-emerald-500/20">
                     Firma Electrónica Autorizada
                   </span>
@@ -399,9 +399,9 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
 
           {/* Card: Seguridad & PIN de Acceso */}
           <div className="bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-border/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border/60">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+                <div className="h-8 w-8 shrink-0 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
                   <Lock className="h-4 w-4" />
                 </div>
                 <div>

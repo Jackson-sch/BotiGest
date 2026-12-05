@@ -1,12 +1,15 @@
 // BotiGest Service Worker - Offline Resilience & Fast POS Caching
-const CACHE_NAME = 'botigest-cache-v2';
+const CACHE_NAME = 'botigest-cache-v3';
 
 const STATIC_PRECACHE = [
   '/offline',
   '/manifest.webmanifest',
   '/icons/icon.svg',
+  '/icons/favicon-32x32.png',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
+  '/icons/icon-maskable-192x192.png',
+  '/icons/icon-maskable-512x512.png',
   '/icons/apple-touch-icon.png',
 ];
 

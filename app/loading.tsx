@@ -4,8 +4,8 @@ export default function Loading() {
   return (
     <main className="flex-1 w-full p-4 sm:p-6 space-y-6">
       <div className="space-y-2">
-        <div className="h-8 w-64 rounded-xl bg-black/10 dark:bg-white/10 animate-pulse" />
-        <div className="h-4 w-96 rounded-lg bg-black/5 dark:bg-white/5 animate-pulse" />
+        <div className="h-8 w-48 sm:w-64 max-w-full rounded-xl bg-black/10 dark:bg-white/10 animate-pulse" />
+        <div className="h-4 w-full max-w-96 rounded-lg bg-black/5 dark:bg-white/5 animate-pulse" />
       </div>
 
       {/* Metric Cards Skeleton */}

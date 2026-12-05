@@ -67,7 +67,7 @@ export function PosRecipeModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
           >
             {/* Header del Modal */}
             <div className="flex items-center justify-between pb-4 border-b border-border">
@@ -175,7 +175,7 @@ export function PosRecipeModal() {
               </div>
 
               {/* Checkbox de Receta Retenida */}
-              <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex items-center justify-between">
+              <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex items-center justify-between gap-3">
                 <div className="flex flex-col">
                   <span className="text-xs font-semibold text-foreground">
                     Retener Receta en Establecimiento

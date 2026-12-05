@@ -112,7 +112,7 @@ export function ModalAutorizacionDescuadre({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl p-6 overflow-hidden my-8"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-start justify-between pb-4 border-b border-border/50">
@@ -163,14 +163,14 @@ export function ModalAutorizacionDescuadre({
                   {formatMoney(absDiferencia)}
                 </span>
               </div>
-              <div className="mt-2 pt-2 border-t border-border/40 grid grid-cols-2 text-xs text-muted-foreground">
+              <div className="mt-2 pt-2 border-t border-border/40 grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-muted-foreground">
                 <div>
                   <span>Contado Físico: </span>
                   <span className="font-mono font-medium text-foreground">
                     {formatMoney(montoDeclarado)}
                   </span>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span>Esperado Sistema: </span>
                   <span className="font-mono font-medium text-foreground">
                     {formatMoney(montoSistema)}
@@ -211,7 +211,7 @@ export function ModalAutorizacionDescuadre({
 
             {/* Credenciales de Supervisor Autorizador */}
             <div className="p-3.5 rounded-2xl bg-sidebar border border-border/60 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                   <UserCheck className="h-4 w-4 text-primary" />
                   <span>Credenciales del Supervisor / Director Técnico</span>
@@ -254,9 +254,9 @@ export function ModalAutorizacionDescuadre({
 
               {/* Atajos Demo para evaluación si no está en sesión un supervisor */}
               {!esSupervisorLogueado ? (
-                <div className="pt-1 flex items-center justify-between text-[11px] text-muted-foreground">
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-muted-foreground">
                   <span>Supervisores autorizados:</span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -290,7 +290,7 @@ export function ModalAutorizacionDescuadre({
             ) : null}
 
             {/* Botones de Acción */}
-            <div className="pt-2 flex items-center justify-end gap-2">
+            <div className="pt-2 flex flex-wrap items-center justify-end gap-2">
               <Button
                 type="button"
                 variant="ghost"

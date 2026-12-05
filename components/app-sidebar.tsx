@@ -335,7 +335,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             {isSuperAdmin ? (
               <SidebarMenuButton size="lg" className="cursor-default hover:bg-transparent">
-                <BotiGestIcon size={32} className="rounded-lg shadow-sm" />
+                <BotiGestIcon size={32} className="drop-shadow-sm" />
                 <div className="grid flex-1 text-left text-xs leading-tight">
                   <div className="flex items-center gap-1.5">
                     <span className="truncate font-bold text-foreground tracking-tight">
@@ -357,7 +357,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   size="lg"
                   className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:p-0"
                 >
-                  <BotiGestIcon size={32} className="rounded-lg shadow-sm" />
+                  <BotiGestIcon size={32} className="drop-shadow-sm" />
                   <div className="grid flex-1 text-left text-xs leading-tight">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate font-bold text-foreground tracking-tight">

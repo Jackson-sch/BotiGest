@@ -568,7 +568,7 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
   ]);
 
   return (
-    <div className="flex-1 flex flex-col space-y-3.5 h-full">
+    <div className="flex-1 min-w-0 flex flex-col space-y-3.5 h-full">
       {/* Buscador inteligente y escáner de código de barras */}
       <div className="relative flex items-center gap-3">
         <div className="relative flex-1">
@@ -663,7 +663,7 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
 
       {/* Sub-barra: Segmented Control Con Stock / Más Vendidos / Todo el Catálogo */}
       <div className="flex items-center justify-between gap-3 text-xs flex-wrap px-0.5">
-        <div className="flex items-center gap-1 p-0.5 bg-sidebar/80 dark:bg-white/[0.04] border border-border/60 rounded-xl shadow-xs">
+        <div className="flex items-center gap-1 p-0.5 bg-sidebar/80 dark:bg-white/[0.04] border border-border/60 rounded-xl shadow-xs max-w-full overflow-x-auto [scrollbar-width:none]">
           <button
             type="button"
             onClick={() => {
@@ -671,7 +671,7 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
               setVisibleCount(PAGE_SIZE);
               setSelectedIndex(-1);
             }}
-            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer ${
+            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
               catalogTab === 'rotacion'
                 ? 'bg-background text-foreground font-semibold shadow-xs border border-border/40'
                 : 'text-muted-foreground hover:text-foreground'
@@ -687,7 +687,7 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
               setVisibleCount(PAGE_SIZE);
               setSelectedIndex(-1);
             }}
-            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer ${
+            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
               catalogTab === 'stock'
                 ? 'bg-background text-foreground font-semibold shadow-xs border border-border/40'
                 : 'text-muted-foreground hover:text-foreground'
@@ -703,7 +703,7 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
               setVisibleCount(PAGE_SIZE);
               setSelectedIndex(-1);
             }}
-            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer ${
+            className={`h-7 px-3 flex items-center gap-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
               catalogTab === 'todos'
                 ? 'bg-background text-foreground font-semibold shadow-xs border border-border/40'
                 : 'text-muted-foreground hover:text-foreground'
@@ -976,8 +976,8 @@ export function PosCatalog({ initialProducts = [] }: PosCatalogProps) {
 
                     {/* Banner de Alternativa Genérica (Ley DIGEMID) */}
                     {product.alternativa_generica && (
-                      <div className="mt-2 p-2 rounded-xl bg-[#34c759]/10 border border-[#34c759]/25 flex items-center justify-between text-xs text-[#248a3d] dark:text-[#30d158]">
-                        <div className="flex items-center gap-1.5 truncate max-w-[220px]">
+                      <div className="mt-2 p-2 rounded-xl bg-[#34c759]/10 border border-[#34c759]/25 flex items-center justify-between gap-2 text-xs text-[#248a3d] dark:text-[#30d158]">
+                        <div className="flex items-center gap-1.5 truncate min-w-0 flex-1">
                           <Sparkles className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">
                             DCI: <strong>{product.alternativa_generica.nombre_comercial}</strong> ({formatMoney(product.alternativa_generica.precio_venta)})

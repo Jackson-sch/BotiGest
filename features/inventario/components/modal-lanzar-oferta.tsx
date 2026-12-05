@@ -100,7 +100,7 @@ export function ModalLanzarOferta({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-5"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-border">
@@ -150,7 +150,7 @@ export function ModalLanzarOferta({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border/50 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-border/50 text-[11px]">
                 <div>
                   <span className="text-muted-foreground block">Lote</span>
                   <span className="font-mono font-bold text-foreground">
@@ -182,7 +182,7 @@ export function ModalLanzarOferta({
               </label>
 
               {/* Chips rápidos */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {DESCUENTOS_RAPIDOS.map((pct) => (
                   <button
                     key={pct}

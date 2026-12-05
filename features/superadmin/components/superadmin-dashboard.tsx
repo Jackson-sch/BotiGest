@@ -298,7 +298,7 @@ export function SuperadminDashboard({
 
       {/* Filtros y Buscador */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-border/60 w-full sm:w-fit overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-border/60 w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[
             { id: 'pendiente' as const, label: `Pendientes (${counts.pendientes})` },
             { id: 'aprobado' as const, label: `Activas (${counts.aprobadas})` },
@@ -311,7 +311,7 @@ export function SuperadminDashboard({
               variant="ghost"
               size="sm"
               onClick={() => setFiltro(tab.id)}
-              className={`h-8 px-3 rounded-xl text-xs whitespace-nowrap ${
+              className={`h-8 px-3 rounded-xl text-xs whitespace-nowrap shrink-0 ${
                 filtro === tab.id
                   ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -450,8 +450,8 @@ export function SuperadminDashboard({
                 </div>
 
                 {/* Controles y Acciones */}
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
+                  <div className="flex items-center gap-1 w-full sm:w-auto">
                     <Input
                       type="date"
                       title="Fecha de vencimiento del plan"
@@ -460,7 +460,7 @@ export function SuperadminDashboard({
                         setVenceDrafts((prev) => ({ ...prev, [botica.id]: e.target.value }))
                       }
                       disabled={isBusy}
-                      className="h-9 w-36 rounded-xl text-xs font-mono"
+                      className="h-9 flex-1 sm:flex-none sm:w-36 rounded-xl text-xs font-mono"
                     />
                     <Button
                       type="button"
@@ -480,7 +480,7 @@ export function SuperadminDashboard({
                     onValueChange={(val: PlanBotica) => handleCambiarPlan(botica, val)}
                     disabled={isBusy}
                   >
-                    <SelectTrigger className="w-40 h-9 rounded-xl text-xs">
+                    <SelectTrigger className="w-full sm:w-40 h-9 rounded-xl text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -579,7 +579,7 @@ export function SuperadminDashboard({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-md bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2.5">

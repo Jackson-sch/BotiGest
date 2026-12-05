@@ -85,13 +85,13 @@ export function DataTable<TData, TValue>({
   })
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4">
       {/* Barra de herramientas superior */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex flex-1 items-center gap-2">
+        <div className="flex flex-1 items-center gap-2 min-w-0">
           {/* Campo de búsqueda */}
           {searchKey ? (
-            <div className="relative w-full max-w-sm">
+            <div className="relative w-full sm:max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 placeholder={searchPlaceholder}
@@ -103,7 +103,7 @@ export function DataTable<TData, TValue>({
               />
             </div>
           ) : (
-            <div className="relative w-full max-w-sm">
+            <div className="relative w-full sm:max-w-sm">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 placeholder={searchPlaceholder}
@@ -116,7 +116,7 @@ export function DataTable<TData, TValue>({
         </div>
 
         {/* Acciones personalizadas + Selector de columnas */}
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto min-w-0 max-w-full">
           {toolbarContent}
           <DataTableViewOptions table={table} />
         </div>

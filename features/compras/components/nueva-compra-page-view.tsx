@@ -557,7 +557,7 @@ export function NuevaCompraPageView({
       {/* Grid Principal: Formulario Master/Detail y Sidebar de Totales */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna Izquierda (8 cols): Cabecera + Adición de Lotes + Tabla */}
-        <div className="lg:col-span-8 space-y-6">
+        <div className="lg:col-span-8 min-w-0 space-y-6">
           {/* Tarjeta 1: Cabecera del Comprobante */}
           <Card className="p-5 apple-glass rounded-2xl space-y-4 border border-border">
             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -650,7 +650,7 @@ export function NuevaCompraPageView({
               </div>
 
               {/* Observación / Almacén */}
-              <div className="sm:col-span-3 space-y-1.5">
+              <div className="sm:col-span-2 lg:col-span-3 space-y-1.5">
                 <label className="text-xs font-medium text-foreground">
                   Observaciones de Recepción / Precinto de Seguridad
                 </label>
@@ -923,7 +923,7 @@ export function NuevaCompraPageView({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 justify-end">
+                    <div className="flex flex-wrap items-center gap-3 justify-end">
                       <span className="text-xs text-muted-foreground">
                         Subtotal Renglón:{' '}
                         <strong className="font-mono text-sm text-foreground">
@@ -947,7 +947,7 @@ export function NuevaCompraPageView({
 
           {/* Tarjeta 3: Tabla Detalle de Ítems de la Factura */}
           <Card className="p-0 apple-glass rounded-2xl overflow-hidden border border-border">
-            <div className="p-4 border-b border-border/40 flex items-center justify-between">
+            <div className="p-4 border-b border-border/40 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <PackageCheck className="h-4 w-4 text-emerald-500" />
                 <h3 className="font-semibold text-sm text-foreground">
@@ -1166,7 +1166,7 @@ export function NuevaCompraPageView({
         </div>
 
         {/* Columna Derecha (4 cols): Resumen Contable & Botones de Acción */}
-        <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
+        <div className="lg:col-span-4 min-w-0 space-y-6 lg:sticky lg:top-6">
           {/* Card Resumen de Liquidación */}
           <Card className="p-5 apple-glass rounded-2xl space-y-4 border border-border shadow-lg">
             <div className="flex items-center justify-between pb-3 border-b border-border">

@@ -87,7 +87,7 @@ export function CajaClientView({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {turnoActivo ? (
               <>
                 <Button
@@ -193,7 +193,7 @@ export function CajaClientView({
         {turnoActivo && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <Card className="p-6 lg:col-span-1 space-y-4 apple-glass">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <Store className="h-5 w-5 text-[#0071e3]" />
                 <h3 className="text-base font-semibold tracking-apple-title text-foreground">
                   Información del Turno
@@ -226,9 +226,9 @@ export function CajaClientView({
               </div>
             </Card>
 
-            <Card className="p-6 lg:col-span-2 space-y-4 apple-glass">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+            <Card className="p-4 sm:p-6 lg:col-span-2 space-y-4 apple-glass">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                   <Receipt className="h-5 w-5 text-[#34c759]" />
                   <h3 className="text-base font-semibold tracking-apple-title text-foreground">
                     Movimientos de Efectivo en Turno
@@ -301,7 +301,7 @@ export function CajaClientView({
 
         {/* Historial de Turnos Anteriores */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <History className="h-5 w-5 text-muted-foreground" />
             <h2 className="text-xl font-semibold tracking-apple-title text-foreground">
               Historial de Turnos de Caja

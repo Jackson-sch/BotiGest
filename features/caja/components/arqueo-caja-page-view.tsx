@@ -243,7 +243,7 @@ export function ArqueoCajaPageView({ turno, userName }: ArqueoCajaPageViewProps)
     <div className="flex-1 w-full p-4 sm:p-6 space-y-6">
       {/* Barra Superior de Navegación (Oculta al imprimir) */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-border print:hidden">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 min-w-0">
           <Button
             type="button"
             variant="ghost"
@@ -252,14 +252,14 @@ export function ArqueoCajaPageView({ turno, userName }: ArqueoCajaPageViewProps)
               router.push('/caja');
               router.refresh();
             }}
-            className="rounded-xl gap-2 text-xs apple-press-feedback"
+            className="rounded-xl gap-2 text-xs apple-press-feedback shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Volver a Caja</span>
           </Button>
           <div className="h-4 w-[1px] bg-border hidden sm:block" />
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl sm:text-2xl font-bold tracking-apple-display text-foreground">
                 Arqueo Ciego & Cierre de Turno
               </h1>
@@ -274,7 +274,7 @@ export function ArqueoCajaPageView({ turno, userName }: ArqueoCajaPageViewProps)
         </div>
 
         {/* Datos Rápidos del Turno */}
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground max-w-full">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-border">
             <Store className="h-3.5 w-3.5 text-foreground" />
             <span className="font-medium text-foreground">{turno.caja_nombre}</span>
@@ -573,8 +573,8 @@ export function ArqueoCajaPageView({ turno, userName }: ArqueoCajaPageViewProps)
           {/* COLUMNA IZQUIERDA (8 COLUMNAS): TABLA DE BILLETES Y MONEDAS */}
           <div className="lg:col-span-8 space-y-6">
             {/* Sección Billetes Peruanos */}
-            <Card className="p-5 apple-glass border border-border rounded-3xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
+            <Card className="p-4 sm:p-5 apple-glass border border-border rounded-3xl space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-xl bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
                     <Banknote className="h-5 w-5" />
@@ -678,8 +678,8 @@ export function ArqueoCajaPageView({ turno, userName }: ArqueoCajaPageViewProps)
             </Card>
 
             {/* Sección Monedas Peruanas */}
-            <Card className="p-5 apple-glass border border-border rounded-3xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border">
+            <Card className="p-4 sm:p-5 apple-glass border border-border rounded-3xl space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-xl bg-[#af52de]/10 text-[#af52de] flex items-center justify-center">
                     <Coins className="h-5 w-5" />

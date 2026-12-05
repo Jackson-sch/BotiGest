@@ -239,9 +239,9 @@ export function PosCart({ hasActiveTurn = true, maxDescuentoCajeroPct = 10 }: Po
   ]);
 
   return (
-    <div className="w-full lg:w-96 flex flex-col h-full apple-glass-sheet rounded-3xl p-5 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
+    <div className="w-full lg:w-96 min-w-0 flex flex-col h-full apple-glass-sheet rounded-3xl p-4 sm:p-5 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
       {/* Header del Carrito */}
-      <div className="flex items-center justify-between pb-3.5 border-b border-border">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="h-8 w-8 rounded-xl bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
             <ShoppingCart className="h-4 w-4" />
@@ -400,13 +400,13 @@ export function PosCart({ hasActiveTurn = true, maxDescuentoCajeroPct = 10 }: Po
               </div>
 
               {/* Selector de Presentación y Controles de Cantidad */}
-              <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 {/* Selector de Presentación */}
                 <Select
                   value={item.presentacion_id}
                   onValueChange={(val) => updatePresentacion(item.id, val)}
                 >
-                  <SelectTrigger className="h-7 text-xs py-0.5 px-2 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] border border-border/40 font-medium text-foreground max-w-[170px]">
+                  <SelectTrigger className="h-7 text-xs py-0.5 px-2 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] border border-border/40 font-medium text-foreground min-w-0 flex-1 max-w-[140px] sm:max-w-[170px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -448,8 +448,8 @@ export function PosCart({ hasActiveTurn = true, maxDescuentoCajeroPct = 10 }: Po
 
               {/* Sugerencia de Genérico DCI (DIGEMID) */}
               {item.alternativa_generica && (
-                <div className="p-2 rounded-xl bg-[#34c759]/10 border border-[#34c759]/25 flex items-center justify-between text-[11px] text-[#248a3d] dark:text-[#30d158]">
-                  <div className="flex items-center gap-1.5 truncate max-w-[210px]">
+                <div className="p-2 rounded-xl bg-[#34c759]/10 border border-[#34c759]/25 flex items-center justify-between gap-2 text-[11px] text-[#248a3d] dark:text-[#30d158]">
+                  <div className="flex items-center gap-1.5 truncate min-w-0 flex-1">
                     <Sparkles className="h-3.5 w-3.5 shrink-0" />
                     <span className="truncate">
                       DCI: {item.alternativa_generica.nombre_comercial} (S/ {item.alternativa_generica.precio_venta.toFixed(2)})
@@ -488,7 +488,7 @@ export function PosCart({ hasActiveTurn = true, maxDescuentoCajeroPct = 10 }: Po
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[0, 5, 10, ...(effectiveMaxPct >= 15 ? [15] : [])].map((pct) => (
                 <Button
                   key={pct}

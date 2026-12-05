@@ -356,13 +356,13 @@ export function SireSunatCard({ ventas, compras }: SireSunatCardProps) {
   return (
     <div className="space-y-4">
       {/* Selector RVIE (Ventas) vs RCE (Compras) */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={() => setSubTab('rvie')}
-          className={`h-8 px-3.5 rounded-xl text-xs gap-2 ${
+          className={`h-8 px-3.5 rounded-xl text-xs gap-2 whitespace-nowrap shrink-0 ${
             subTab === 'rvie'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -377,7 +377,7 @@ export function SireSunatCard({ ventas, compras }: SireSunatCardProps) {
           variant="ghost"
           size="sm"
           onClick={() => setSubTab('rce')}
-          className={`h-8 px-3.5 rounded-xl text-xs gap-2 ${
+          className={`h-8 px-3.5 rounded-xl text-xs gap-2 whitespace-nowrap shrink-0 ${
             subTab === 'rce'
               ? 'bg-white dark:bg-white/10 text-emerald-500 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -392,11 +392,11 @@ export function SireSunatCard({ ventas, compras }: SireSunatCardProps) {
       {subTab === 'rvie' ? (
         <div className="p-4 rounded-3xl bg-blue-500/10 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-300">
+            <div className="h-10 w-10 shrink-0 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-300">
               <Receipt className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <h4 className="text-sm font-semibold text-foreground flex flex-wrap items-center gap-2">
                 SUNAT · Registro de Ventas e Ingresos Electrónicos (SIRE)
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   R.S. 112-2021 / RVIE 14.1
@@ -428,11 +428,11 @@ export function SireSunatCard({ ventas, compras }: SireSunatCardProps) {
       ) : (
         <div className="p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="h-10 w-10 shrink-0 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
               <ShoppingBag className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <h4 className="text-sm font-semibold text-foreground flex flex-wrap items-center gap-2">
                 SUNAT · Registro de Compras Electrónicas (SIRE)
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                   R.S. 112-2021 / RCE 8.1

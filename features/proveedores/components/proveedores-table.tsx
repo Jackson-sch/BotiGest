@@ -272,13 +272,13 @@ export function ProveedoresTable({
         pageSizeOptions={[10, 20, 50, 100]}
         emptyMessage="No se encontraron proveedores o droguerías registradas."
         toolbarContent={
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto max-w-full min-w-0">
             {/* Segmented Control por Estado */}
-            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs w-full sm:w-auto max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setFilterEstado('todos')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'todos'
                     ? 'bg-primary/10 text-primary font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -289,7 +289,7 @@ export function ProveedoresTable({
               <button
                 type="button"
                 onClick={() => setFilterEstado('activos')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'activos'
                     ? 'bg-emerald-500/15 text-emerald-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -300,7 +300,7 @@ export function ProveedoresTable({
               <button
                 type="button"
                 onClick={() => setFilterEstado('inactivos')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'inactivos'
                     ? 'bg-rose-500/15 text-rose-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'

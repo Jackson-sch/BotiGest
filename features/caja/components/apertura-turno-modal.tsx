@@ -79,7 +79,7 @@ export function AperturaTurnoModal({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-md rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl p-6 overflow-hidden"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between pb-4 border-b border-border">
             <div className="flex items-center gap-2">

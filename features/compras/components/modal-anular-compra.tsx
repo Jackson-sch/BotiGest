@@ -90,7 +90,7 @@ export function ModalAnularCompra({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-border">
@@ -180,7 +180,7 @@ export function ModalAnularCompra({
             </div>
 
             {/* Acciones */}
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
               <Button
                 type="button"
                 variant="outline"

@@ -335,13 +335,13 @@ export function ClientesTable({
         pageSizeOptions={[10, 20, 50, 100]}
         emptyMessage="No se encontraron clientes registrados con el criterio de búsqueda."
         toolbarContent={
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto min-w-0 max-w-full">
             {/* Segmented Control por tipo de cuenta */}
-            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-1 p-0.5 h-9 bg-sidebar/80 border border-border/50 rounded-xl text-xs max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => setFilterEstado('todos')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'todos'
                     ? 'bg-primary/10 text-primary font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -352,7 +352,7 @@ export function ClientesTable({
               <button
                 type="button"
                 onClick={() => setFilterEstado('con_credito')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'con_credito'
                     ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -363,7 +363,7 @@ export function ClientesTable({
               <button
                 type="button"
                 onClick={() => setFilterEstado('con_deuda')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'con_deuda'
                     ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -374,7 +374,7 @@ export function ClientesTable({
               <button
                 type="button"
                 onClick={() => setFilterEstado('inactivos')}
-                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all ${
+                className={`h-7 px-3 flex items-center justify-center rounded-lg transition-all whitespace-nowrap shrink-0 ${
                   filterEstado === 'inactivos'
                     ? 'bg-muted text-foreground font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'

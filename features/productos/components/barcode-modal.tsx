@@ -130,14 +130,14 @@ export function BarcodeModal({ isOpen, onClose, producto }: BarcodeModalProps) {
         }
       `}</style>
 
-      <div className="relative w-full max-w-3xl max-h-[92vh] bg-white dark:bg-[#161618] border border-border/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+      <div className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-3xl max-h-[92vh] bg-white dark:bg-[#161618] border border-border/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-border/60 flex items-center justify-between bg-slate-50 dark:bg-[#1a1a1d]">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+        <div className="px-4 sm:px-6 py-4 border-b border-border/60 flex items-center justify-between gap-2 bg-slate-50 dark:bg-[#1a1a1d]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
               <BarcodeIcon className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <span>Imprimir Etiquetas de Código de Barras</span>
               </h2>
@@ -250,7 +250,7 @@ export function BarcodeModal({ isOpen, onClose, producto }: BarcodeModalProps) {
 
           {/* Vista Previa de las Etiquetas */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-muted-foreground">
               <span className="font-semibold text-foreground flex items-center gap-1.5">
                 <Eye className="h-3.5 w-3.5 text-primary" />
                 <span>Vista Previa de Etiquetas ({presentacionesAImprimir.length * cantidadCopias} en total)</span>
@@ -271,7 +271,7 @@ export function BarcodeModal({ isOpen, onClose, producto }: BarcodeModalProps) {
                 return copies.map((idx) => (
                   <div
                     key={`${pr.id || pr.nombre}-${idx}`}
-                    className="barcode-label-card w-[220px] bg-white text-black p-3 rounded-xl border border-slate-300 shadow-sm flex flex-col items-center justify-between text-center select-none"
+                    className="barcode-label-card w-full max-w-[220px] bg-white text-black p-3 rounded-xl border border-slate-300 shadow-sm flex flex-col items-center justify-between text-center select-none"
                     style={{ minHeight: '135px' }}
                   >
                     {/* Encabezado de la etiqueta */}
@@ -319,14 +319,14 @@ export function BarcodeModal({ isOpen, onClose, producto }: BarcodeModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-border/60 bg-slate-50 dark:bg-[#1a1a1d] flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-border/60 bg-slate-50 dark:bg-[#1a1a1d] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="text-xs text-muted-foreground">
             Total:{' '}
             <strong className="text-foreground">
               {presentacionesAImprimir.length * cantidadCopias} etiqueta(s)
             </strong>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" size="sm" onClick={onClose} className="rounded-xl text-xs">
               Cerrar
             </Button>

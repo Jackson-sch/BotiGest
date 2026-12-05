@@ -112,7 +112,7 @@ export function ModalAbono({ cliente, open, onOpenChange, onSuccess }: ModalAbon
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-md flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-[#161618] border border-border shadow-2xl overflow-hidden z-10"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-sidebar/50">
@@ -139,7 +139,7 @@ export function ModalAbono({ cliente, open, onOpenChange, onSuccess }: ModalAbon
             </Button>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-5 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
             {/* Resumen de Deuda Actual */}
             <div className="p-3.5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.04] border border-border/60 flex items-center justify-between">
               <div>
@@ -157,7 +157,7 @@ export function ModalAbono({ cliente, open, onOpenChange, onSuccess }: ModalAbon
 
             {/* Input de Monto */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label htmlFor="monto-abono" className="text-xs font-semibold text-foreground">
                   Monto a Abonar (S/.) *
                 </label>
@@ -211,7 +211,7 @@ export function ModalAbono({ cliente, open, onOpenChange, onSuccess }: ModalAbon
               <label className="text-xs font-semibold text-foreground">
                 Medio de Cobro en Botica *
               </label>
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                 {(['efectivo', 'yape', 'plin', 'transferencia', 'tarjeta'] as const).map((m) => (
                   <button
                     key={m}
@@ -268,7 +268,7 @@ export function ModalAbono({ cliente, open, onOpenChange, onSuccess }: ModalAbon
             </div>
 
             {/* Footer Buttons */}
-            <div className="pt-2 flex items-center justify-end gap-2.5">
+            <div className="pt-2 flex flex-wrap items-center justify-end gap-2.5">
               <Button
                 type="button"
                 variant="ghost"

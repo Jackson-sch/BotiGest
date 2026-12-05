@@ -398,7 +398,7 @@ export function SunatConfigView({ config }: SunatConfigViewProps) {
               <FileKey2 className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <h3 className="text-base font-semibold text-foreground flex flex-wrap items-center gap-2">
                 Certificado Digital Tributario (CDT)
                 {cdtConfigured ? (
                   <Badge className="bg-emerald-500/15 text-emerald-500 border-emerald-500/30 text-[10px]">
@@ -472,7 +472,7 @@ export function SunatConfigView({ config }: SunatConfigViewProps) {
             <label className="text-xs font-semibold text-foreground">
               Contraseña del Certificado Digital
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1">
                 <Input
                   type={showCdtPass ? 'text' : 'password'}
@@ -558,7 +558,7 @@ export function SunatConfigView({ config }: SunatConfigViewProps) {
               </span>
             </div>
 
-            <div className="pl-6 space-y-0.5 font-mono text-[11px] opacity-90">
+            <div className="pl-4 sm:pl-6 space-y-0.5 font-mono text-[11px] opacity-90 break-all">
               <p>Endpoint: {health.endpoint || 'https://sunat-billing-api.vercel.app/api/v1/health'}</p>
               {typeof health.latencyMs === 'number' && (
                 <p>Latencia de respuesta: {health.latencyMs} ms · Modo API: {health.mode || 'BETA'}</p>

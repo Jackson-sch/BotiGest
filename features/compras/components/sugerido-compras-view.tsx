@@ -146,7 +146,7 @@ export function SugeridoComprasView({ sugeridos }: SugeridoComprasViewProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold tracking-tight">Sugerido Automático de Compras</h2>
             <Badge variant="outline" className="bg-[#0071e3]/10 text-[#0071e3] border-[#0071e3]/20 flex items-center gap-1 text-[10px]">
               <Sparkles className="w-3 h-3" /> Basado en Rotación 30d
@@ -157,7 +157,7 @@ export function SugeridoComprasView({ sugeridos }: SugeridoComprasViewProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {seleccionadosCount > 0 ? (
             <Button
               size="sm"
@@ -208,7 +208,7 @@ export function SugeridoComprasView({ sugeridos }: SugeridoComprasViewProps) {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             {laboratoriosSeleccionados.slice(0, 2).map((l) => (
               <Button
                 key={l.nombre}

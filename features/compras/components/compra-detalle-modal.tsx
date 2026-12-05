@@ -46,7 +46,7 @@ export function CompraDetalleModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-2xl bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-2xl bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-border">
@@ -55,7 +55,7 @@ export function CompraDetalleModal({
                   <Truck className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-semibold text-base tracking-apple-title text-foreground">
                       {compra.tipo_documento.toUpperCase()} {compra.serie_numero}
                     </h3>
@@ -104,7 +104,8 @@ export function CompraDetalleModal({
             <div className="space-y-2">
               <span className="text-xs font-semibold text-foreground">Ítems & Lotes Recibidos</span>
               <div className="rounded-2xl border border-border overflow-hidden">
-                <table className="w-full text-left text-xs">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full text-left text-xs">
                   <thead className="bg-black/[0.02] dark:bg-white/[0.03] border-b border-border text-muted-foreground font-semibold">
                     <tr>
                       <th className="px-4 py-2.5">Producto & Presentación</th>
@@ -139,11 +140,12 @@ export function CompraDetalleModal({
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
 
             {/* Totales */}
-            <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex justify-between items-center text-xs">
+            <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <div className="text-muted-foreground space-x-3">
                 <span>Subtotal: <strong className="font-mono text-foreground">{formatMoney(compra.subtotal)}</strong></span>
                 <span>IGV: <strong className="font-mono text-foreground">{formatMoney(compra.igv)}</strong></span>
@@ -164,7 +166,7 @@ export function CompraDetalleModal({
               </div>
             )}
 
-            <div className="pt-2 flex items-center justify-between gap-2.5">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-2.5">
               {compra.estado !== 'anulada' && onAnular ? (
                 <Button
                   variant="outline"
@@ -181,7 +183,7 @@ export function CompraDetalleModal({
                 <div />
               )}
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button variant="ghost" onClick={onClose} className="rounded-xl text-xs h-9">
                   Cerrar
                 </Button>

@@ -239,7 +239,7 @@ export function TrasladosView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-md bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2">
@@ -274,7 +274,7 @@ export function TrasladosView({
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Sede Origen (Despacho)</label>
                     <Select
@@ -354,7 +354,7 @@ export function TrasladosView({
                   </Select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-foreground">Cantidad a Enviar</label>
                     <Input
@@ -423,7 +423,7 @@ export function TrasladosView({
             <Card key={t.id} className="p-4 transition-all hover:shadow-xs apple-glass">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono font-bold text-sm text-[#0071e3] dark:text-[#2997ff]">
                       {t.numero_guia || 'SIN GUÍA'}
                     </span>
@@ -431,7 +431,7 @@ export function TrasladosView({
                     <span className="text-xs text-muted-foreground">· {t.fecha_solicitud}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="font-medium text-foreground flex items-center gap-1">
                       <Building2 className="w-3.5 h-3.5 text-muted-foreground" />
                       {t.origen_nombre}

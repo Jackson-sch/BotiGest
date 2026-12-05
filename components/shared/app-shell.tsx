@@ -146,15 +146,15 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider defaultOpen={pathname !== '/pos'}>
       <AppSidebar />
-      <SidebarInset className="border border-sidebar-border/70 shadow-sm overflow-hidden print:border-none print:shadow-none print:m-0 print:p-0">
+      <SidebarInset className="min-w-0 border border-sidebar-border/70 shadow-sm overflow-hidden print:border-none print:shadow-none print:m-0 print:p-0">
         {/* Top Header inside the Inset canvas (Oculto al imprimir) */}
-        <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border/60 px-4 transition-[width,height] ease-linear print:hidden">
-          <div className="flex items-center gap-2">
-            <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
-            <Separator orientation="vertical" className="mr-2 h-4 bg-sidebar-border" />
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem className="hidden sm:block">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border/60 px-3 sm:px-4 transition-[width,height] ease-linear print:hidden">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <SidebarTrigger className="-ml-1 shrink-0 text-muted-foreground hover:text-foreground" />
+            <Separator orientation="vertical" className="mr-1 sm:mr-2 h-4 bg-sidebar-border shrink-0" />
+            <Breadcrumb className="min-w-0">
+              <BreadcrumbList className="min-w-0 flex-nowrap">
+                <BreadcrumbItem className="hidden sm:block shrink-0">
                   <BreadcrumbLink
                     href={isSuperAdmin ? '/superadmin' : '/'}
                     className="text-xs text-muted-foreground hover:text-foreground font-medium"
@@ -162,9 +162,9 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
                     {currentRoute.category}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className="hidden sm:block text-muted-foreground/40" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-xs font-semibold text-foreground tracking-tight">
+                <BreadcrumbSeparator className="hidden sm:block text-muted-foreground/40 shrink-0" />
+                <BreadcrumbItem className="min-w-0">
+                  <BreadcrumbPage className="text-xs font-semibold text-foreground tracking-tight truncate max-w-[170px] sm:max-w-none">
                     {currentRoute.title}
                   </BreadcrumbPage>
                 </BreadcrumbItem>
@@ -173,7 +173,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Quick Search & Actions */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {isSuperAdmin ? (
               <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#0071e3]/12 text-[#2997ff] border border-[#0071e3]/25">
                 Consola SaaS Multi-Botica

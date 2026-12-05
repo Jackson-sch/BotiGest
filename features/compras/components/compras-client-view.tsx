@@ -190,11 +190,11 @@ export function ComprasClientView({
         </div>
 
         {/* Sub-Tabs de Navegación Compras */}
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit">
+        <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none]">
           <button
             type="button"
             onClick={() => setSubTab('historial')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 ${
               subTab === 'historial'
                 ? 'bg-white dark:bg-white/10 text-[#34c759] dark:text-[#30d158] font-semibold shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'
@@ -210,7 +210,7 @@ export function ComprasClientView({
           <button
             type="button"
             onClick={() => setSubTab('sugerido')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 ${
               subTab === 'sugerido'
                 ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'

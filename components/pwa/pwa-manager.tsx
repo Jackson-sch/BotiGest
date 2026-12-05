@@ -134,7 +134,7 @@ export function PwaManager() {
           aria-label="Instalación de aplicación BotiGest"
           className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 z-50 sm:max-w-sm p-4 rounded-3xl apple-glass border border-white/[0.12] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 flex items-center gap-3.5"
         >
-          <BotiGestIcon size={40} className="shadow-md" />
+          <BotiGestIcon size={42} className="drop-shadow-md" />
           <div className="flex-1 min-w-0">
             <h2 className="text-xs font-semibold text-foreground tracking-tight">
               Instalar BotiGest
@@ -171,7 +171,7 @@ export function PwaManager() {
           aria-label="Instalar BotiGest en iPhone o iPad"
           className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 z-50 sm:max-w-sm p-4 rounded-3xl apple-glass border border-white/[0.12] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 flex items-center gap-3.5"
         >
-          <BotiGestIcon size={40} className="shadow-md" />
+          <BotiGestIcon size={42} className="drop-shadow-md" />
           <div className="flex-1 min-w-0">
             <h2 className="text-xs font-semibold text-foreground tracking-tight">
               Instalar BotiGest en iOS

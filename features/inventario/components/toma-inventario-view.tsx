@@ -232,7 +232,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-md bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2">
@@ -320,16 +320,16 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
               transition={appleSprings.sheet}
-              className="relative w-full max-w-5xl h-[88vh] bg-white dark:bg-[#161618] rounded-3xl border border-border shadow-2xl z-10 flex flex-col overflow-hidden"
+              className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-5xl h-[88vh] max-h-[90vh] bg-white dark:bg-[#161618] rounded-3xl border border-border shadow-2xl z-10 flex flex-col overflow-hidden"
             >
               {/* Header Hoja de Conteo */}
-              <div className="p-5 border-b border-border/80 flex items-center justify-between shrink-0 bg-black/[0.02] dark:bg-white/[0.02]">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+              <div className="p-4 sm:p-5 border-b border-border/80 flex items-center justify-between gap-2 shrink-0 bg-black/[0.02] dark:bg-white/[0.02]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="h-10 w-10 rounded-2xl bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
                     <ClipboardCheck className="w-5 h-5" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-bold text-base tracking-apple-title text-foreground">
                         Hoja de Conteo Físico: {tomaActiva.codigo}
                       </h3>
@@ -354,7 +354,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
 
               {/* Barra de métricas y buscador */}
               <div className="p-4 border-b border-border/60 bg-muted/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/30 text-xs">
                     Coincidentes: {totalCoincidentes}
                   </Badge>
@@ -378,7 +378,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
               </div>
 
               {/* Tabla de conteo con inputs interactivos */}
-              <div className="flex-1 overflow-y-auto p-4">
+              <div className="flex-1 overflow-auto p-3 sm:p-4">
                 {cargandoItems ? (
                   <div className="h-full flex items-center justify-center text-xs text-muted-foreground">
                     Cargando lotes para conteo...
@@ -486,7 +486,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
               </div>
 
               {/* Footer con botón de consolidación */}
-              <div className="p-4 border-t border-border/80 bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-between shrink-0">
+              <div className="p-4 border-t border-border/80 bg-black/[0.02] dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
                 <Button
                   type="button"
                   variant="outline"
@@ -527,7 +527,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
             <Card key={t.id} className="p-4 transition-all hover:shadow-xs apple-glass">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono font-bold text-sm text-[#0071e3] dark:text-[#2997ff]">
                       {t.codigo}
                     </span>
@@ -543,7 +543,7 @@ export function TomaInventarioView({ tomas, activeSucursalId }: TomaInventarioVi
                     <span className="text-xs text-muted-foreground">· Inicio: {t.fecha_inicio}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="font-medium text-foreground flex items-center gap-1">
                       <Building2 className="w-3.5 h-3.5 text-muted-foreground" />
                       {t.sucursal_nombre}

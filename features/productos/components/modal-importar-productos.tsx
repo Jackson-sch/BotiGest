@@ -171,14 +171,14 @@ export function ModalImportarProductos({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-white dark:bg-[#161618] border border-border/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+      <div className="relative w-full max-w-[calc(100vw-1.5rem)] sm:max-w-4xl max-h-[92vh] bg-white dark:bg-[#161618] border border-border/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-border/60 flex items-center justify-between bg-slate-50 dark:bg-[#1a1a1d]">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+        <div className="px-4 sm:px-6 py-4 border-b border-border/60 flex items-center justify-between gap-2 bg-slate-50 dark:bg-[#1a1a1d]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-base font-bold text-foreground">
                 Importador Masivo de Medicamentos
               </h2>
@@ -198,7 +198,7 @@ export function ModalImportarProductos({
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
           {/* Si ya se completó la importación con éxito */}
           {resultado ? (
             <div className="space-y-5 py-4">
@@ -318,13 +318,13 @@ export function ModalImportarProductos({
                     </p>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1c1c1f] border border-border/70 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1c1c1f] border border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
                         <FileCheck2 className="h-5 w-5" />
                       </div>
-                      <div>
-                        <span className="text-xs font-bold text-foreground block">
+                      <div className="min-w-0">
+                        <span className="text-xs font-bold text-foreground block truncate">
                           {file.name}
                         </span>
                         <span className="text-[11px] text-muted-foreground">
@@ -373,11 +373,11 @@ export function ModalImportarProductos({
                     </div>
 
                     {/* Filtros de la tabla previa */}
-                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#1f1f23] p-0.5 rounded-lg border border-border/50 text-xs">
+                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#1f1f23] p-0.5 rounded-lg border border-border/50 text-xs max-w-full overflow-x-auto [scrollbar-width:none]">
                       <button
                         type="button"
                         onClick={() => setFiltroVista('todos')}
-                        className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] transition-colors whitespace-nowrap shrink-0 ${
                           filtroVista === 'todos'
                             ? 'bg-white dark:bg-[#161618] text-foreground font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
@@ -388,7 +388,7 @@ export function ModalImportarProductos({
                       <button
                         type="button"
                         onClick={() => setFiltroVista('validos')}
-                        className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] transition-colors whitespace-nowrap shrink-0 ${
                           filtroVista === 'validos'
                             ? 'bg-emerald-500/15 text-emerald-400 font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
@@ -400,7 +400,7 @@ export function ModalImportarProductos({
                         <button
                           type="button"
                           onClick={() => setFiltroVista('errores')}
-                          className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${
+                          className={`px-2.5 py-1 rounded-md text-[11px] transition-colors whitespace-nowrap shrink-0 ${
                             filtroVista === 'errores'
                               ? 'bg-rose-500/15 text-rose-400 font-semibold shadow-xs'
                               : 'text-muted-foreground hover:text-foreground'
@@ -412,7 +412,7 @@ export function ModalImportarProductos({
                     </div>
                   </div>
 
-                  <div className="border border-border/60 rounded-xl overflow-hidden max-h-64 overflow-y-auto bg-white dark:bg-[#161618]">
+                  <div className="border border-border/60 rounded-xl max-h-64 overflow-auto bg-white dark:bg-[#161618]">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-100 dark:bg-[#1c1c1f] text-muted-foreground sticky top-0 border-b border-border/60">
                         <tr>
@@ -495,7 +495,7 @@ export function ModalImportarProductos({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 border-t border-border/60 bg-slate-50 dark:bg-[#1a1a1d] flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3.5 border-t border-border/60 bg-slate-50 dark:bg-[#1a1a1d] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="text-xs text-muted-foreground">
             {filas.length > 0 && !resultado && (
               <span>
@@ -504,7 +504,7 @@ export function ModalImportarProductos({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Button
               type="button"
               variant="ghost"

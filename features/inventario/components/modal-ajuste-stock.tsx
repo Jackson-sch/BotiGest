@@ -86,7 +86,7 @@ export function ModalAjusteStock({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={appleSprings.sheet}
-            className="relative w-full max-w-md bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-4"
+            className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-md bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export function ModalAjusteStock({
             {/* Datos del Lote */}
             <div className="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border text-xs space-y-1">
               <p className="font-medium text-foreground">{lote.nombre_comercial}</p>
-              <div className="flex justify-between text-muted-foreground text-[11px]">
+              <div className="flex flex-wrap justify-between gap-1 text-muted-foreground text-[11px]">
                 <span>Stock actual: <strong className="text-foreground">{lote.cantidad_base}</strong> {lote.unidad_base.toLowerCase()}s</span>
                 <span>Vence: {lote.fecha_vencimiento}</span>
               </div>

@@ -39,12 +39,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icons/icon.svg', type: 'image/svg+xml' },
-      { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icons/favicon-16x16.png?v=3', sizes: '16x16', type: 'image/png' },
+      { url: '/icons/favicon-32x32.png?v=3', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/icons/icon-192x192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512x512.png?v=3', sizes: '512x512', type: 'image/png' },
     ],
+    shortcut: '/icons/favicon-32x32.png?v=3',
     apple: [
-      { url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/icons/apple-touch-icon.png?v=3', sizes: '180x180', type: 'image/png' },
     ],
   },
 };
@@ -59,7 +62,7 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`} suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-sidebar text-foreground" suppressHydrationWarning>
+      <body className="min-h-full max-w-full overflow-x-clip flex flex-col bg-sidebar text-foreground" suppressHydrationWarning>
         <NuqsAdapter>
           <AppShell>{children}</AppShell>
           <Toaster />

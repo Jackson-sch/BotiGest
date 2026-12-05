@@ -128,11 +128,11 @@ export function BalanceTrimestralCard({ items }: BalanceTrimestralCardProps) {
         {/* Banner DIRIS / DIGEMID */}
         <div className="p-4 rounded-3xl bg-amber-500/10 border border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300">
+            <div className="h-10 w-10 shrink-0 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300">
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <h4 className="text-sm font-semibold text-foreground flex flex-wrap items-center gap-2">
                 Balance Trimestral Oficial de Sustancias Controladas
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   D.S. 023-2001-SA · Trimestre {currentTrimestre} - {currentYear}
@@ -232,10 +232,10 @@ export function BalanceTrimestralCard({ items }: BalanceTrimestralCardProps) {
                 Declaro bajo juramento que los movimientos y saldos físicos consignados en el presente balance trimestral coinciden estrictamente con las recetas médicas archivadas y los comprobantes de ingreso por droguerías autorizadas.
               </p>
             </div>
-            <div className="flex flex-col items-center justify-end shrink-0 sm:self-end">
+            <div className="flex flex-col items-center justify-end shrink-0 w-full sm:w-auto sm:self-end">
               {/* Espacio para sello y rúbrica física */}
               <div className="h-10" />
-              <div className="w-56 border-t border-border/80 dark:border-white/30 pt-1.5 text-center">
+              <div className="w-full max-w-[14rem] sm:w-56 border-t border-border/80 dark:border-white/30 pt-1.5 text-center">
                 <span className="block font-bold text-foreground text-xs leading-tight">
                   {qfNombre}
                 </span>

@@ -93,6 +93,7 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   /* Scrollbar Estilo Apple (macOS / iOS Overlay Floating Pill) */
@@ -185,6 +186,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     letter-spacing: -0.01em;
+    overflow-x: clip;
   }
 
   /* Quitar flechas/spinners de inputs numéricos para diseño limpio y moderno */

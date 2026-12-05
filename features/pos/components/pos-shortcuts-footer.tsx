@@ -9,8 +9,8 @@ export function PosShortcutsFooter() {
 
   return (
     <>
-      <footer className="h-9 px-4 sm:px-6 apple-glass border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-[11px] text-muted-foreground z-20 shrink-0 print:hidden select-none">
-        <div className="flex items-center gap-3 sm:gap-4 overflow-x-auto py-1">
+      <footer className="h-9 px-3 sm:px-6 apple-glass border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-2 text-[11px] text-muted-foreground z-20 shrink-0 print:hidden select-none">
+        <div className="flex items-center gap-3 sm:gap-4 overflow-x-auto min-w-0 flex-1 py-1 [scrollbar-width:none]">
           <div className="flex items-center gap-1.5 whitespace-nowrap">
             <kbd className="px-1.5 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.1] text-foreground font-mono font-bold text-[10px] shadow-2xs">
               F2

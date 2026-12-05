@@ -165,11 +165,11 @@ export function ConfiguracionForm({
       </div>
 
       {/* Tabs de Navegación Estilo Apple */}
-      <div className="flex items-center gap-1 p-0.5 h-9 bg-black/[0.04] dark:bg-white/[0.06] rounded-xl border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-1 p-0.5 h-9 bg-black/[0.04] dark:bg-white/[0.06] rounded-xl border border-black/[0.04] dark:border-white/[0.06] w-full sm:w-fit max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={() => setActiveTab('empresa')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'empresa'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -182,7 +182,7 @@ export function ConfiguracionForm({
         <button
           type="button"
           onClick={() => setActiveTab('digemid')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'digemid'
               ? 'bg-white dark:bg-white/10 text-purple-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -195,7 +195,7 @@ export function ConfiguracionForm({
         <button
           type="button"
           onClick={() => setActiveTab('alertas')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'alertas'
               ? 'bg-white dark:bg-white/10 text-amber-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -208,7 +208,7 @@ export function ConfiguracionForm({
         <button
           type="button"
           onClick={() => setActiveTab('ticket')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'ticket'
               ? 'bg-white dark:bg-white/10 text-emerald-400 font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -221,7 +221,7 @@ export function ConfiguracionForm({
         <button
           type="button"
           onClick={() => setActiveTab('sunat')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'sunat'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -234,7 +234,7 @@ export function ConfiguracionForm({
         <button
           type="button"
           onClick={() => setActiveTab('backups')}
-          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap shrink-0 ${
             activeTab === 'backups'
               ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
               : 'text-muted-foreground hover:text-foreground'
@@ -472,7 +472,7 @@ export function ConfiguracionForm({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {/* Alerta Preventiva (Amarillo) */}
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span className="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
                   Alerta Preventiva (Riesgo Próximo a Vencer)
@@ -484,7 +484,7 @@ export function ConfiguracionForm({
               <p className="text-xs text-muted-foreground">
                 Días de anticipación para marcar un lote en semáforo amarillo y gestionar rotación prioritaria o canje con la droguería proveedora:
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Input
                   type="number"
                   min={30}
@@ -500,7 +500,7 @@ export function ConfiguracionForm({
 
             {/* Alerta Crítica (Rojo) */}
             <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span className="text-xs font-semibold text-rose-400 flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-rose-400" />
                   Alerta Crítica / Retiro Preventivo
@@ -512,7 +512,7 @@ export function ConfiguracionForm({
               <p className="text-xs text-muted-foreground">
                 Días de anticipación para bloquear o sugerir el pase automático del lote al área de Cuarentena:
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Input
                   type="number"
                   min={15}
@@ -565,7 +565,7 @@ export function ConfiguracionForm({
             {/* Descuento máximo a cajeros */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-foreground">Descuento Máximo Permitido al Cajero (%)</label>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Input
                   type="number"
                   min={0}

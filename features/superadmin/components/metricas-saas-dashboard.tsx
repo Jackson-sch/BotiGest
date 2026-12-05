@@ -51,7 +51,7 @@ function QuotaBar({
       : 'bg-emerald-500';
 
   return (
-    <div className="space-y-1 min-w-[92px]">
+    <div className="space-y-1 min-w-0 sm:min-w-[92px]">
       <div className="flex items-center justify-between text-[10px] font-mono">
         <span className="text-muted-foreground">{label}</span>
         <span className="text-foreground font-semibold">
@@ -216,7 +216,8 @@ export function MetricasSaasDashboard({ data }: MetricasSaasDashboardProps) {
             </Badge>
           </div>
 
-          <div className="h-44 flex items-end justify-between gap-1.5 pt-4">
+          <div className="w-full overflow-x-auto">
+            <div className="h-44 flex items-end justify-between gap-1.5 pt-4 min-w-[420px]">
             {data.actividad_diaria.map((dia, idx) => {
               const heightPct = Math.round((dia.comprobantes / maxDiario) * 100);
               return (
@@ -246,6 +247,7 @@ export function MetricasSaasDashboard({ data }: MetricasSaasDashboardProps) {
                 </div>
               );
             })}
+            </div>
           </div>
         </Card>
 
@@ -291,7 +293,7 @@ export function MetricasSaasDashboard({ data }: MetricasSaasDashboardProps) {
       {/* Ranking de Actividad & Salud por Botica */}
       <div className="space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-border/60 w-full sm:w-fit overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-border/60 w-full sm:w-fit max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[
               { id: 'todas' as const, label: `Todas (${data.boticas.length})` },
               { id: 'muy_activa' as const, label: 'Mayor Actividad' },
@@ -304,7 +306,7 @@ export function MetricasSaasDashboard({ data }: MetricasSaasDashboardProps) {
                 variant="ghost"
                 size="sm"
                 onClick={() => setFiltro(tab.id)}
-                className={`h-8 px-3 rounded-xl text-xs whitespace-nowrap ${
+                className={`h-8 px-3 rounded-xl text-xs whitespace-nowrap shrink-0 ${
                   filtro === tab.id
                     ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -409,7 +411,7 @@ export function MetricasSaasDashboard({ data }: MetricasSaasDashboardProps) {
                 </div>
 
                 {/* Consumo de Cuotas del Plan */}
-                <div className="grid grid-cols-3 gap-3 shrink-0">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full xl:w-auto xl:shrink-0">
                   <QuotaBar label="Usuarios" used={b.total_usuarios} max={b.max_usuarios} />
                   <QuotaBar label="Cajas" used={b.total_cajas} max={b.max_cajas} />
                   <QuotaBar label="Sedes" used={b.total_sucursales} max={b.max_sucursales} />

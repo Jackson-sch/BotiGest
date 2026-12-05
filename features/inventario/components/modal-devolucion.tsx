@@ -134,7 +134,7 @@ export function ModalDevolucion({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 15 }}
           transition={appleSprings.sheet}
-          className="relative w-full max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-6 border border-border shadow-2xl z-10 space-y-5"
+          className="relative w-full max-w-[calc(100vw-2rem)] sm:max-w-lg bg-white dark:bg-[#161618] rounded-3xl p-4 sm:p-6 border border-border shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-border">
@@ -164,7 +164,7 @@ export function ModalDevolucion({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Detalle del Lote */}
             <div className="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border space-y-2">
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-bold text-sm text-foreground">
                     {alerta.nombre_comercial}
@@ -220,7 +220,7 @@ export function ModalDevolucion({
 
             {/* Cantidad a Devolver */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <label className="text-xs font-semibold text-foreground">
                   Cantidad a Devolver ({alerta.unidad_base.toLowerCase()}s)
                 </label>

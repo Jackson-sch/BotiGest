@@ -153,11 +153,11 @@ function InventarioSaludYFefoSection({ data }: { data: DashboardMetrics }) {
       <InventarioSaludChart data={data.fefoResumen} />
 
       {/* Lotes Prioritarios de Despacho FEFO (7 columnas) */}
-      <Card className="lg:col-span-7 overflow-hidden p-0 apple-glass border-border/60 flex flex-col justify-between">
-        <div className="p-4 border-b border-border/50 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Boxes className="h-4 w-4 text-[#2997ff]" />
-            <div>
+      <Card className="lg:col-span-7 min-w-0 overflow-hidden p-0 apple-glass border-border/60 flex flex-col justify-between">
+        <div className="p-4 border-b border-border/50 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Boxes className="h-4 w-4 text-[#2997ff] shrink-0" />
+            <div className="min-w-0">
               <h3 className="font-semibold text-sm tracking-tight text-foreground">
                 Lotes Prioritarios de Despacho FEFO
               </h3>
@@ -238,10 +238,10 @@ function UltimosComprobantesSection({ data }: { data: DashboardMetrics }) {
   return (
     <section className="grid grid-cols-1 gap-6">
       <Card className="overflow-hidden p-0 apple-glass border-border/60 flex flex-col justify-between">
-        <div className="p-4 border-b border-border/50 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Receipt className="h-4 w-4 text-[#34c759]" />
-            <div>
+        <div className="p-4 border-b border-border/50 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Receipt className="h-4 w-4 text-[#34c759] shrink-0" />
+            <div className="min-w-0">
               <h3 className="font-semibold text-sm tracking-tight text-foreground">
                 Últimos Comprobantes Emitidos
               </h3>
@@ -299,15 +299,15 @@ function UltimosComprobantesSection({ data }: { data: DashboardMetrics }) {
         </div>
 
         {/* Barra de Cadena de Frío & Sensor DIGEMID */}
-        <div className="p-3.5 bg-black/[0.03] dark:bg-white/[0.04] border-t border-border/50 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
-            <ThermometerSnowflake className="h-4 w-4 text-[#2997ff]" />
+        <div className="p-3.5 bg-black/[0.03] dark:bg-white/[0.04] border-t border-border/50 flex items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <ThermometerSnowflake className="h-4 w-4 text-[#2997ff] shrink-0" />
             <span className="text-muted-foreground text-[11px]">Sensor Cadena Frío (Refrigerador DIGEMID):</span>
             <span className="font-mono font-bold text-foreground text-[11px]">
               {data.cumplimientoSanitario.temperaturaCadenaFrio}°C (Óptimo 2°C - 8°C)
             </span>
           </div>
-          <span className="h-2 w-2 rounded-full bg-[#34c759] animate-pulse" title="Sensor Operativo" />
+          <span className="h-2 w-2 rounded-full bg-[#34c759] animate-pulse shrink-0" title="Sensor Operativo" />
         </div>
       </Card>
     </section>

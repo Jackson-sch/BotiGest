@@ -221,13 +221,13 @@ export function ComprasTable({ compras, onVerDetalle, onRecibir, onAnular }: Com
         pageSizeOptions={[10, 20, 50, 100]}
         emptyMessage="No se encontraron compras que coincidan con la búsqueda."
         toolbarContent={
-          <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] w-full sm:w-auto overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1 p-0.5 h-9 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] w-full sm:w-auto max-w-full min-w-0 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {['todos', 'borrador', 'recibida'].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setFiltroEstado(st)}
-                className={`h-7 px-3 flex items-center justify-center text-xs font-medium rounded-lg capitalize transition-all apple-press-feedback whitespace-nowrap ${
+                className={`h-7 px-3 flex items-center justify-center text-xs font-medium rounded-lg capitalize transition-all apple-press-feedback whitespace-nowrap shrink-0 ${
                   filtroEstado === st
                     ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
