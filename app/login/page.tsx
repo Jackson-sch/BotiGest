@@ -11,8 +11,12 @@ import { LoginForm } from './login-form';
 import { BotiGestLogo } from '@/components/ui/botigest-logo';
 
 export const metadata: Metadata = {
-  title: 'Iniciar Sesión · BotiGest',
+  title: 'Iniciar Sesión',
   description: 'Acceso seguro al sistema farmacéutico BotiGest',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function LoginPage() {

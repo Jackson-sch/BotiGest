@@ -5,6 +5,7 @@ import { AppShell } from '@/components/shared';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { Toaster } from '@/components/ui/sonner';
 import { PwaManager } from '@/components/pwa/pwa-manager';
+import { SITE_URL } from '@/lib/site-url';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -29,13 +30,68 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'BotiGest · Sistema Farmacéutico Integral',
-  description: 'Gestión de boticas, control FEFO de lotes, recetas y facturación electrónica SUNAT',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'BotiGest · Software Farmacéutico para Boticas — POS, FEFO, DIGEMID y SUNAT',
+    template: '%s · BotiGest',
+  },
+  description:
+    'Software en la nube para boticas y farmacias en Perú: punto de venta offline PWA, control FEFO de lotes, Libro de Controlados DIGEMID y facturación electrónica SUNAT.',
+  keywords: [
+    'software para boticas Perú',
+    'sistema para farmacias SUNAT',
+    'POS farmacia offline',
+    'control FEFO lotes',
+    'libro de controlados DIGEMID',
+    'facturación electrónica boticas',
+    'reporte OPPF DIGEMID',
+    'SIRE SUNAT farmacia',
+    'BotiGest',
+  ],
+  authors: [{ name: 'BotiGest' }],
+  creator: 'BotiGest',
+  publisher: 'BotiGest',
+  category: 'business',
   applicationName: 'BotiGest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'BotiGest',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_PE',
+    url: SITE_URL,
+    siteName: 'BotiGest',
+    title: 'BotiGest · Software Farmacéutico para Boticas — POS, FEFO, DIGEMID y SUNAT',
+    description:
+      'POS offline, algoritmo FEFO, controlados DIGEMID, cadena de frío BPA y facturación electrónica SUNAT en un solo sistema para tu botica.',
+    images: [
+      {
+        url: '/og-cover.png?v=1',
+        width: 1200,
+        height: 630,
+        alt: 'BotiGest — Software Farmacéutico para Boticas: POS Offline, FEFO, DIGEMID y SUNAT',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BotiGest · Software Farmacéutico para Boticas — POS, FEFO, DIGEMID y SUNAT',
+    description:
+      'POS offline, algoritmo FEFO, controlados DIGEMID y facturación electrónica SUNAT en un solo sistema.',
+    images: ['/og-cover.png?v=1'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   icons: {
     icon: [
@@ -59,7 +115,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="es"
+      lang="es-PE"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`} suppressHydrationWarning
     >
       <body className="min-h-full max-w-full overflow-x-clip flex flex-col bg-sidebar text-foreground" suppressHydrationWarning>

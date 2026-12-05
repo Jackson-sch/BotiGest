@@ -8,8 +8,35 @@ import { ShieldCheck } from 'lucide-react';
 import { obtenerPlanesPublicosRegistro } from '@/lib/plan-limits';
 
 export const metadata: Metadata = {
-  title: 'Registrar Botica · BotiGest',
-  description: 'Solicitud de alta para nuevas boticas y farmacias en BotiGest',
+  title: 'Registrar Botica',
+  description:
+    'Solicita el alta de tu botica o farmacia en BotiGest y empieza a operar con POS offline, FEFO, DIGEMID y facturación SUNAT.',
+  alternates: {
+    canonical: '/registro',
+  },
+  openGraph: {
+    title: 'Registrar Botica · BotiGest',
+    description:
+      'Alta verificada para boticas y farmacias: POS offline, semáforo FEFO, DIGEMID y facturación electrónica SUNAT.',
+    url: '/registro',
+    type: 'website',
+    locale: 'es_PE',
+    images: [
+      {
+        url: '/og-cover.png?v=1',
+        width: 1200,
+        height: 630,
+        alt: 'BotiGest — Software Farmacéutico para Boticas',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Registrar Botica · BotiGest',
+    description:
+      'Alta verificada para boticas y farmacias en BotiGest.',
+    images: ['/og-cover.png?v=1'],
+  },
 };
 
 async function RegistroContent({

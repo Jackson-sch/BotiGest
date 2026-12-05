@@ -5,8 +5,12 @@ import { ROUTE_PERMISSIONS, getDefaultRouteForRole } from '@/lib/permissions';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Acceso Restringido · BotiGest',
+  title: 'Acceso Restringido',
   description: 'Módulo restringido por rol de usuario y normativa farmacéutica',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function SinAccesoPage({
