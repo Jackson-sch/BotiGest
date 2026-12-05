@@ -32,10 +32,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchUser = React.useCallback(async () => {
     try {
-      const res = await fetch('/api/auth/me');
+      const res = await fetch('/api/auth/me', { cache: 'no-store' });
+      const data = await res.json().catch(() => null);
+
+      if (res.status === 401 || data?.revoked) {
+        setUser(null);
+        if (typeof window !== 'undefined') {
+          const currentPath = window.location.pathname;
+          const isPublic =
+            currentPath === '/' ||
+            currentPath === '/login' ||
+            currentPath === '/registro' ||
+            currentPath === '/offline';
+          if (!isPublic) {
+            const motivo = encodeURIComponent(data?.reasonCode || 'suspendida');
+            window.location.replace(`/login?motivo=${motivo}`);
+          }
+        }
+        return;
+      }
+
       if (res.ok) {
-        const data = await res.json();
-        setUser(data.user || null);
+        setUser(data?.user || null);
       } else {
         setUser(null);
       }
@@ -48,6 +66,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     fetchUser();
+
+    const handleVisibilityOrFocus = () => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        fetchUser();
+      }
+    };
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
   }, [fetchUser]);
 
   const canAccess = React.useCallback(

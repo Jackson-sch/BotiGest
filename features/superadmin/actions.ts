@@ -77,6 +77,7 @@ export async function aprobarBoticaAction(tenantId: string): Promise<SuperadminA
 
     await client.query('COMMIT');
     revalidatePath('/superadmin');
+    revalidatePath('/dashboard');
     return { success: true, message: 'Botica aprobada y activada. El propietario ya puede iniciar sesión.' };
   } catch (err: any) {
     await client.query('ROLLBACK');
@@ -124,6 +125,7 @@ export async function rechazarBoticaAction(
 
     await client.query('COMMIT');
     revalidatePath('/superadmin');
+    revalidatePath('/dashboard');
     return { success: true, message: 'Solicitud rechazada correctamente.' };
   } catch (err: any) {
     await client.query('ROLLBACK');
@@ -149,6 +151,7 @@ export async function suspenderBoticaAction(tenantId: string): Promise<Superadmi
       [tenantId]
     );
     revalidatePath('/superadmin');
+    revalidatePath('/dashboard');
     return { success: true, message: 'Botica suspendida temporalmente.' };
   } catch (err: any) {
     return { success: false, error: err.message || 'Error al suspender la botica.' };

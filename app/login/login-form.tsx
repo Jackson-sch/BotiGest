@@ -19,11 +19,27 @@ import { loginAction } from './actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
+const MOTIVO_MESSAGES: Record<string, string> = {
+  suspendida: 'Esta botica se encuentra suspendida temporalmente. Contacte al soporte de BotiGest.',
+  rechazada: 'Tu solicitud de registro fue rechazada. Contacte al soporte de BotiGest.',
+  pendiente: 'Tu solicitud de botica está pendiente de aprobación por el Superadministrador.',
+  usuario_inactivo: 'Tu cuenta de usuario fue desactivada. Contacte al Administrador de tu botica.',
+};
+
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, null);
   const [dni, setDni] = React.useState('');
   const [pin, setPin] = React.useState('');
   const [showPin, setShowPin] = React.useState(false);
+  const [notice, setNotice] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const motivo = new URLSearchParams(window.location.search).get('motivo');
+    if (motivo && MOTIVO_MESSAGES[motivo]) {
+      setNotice(MOTIVO_MESSAGES[motivo]);
+    }
+  }, []);
 
   return (
     <div className="w-full max-w-[460px] mx-auto">
@@ -57,10 +73,10 @@ export function LoginForm() {
 
         {/* Formulario Único de Acceso por DNI + PIN */}
         <form action={formAction} className="p-5 sm:p-7 space-y-4">
-          {state?.error && (
+          {(state?.error || notice) && (
             <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#ff453a]/10 border border-[#ff453a]/25 text-[#ff453a] text-xs animate-in fade-in duration-200">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{state.error}</span>
+              <span>{state?.error || notice}</span>
             </div>
           )}
 

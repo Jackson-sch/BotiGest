@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { AUTH_COOKIE_NAME, verifySession, isRouteAllowed } from '@/lib/permissions';
+import { validateActiveSessionAccess } from '@/lib/session-guard';
 
 function getRedirectUrl(pathname: string, request: NextRequest): URL {
   const forwardedHost = request.headers.get('x-forwarded-host') || request.headers.get('host');
@@ -41,7 +42,8 @@ export async function proxy(request: NextRequest) {
     const rawToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
     if (rawToken) {
       const valid = await verifySession(rawToken);
-      if (!valid) {
+      const access = valid ? await validateActiveSessionAccess(valid) : { allowed: false };
+      if (!valid || !access.allowed) {
         const response = NextResponse.next();
         response.cookies.delete(AUTH_COOKIE_NAME);
         return response;
@@ -75,6 +77,23 @@ export async function proxy(request: NextRequest) {
       return response;
     }
     const loginUrl = getRedirectUrl('/login', request);
+    const response = NextResponse.redirect(loginUrl);
+    response.cookies.delete(AUTH_COOKIE_NAME);
+    return response;
+  }
+
+  // 2b. Verificar en vivo que la botica y el usuario sigan activos y aprobados
+  const sessionAccess = await validateActiveSessionAccess(user);
+  if (!sessionAccess.allowed) {
+    if (isPublicAuthPage) {
+      const response = NextResponse.next();
+      response.cookies.delete(AUTH_COOKIE_NAME);
+      return response;
+    }
+    const loginUrl = getRedirectUrl('/login', request);
+    if (sessionAccess.reasonCode) {
+      loginUrl.searchParams.set('motivo', sessionAccess.reasonCode);
+    }
     const response = NextResponse.redirect(loginUrl);
     response.cookies.delete(AUTH_COOKIE_NAME);
     return response;

@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import bcrypt from 'bcryptjs';
 import { queryOne } from '@/lib/db';
+import { validateActiveSessionAccess } from './session-guard';
 import {
   type UserSession,
   type UserRole,
@@ -210,7 +211,13 @@ export async function getCurrentUser(): Promise<UserSession | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
   if (!token) return null;
-  return verifySession(token);
+  const session = await verifySession(token);
+  if (!session) return null;
+
+  const access = await validateActiveSessionAccess(session);
+  if (!access.allowed) return null;
+
+  return session;
 }
 
 export const getSessionUser = getCurrentUser;
