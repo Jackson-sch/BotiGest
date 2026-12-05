@@ -77,6 +77,14 @@ export async function obtenerConfiguracionBotica(): Promise<{
       sucursal_id: row.sucursal_id,
       sucursal_nombre: row.sucursal_nombre || 'Sede Principal',
       codigo_establecimiento_sunat: row.codigo_establecimiento_sunat || '0000',
+
+      sunat_ambiente: cfg.sunat_ambiente === 'produccion' ? 'produccion' : 'beta',
+      sunat_usuario_sol: cfg.sunat_usuario_sol || 'MODDATOS',
+      sunat_clave_sol: cfg.sunat_clave_sol || '',
+      sunat_transmision_inmediata: cfg.sunat_transmision_inmediata ?? true,
+      sunat_api_key: cfg.sunat_api_key || '',
+      sunat_cdt_configurado: Boolean(cfg.sunat_cdt_configurado),
+      sunat_cdt_nombre: cfg.sunat_cdt_nombre || '',
     };
 
     // 2. Obtener lista de profesionales Químicos Farmacéuticos registrados para asignar Director Técnico

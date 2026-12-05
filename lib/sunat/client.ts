@@ -24,29 +24,191 @@ export function getSunatApiConfig(): SunatApiConfig {
 export async function checkSunatApiHealth(): Promise<{
   ok: boolean;
   status: string;
+  service?: string;
+  version?: string;
+  environment?: string;
+  endpoint?: string;
   latencyMs?: number;
   mode?: string;
   error?: string;
 }> {
   const config = getSunatApiConfig();
+  const endpoint = `${config.baseUrl}/api/v1/health`;
+  const start = Date.now();
   try {
-    const res = await fetch(`${config.baseUrl}/api/v1/health`, {
+    const res = await fetch(endpoint, {
       method: 'GET',
       headers: { Accept: 'application/json' },
       cache: 'no-store',
     });
+    const roundtripMs = Date.now() - start;
     if (!res.ok) {
-      return { ok: false, status: 'desconectado', error: `HTTP ${res.status}` };
+      return { ok: false, status: 'desconectado', endpoint, latencyMs: roundtripMs, error: `HTTP ${res.status}` };
     }
     const data = await res.json();
     return {
       ok: Boolean(data.success),
       status: data.sunat?.status || 'operativo',
-      latencyMs: data.sunat?.latencyMs,
+      service: data.service || 'sunat-billing-api',
+      version: data.version || '1.0.0',
+      environment: data.environment || 'production',
+      endpoint,
+      latencyMs: data.sunat?.latencyMs ?? roundtripMs,
       mode: data.sunat?.mode || 'BETA',
     };
   } catch (err: any) {
-    return { ok: false, status: 'error_red', error: err.message };
+    return { ok: false, status: 'error_red', endpoint, error: err.message };
+  }
+}
+
+/**
+ * Consulta el estado de la empresa autenticada en SUNAT Billing API (GET /api/v1/empresa/me).
+ */
+export async function getEmpresaSunatStatus(customApiKey?: string): Promise<{
+  success: boolean;
+  ruc?: string;
+  razonSocial?: string;
+  ambiente?: 'beta' | 'produccion';
+  tieneCertificado?: boolean;
+  error?: string;
+}> {
+  const config = getSunatApiConfig();
+  const apiKey = customApiKey?.trim() || config.apiKey;
+  if (!apiKey || apiKey === 'dev_token_botigest_2026') {
+    return { success: false, error: 'Configure una API Key válida (sk_live_...) para consultar la empresa.' };
+  }
+
+  try {
+    const res = await fetch(`${config.baseUrl}/api/v1/empresa/me`, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        'x-api-key': apiKey,
+      },
+      cache: 'no-store',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return { success: false, error: data.error || data.message || `HTTP ${res.status}` };
+    }
+    const emp = data.data || data.empresa || data;
+    return {
+      success: true,
+      ruc: emp.ruc,
+      razonSocial: emp.razonSocial || emp.razon_social,
+      ambiente: emp.ambiente || emp.environment,
+      tieneCertificado: Boolean(emp.tieneCertificado ?? emp.hasCertificate ?? emp.certificadoConfigurado),
+    };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Error de red al consultar /api/v1/empresa/me.' };
+  }
+}
+
+/**
+ * Actualiza Usuario SOL, Clave SOL y ambiente (Beta/Producción) en SUNAT Billing API (PUT /api/v1/empresa/credenciales).
+ */
+export async function actualizarCredencialesSunatApi(
+  params: {
+    usuarioSol: string;
+    claveSol: string;
+    ambiente: 'beta' | 'produccion';
+  },
+  customApiKey?: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  const config = getSunatApiConfig();
+  const apiKey = customApiKey?.trim() || config.apiKey;
+  if (!apiKey || apiKey === 'dev_token_botigest_2026') {
+    return { success: false, error: 'Se requiere una API Key activa (sk_live_...) para sincronizar con SUNAT Billing API.' };
+  }
+
+  try {
+    const res = await fetch(`${config.baseUrl}/api/v1/empresa/credenciales`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        usuarioSol: params.usuarioSol,
+        claveSol: params.claveSol,
+        ambiente: params.ambiente,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) {
+      return { success: false, error: data.error || data.message || `Error HTTP ${res.status}` };
+    }
+    return { success: true, message: data.message || 'Credenciales sincronizadas en SUNAT Billing API.' };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Error al conectar con SUNAT Billing API.' };
+  }
+}
+
+/**
+ * Sube o renueva el Certificado Digital Tributario (.pfx / .p12) en SUNAT Billing API (PUT /api/v1/empresa/certificado).
+ */
+export async function subirCertificadoDigitalSunatApi(
+  params: {
+    pfxBase64: string;
+    password: string;
+  },
+  customApiKey?: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  const config = getSunatApiConfig();
+  const apiKey = customApiKey?.trim() || config.apiKey;
+  if (!apiKey || apiKey === 'dev_token_botigest_2026') {
+    return { success: false, error: 'Se requiere una API Key activa (sk_live_...) para cargar el CDT en la nube.' };
+  }
+
+  try {
+    const res = await fetch(`${config.baseUrl}/api/v1/empresa/certificado`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+      },
+      body: JSON.stringify({
+        pfxBase64: params.pfxBase64,
+        password: params.password,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) {
+      return { success: false, error: data.error || data.message || `Error HTTP ${res.status}` };
+    }
+    return { success: true, message: data.message || 'Certificado Digital Tributario (.pfx/.p12) cargado y validado correctamente.' };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Error al cargar el certificado en SUNAT Billing API.' };
+  }
+}
+
+/**
+ * Elimina el Certificado Digital guardado en SUNAT Billing API (DELETE /api/v1/empresa/certificado).
+ */
+export async function eliminarCertificadoDigitalSunatApi(
+  customApiKey?: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  const config = getSunatApiConfig();
+  const apiKey = customApiKey?.trim() || config.apiKey;
+  if (!apiKey || apiKey === 'dev_token_botigest_2026') {
+    return { success: false, error: 'Se requiere una API Key activa (sk_live_...).' };
+  }
+
+  try {
+    const res = await fetch(`${config.baseUrl}/api/v1/empresa/certificado`, {
+      method: 'DELETE',
+      headers: {
+        Accept: 'application/json',
+        'x-api-key': apiKey,
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) {
+      return { success: false, error: data.error || data.message || `Error HTTP ${res.status}` };
+    }
+    return { success: true, message: data.message || 'Certificado Digital eliminado del servidor.' };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Error al eliminar certificado en SUNAT Billing API.' };
   }
 }
 
@@ -364,8 +526,33 @@ export async function enviarComprobanteSunat(
   const config = getSunatApiConfig();
   const { xml, hash } = buildUbl21Xml(payload);
 
-  // 1. Si contamos con API Key para SUNAT Billing API Cloud
-  if (config.apiKey && config.apiKey.trim().length > 0) {
+  // Leer configuración dinámica de SUNAT desde la base de datos (si se configuró en /configuracion?tab=sunat)
+  let effectiveApiKey = config.apiKey;
+  let effectiveAmbiente = config.ambiente;
+  let transmisionInmediata = true;
+
+  try {
+    const tenantRow = await queryOne<{ configuracion: any }>(
+      `SELECT configuracion FROM public.tenants WHERE activo = true LIMIT 1`
+    );
+    const cfg = tenantRow?.configuracion;
+    if (cfg) {
+      if (cfg.sunat_api_key && typeof cfg.sunat_api_key === 'string' && cfg.sunat_api_key.trim().length > 0) {
+        effectiveApiKey = cfg.sunat_api_key.trim();
+      }
+      if (cfg.sunat_ambiente === 'produccion' || cfg.sunat_ambiente === 'beta') {
+        effectiveAmbiente = cfg.sunat_ambiente;
+      }
+      if (typeof cfg.sunat_transmision_inmediata === 'boolean') {
+        transmisionInmediata = cfg.sunat_transmision_inmediata;
+      }
+    }
+  } catch {
+    // Si falla la lectura de DB, continuar con variables de entorno
+  }
+
+  // 1. Si contamos con API Key para SUNAT Billing API Cloud y está habilitada la transmisión inmediata
+  if (transmisionInmediata && effectiveApiKey && effectiveApiKey.trim().length > 0 && effectiveApiKey !== 'dev_token_botigest_2026') {
     try {
       const apiBody = {
         tipoComprobante: payload.tipoComprobante,
@@ -386,14 +573,14 @@ export async function enviarComprobanteSunat(
           tipoIgv: it.tipoAfectacion,
         })),
         medioPago: 'efectivo',
-        enviarASunat: config.ambiente === 'produccion',
+        enviarASunat: effectiveAmbiente === 'produccion',
       };
 
       const response = await fetch(`${config.baseUrl}/api/v1/cpe/emitir`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': config.apiKey,
+          'x-api-key': effectiveApiKey,
         },
         body: JSON.stringify(apiBody),
       });

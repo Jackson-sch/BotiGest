@@ -15,25 +15,37 @@ const connectionString =
   process.env.DATABASE_URL ||
   `postgresql://${process.env.POSTGRES_USER || 'postgres'}:${process.env.POSTGRES_PASSWORD || 'root'}@${process.env.POSTGRES_HOST || 'localhost'}:${process.env.POSTGRES_PORT || '5433'}/${process.env.POSTGRES_DB || 'botica_db'}`;
 
+const isLocal = /localhost|127\.0\.0\.1|::1/i.test(connectionString);
+
 async function runSeed() {
   console.log('\n🌿 ====================================================');
   console.log('   BotiGest · Inicializador de Base de Datos & Seed');
   console.log('====================================================\n');
   console.log(`🔌 Conectando a PostgreSQL: ${connectionString.replace(/:[^:@]+@/, ':****@')}`);
 
-  const client = new Client({ connectionString });
+  const client = new Client({
+    connectionString,
+    ssl: isLocal ? undefined : { rejectUnauthorized: false },
+  });
 
   try {
     await client.connect();
     console.log('✅ Conexión establecida exitosamente.\n');
 
-    // 1. Aplicar esquema DDL inicial
-    const schemaFile = path.resolve(process.cwd(), 'supabase', 'migrations', '0001_initial_schema.sql');
-    if (fs.existsSync(schemaFile)) {
-      console.log('📦 Aplicando esquema inicial (tablas, enums y extensiones)...');
-      const schemaSql = fs.readFileSync(schemaFile, 'utf-8');
-      await client.query(schemaSql);
-      console.log('✅ Esquema DDL aplicado correctamente.\n');
+    // 1. Aplicar todas las migraciones SQL en orden alfabético
+    const migrationsDir = path.resolve(process.cwd(), 'supabase', 'migrations');
+    if (fs.existsSync(migrationsDir)) {
+      const migrationFiles = fs
+        .readdirSync(migrationsDir)
+        .filter((f) => f.endsWith('.sql'))
+        .sort();
+
+      for (const file of migrationFiles) {
+        console.log(`📦 Aplicando migración ${file}...`);
+        const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf-8');
+        await client.query(sql);
+      }
+      console.log(`✅ ${migrationFiles.length} migraciones aplicadas correctamente.\n`);
     }
 
     // 2. Aplicar datos semilla

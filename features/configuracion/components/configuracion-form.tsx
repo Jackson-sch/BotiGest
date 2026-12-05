@@ -18,6 +18,7 @@ import {
   MapPin,
   Lock,
   Database,
+  Cloud,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,10 +39,11 @@ import {
   consultarRucEmpresaAction,
 } from '../actions';
 import { CopiasSeguridadView } from './copias-seguridad-view';
+import { SunatConfigView } from './sunat-config-view';
 import type { BoticaConfiguracion } from '../types';
 import type { FarmaceuticoOption } from '../queries';
 
-export const CONFIG_TABS = ['empresa', 'digemid', 'alertas', 'ticket', 'backups'] as const;
+export const CONFIG_TABS = ['empresa', 'digemid', 'alertas', 'ticket', 'sunat', 'backups'] as const;
 export type ConfigTabType = (typeof CONFIG_TABS)[number];
 
 interface ConfiguracionFormProps {
@@ -146,7 +148,7 @@ export function ConfiguracionForm({
           </p>
         </div>
 
-        {activeTab !== 'backups' && (
+        {activeTab !== 'backups' && activeTab !== 'sunat' && (
           <Button
             type="submit"
             disabled={isSaving}
@@ -214,6 +216,19 @@ export function ConfiguracionForm({
         >
           <Printer className="h-3.5 w-3.5" />
           <span>Tickets & Caja POS</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('sunat')}
+          className={`h-7 px-3.5 flex items-center gap-1.5 rounded-lg text-xs font-medium transition-all duration-150 apple-press-feedback whitespace-nowrap ${
+            activeTab === 'sunat'
+              ? 'bg-white dark:bg-white/10 text-[#0071e3] dark:text-[#2997ff] font-semibold shadow-xs'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          <Cloud className="h-3.5 w-3.5" />
+          <span>SUNAT & Facturación</span>
         </button>
 
         <button
@@ -591,7 +606,10 @@ export function ConfiguracionForm({
         </Card>
       )}
 
-      {/* 5. Copias de Seguridad de Base de Datos */}
+      {/* 5. SUNAT & Facturación Electrónica (CDT / Credenciales SOL / Diagnóstico) */}
+      {activeTab === 'sunat' && <SunatConfigView config={formData} />}
+
+      {/* 6. Copias de Seguridad de Base de Datos */}
       {activeTab === 'backups' && <CopiasSeguridadView />}
     </form>
   );

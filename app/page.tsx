@@ -92,40 +92,45 @@ async function DashboardLiveMetrics({ data }: { data: DashboardMetrics }) {
     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {metrics.map((m, idx) => {
         const Icon = m.icon;
-        const CardWrapper = m.href ? Link : 'div';
-        return (
-          <CardWrapper key={idx} href={m.href || '#'} className={m.href ? 'block group' : ''}>
-            <Card className="relative overflow-hidden p-4 sm:p-5 h-full flex flex-col justify-between apple-glass border-border/60 group-hover:border-border transition-all duration-200">
-              <div className="flex items-start justify-between">
-                <span className="text-xs font-medium text-muted-foreground tracking-apple-body">
-                  {m.title}
-                </span>
-                <div className={`p-2 rounded-xl text-white bg-gradient-to-br ${m.accent} shadow-sm shrink-0`}>
-                  <Icon className="h-4 w-4" />
-                </div>
+        const cardContent = (
+          <Card className="relative overflow-hidden p-4 sm:p-5 h-full flex flex-col justify-between apple-glass border-border/60 group-hover:border-border transition-all duration-200">
+            <div className="flex items-start justify-between">
+              <span className="text-xs font-medium text-muted-foreground tracking-apple-body">
+                {m.title}
+              </span>
+              <div className={`p-2 rounded-xl text-white bg-gradient-to-br ${m.accent} shadow-sm shrink-0`}>
+                <Icon className="h-4 w-4" />
               </div>
+            </div>
 
-              <div className="mt-3 space-y-1">
-                <div className="text-2xl font-bold tracking-apple-title text-foreground group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">
-                  {m.value}
-                </div>
-                <p className="text-xs text-muted-foreground truncate">{m.subtext}</p>
+            <div className="mt-3 space-y-1">
+              <div className="text-2xl font-bold tracking-apple-title text-foreground group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">
+                {m.value}
               </div>
+              <p className="text-xs text-muted-foreground truncate">{m.subtext}</p>
+            </div>
 
-              {m.badge && (
-                <div className="mt-3 flex items-center justify-between pt-2 border-t border-border/40">
-                  <Badge variant={m.badgeVariant} className="text-[10px] font-mono">
-                    {m.badge}
-                  </Badge>
-                  {m.href && (
-                    <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-0.5 transition-colors">
-                      Ver detalle <ArrowRight className="h-3 w-3" />
-                    </span>
-                  )}
-                </div>
-              )}
-            </Card>
-          </CardWrapper>
+            {m.badge && (
+              <div className="mt-3 flex items-center justify-between pt-2 border-t border-border/40">
+                <Badge variant={m.badgeVariant} className="text-[10px] font-mono">
+                  {m.badge}
+                </Badge>
+                {m.href && (
+                  <span className="text-[10px] text-muted-foreground group-hover:text-foreground flex items-center gap-0.5 transition-colors">
+                    Ver detalle <ArrowRight className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+            )}
+          </Card>
+        );
+
+        return m.href ? (
+          <Link key={idx} href={m.href} className="block group">
+            {cardContent}
+          </Link>
+        ) : (
+          <div key={idx}>{cardContent}</div>
         );
       })}
     </section>

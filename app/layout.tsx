@@ -57,9 +57,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`} suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-sidebar text-foreground">
+      <body className="min-h-full flex flex-col bg-sidebar text-foreground" suppressHydrationWarning>
         <NuqsAdapter>
           <AppShell>{children}</AppShell>
           <Toaster />

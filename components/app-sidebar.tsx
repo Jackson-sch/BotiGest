@@ -190,6 +190,7 @@ import { isRouteAllowed } from "@/lib/permissions"
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const router = useRouter()
   const { user: currentUser } = useAuth()
+  const [mounted, setMounted] = React.useState(false)
   const [sucursales, setSucursales] = React.useState<Array<{
     id: string;
     nombre: string;
@@ -200,6 +201,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const [activeSucursalId, setActiveSucursalId] = React.useState<string>('')
   const [canSwitchBranch, setCanSwitchBranch] = React.useState<boolean>(true)
   const [isSwitching, setIsSwitching] = React.useState<boolean>(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   // Cargar sucursales reales y sede activa desde la API
   React.useEffect(() => {
@@ -300,8 +305,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         Botica
                       </span>
                     </div>
-                    <span className="truncate text-muted-foreground text-[11px]">
-                      {activeSedeName}
+                    <span className="truncate text-muted-foreground text-[11px]" suppressHydrationWarning>
+                      {mounted ? activeSedeName : 'Sede Principal'}
                     </span>
                   </div>
                   <ChevronsUpDown className="ml-auto size-3.5 text-muted-foreground" />

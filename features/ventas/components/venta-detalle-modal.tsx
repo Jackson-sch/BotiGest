@@ -186,9 +186,19 @@ export function VentaDetalleModal({ venta, isOpen, onClose }: VentaDetalleModalP
             </div>
 
             {/* Acciones */}
-            <div className="pt-2 flex justify-end gap-2.5">
+            <div className="pt-2 flex flex-wrap justify-end gap-2.5">
               <Button variant="ghost" onClick={onClose} className="rounded-xl">
                 Cerrar
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="rounded-xl gap-2 font-medium border-rose-500/30 text-rose-500 hover:bg-rose-500/10"
+              >
+                <a href={`/api/ventas/${venta.id}/pdf`} download>
+                  <Download className="h-4 w-4" />
+                  <span>Descargar PDF</span>
+                </a>
               </Button>
               <Button
                 variant="glass"

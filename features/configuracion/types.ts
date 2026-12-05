@@ -31,4 +31,13 @@ export interface BoticaConfiguracion {
   sucursal_id: string;
   sucursal_nombre: string;
   codigo_establecimiento_sunat: string;
+
+  // Facturación Electrónica SUNAT (SEE / OSE)
+  sunat_ambiente: 'beta' | 'produccion';
+  sunat_usuario_sol: string;
+  sunat_clave_sol: string;
+  sunat_transmision_inmediata: boolean;
+  sunat_api_key: string;
+  sunat_cdt_configurado: boolean;
+  sunat_cdt_nombre: string;
 }

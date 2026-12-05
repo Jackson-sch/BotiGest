@@ -15,6 +15,7 @@ import {
   Building2,
   FileCode,
   FileCheck2,
+  FileDown,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -69,7 +70,9 @@ export function VentasTable({
   onAnular,
 }: VentasTableProps) {
   const { user } = useAuth();
-  const canAnular = Boolean(user && ['administrador', 'propietario', 'director_tecnico'].includes(user.rol));
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const canAnular = mounted && Boolean(user && ['administrador', 'propietario', 'director_tecnico'].includes(user.rol));
   const [popoverOpen, setPopoverOpen] = React.useState(false);
 
   // Mapear strings YYYY-MM-DD a DateRange de react-day-picker
@@ -283,7 +286,7 @@ export function VentasTable({
                 size="sm"
                 variant="ghost"
                 onClick={() => onVerDetalle(v)}
-                className="h-7 w-7 p-0 rounded-lg text-muted-foreground hover:text-foreground"
+                className="h-7 w-7 p-0 rounded-lg text-sky-400/90 hover:text-sky-400 hover:bg-sky-500/15 transition-colors"
                 title="Ver Detalle"
               >
                 <Eye className="h-3.5 w-3.5" />
@@ -292,17 +295,25 @@ export function VentasTable({
                 size="sm"
                 variant="ghost"
                 onClick={() => onImprimirTicket ? onImprimirTicket(v) : onVerDetalle(v)}
-                className="h-7 w-7 p-0 rounded-lg text-muted-foreground hover:text-foreground"
+                className="h-7 w-7 p-0 rounded-lg text-amber-400/90 hover:text-amber-400 hover:bg-amber-500/15 transition-colors"
                 title="Reimprimir Ticket Térmico"
               >
                 <Printer className="h-3.5 w-3.5" />
               </Button>
+              <a
+                href={`/api/ventas/${v.id}/pdf`}
+                download
+                className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-rose-400/90 hover:text-rose-400 hover:bg-rose-500/15 transition-colors"
+                title="Descargar PDF A4 Oficial"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+              </a>
               {v.tipo_comprobante !== 'nota_venta' && (
                 <>
                   <a
                     href={`/api/ventas/${v.id}/xml?format=xml`}
                     download
-                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-muted-foreground hover:text-[#0071e3] transition-colors"
+                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-[#2997ff]/90 hover:text-[#2997ff] hover:bg-[#0071e3]/15 transition-colors"
                     title="Descargar XML UBL 2.1"
                   >
                     <FileCode className="h-3.5 w-3.5" />
@@ -310,7 +321,7 @@ export function VentasTable({
                   <a
                     href={`/api/ventas/${v.id}/xml?format=cdr`}
                     download
-                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-muted-foreground hover:text-emerald-500 transition-colors"
+                    className="inline-flex items-center justify-center h-7 w-7 rounded-lg text-emerald-400/90 hover:text-emerald-400 hover:bg-emerald-500/15 transition-colors"
                     title="Descargar Constancia CDR SUNAT"
                   >
                     <FileCheck2 className="h-3.5 w-3.5" />
@@ -322,7 +333,7 @@ export function VentasTable({
                   size="sm"
                   variant="ghost"
                   onClick={() => onAnular(v)}
-                  className="h-7 w-7 p-0 rounded-lg text-muted-foreground hover:text-[#ff3b30]"
+                  className="h-7 w-7 p-0 rounded-lg text-red-400/80 hover:text-red-500 hover:bg-red-500/15 transition-colors"
                   title="Anular Venta"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
