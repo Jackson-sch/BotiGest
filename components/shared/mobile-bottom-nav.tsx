@@ -11,6 +11,8 @@ import {
   LayoutGrid,
   Crown,
   UserCheck,
+  CreditCard,
+  BarChart3,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSidebar } from '@/components/ui/sidebar';
@@ -32,6 +34,8 @@ const MOBILE_NAV_ITEMS: MobileNavItem[] = [
 
 const SUPERADMIN_MOBILE_NAV_ITEMS: MobileNavItem[] = [
   { label: 'Boticas', href: '/superadmin', icon: Crown, highlight: true },
+  { label: 'Métricas', href: '/superadmin/metricas', icon: BarChart3 },
+  { label: 'Planes', href: '/superadmin/planes', icon: CreditCard },
   { label: 'Perfil', href: '/perfil', icon: UserCheck },
 ];
 

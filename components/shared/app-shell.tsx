@@ -48,6 +48,8 @@ const ROUTE_INFO: Record<string, { title: string; category: string }> = {
   '/configuracion': { title: 'Configuración Botica', category: 'Administración' },
   '/perfil': { title: 'Perfil & Matrícula Q.F.', category: 'Personal Farmacéutico' },
   '/superadmin': { title: 'Panel Superadmin SaaS', category: 'Plataforma' },
+  '/superadmin/metricas': { title: 'Métricas & Salud SaaS', category: 'Plataforma SaaS' },
+  '/superadmin/planes': { title: 'Planes & Límites SaaS', category: 'Plataforma SaaS' },
   '/sin-acceso': { title: 'Módulo Restringido', category: 'Seguridad' },
 };
 

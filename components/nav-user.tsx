@@ -4,8 +4,10 @@ import * as React from "react"
 import Link from "next/link"
 import { logoutAction } from "@/app/login/actions"
 import {
+  BarChart3,
   ChevronsUpDown,
   CircleDollarSign,
+  CreditCard,
   Crown,
   FileCheck2,
   LogOut,
@@ -109,6 +111,18 @@ export function NavUser({
                   <Link href="/superadmin">
                     <Crown className="size-4 text-[#2997ff]" />
                     <span className="font-medium text-foreground">Panel de Boticas</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                  <Link href="/superadmin/metricas">
+                    <BarChart3 className="size-4 text-sky-400" />
+                    <span className="font-medium text-foreground">Métricas SaaS</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                  <Link href="/superadmin/planes">
+                    <CreditCard className="size-4 text-emerald-400" />
+                    <span className="font-medium text-foreground">Planes & Límites</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">

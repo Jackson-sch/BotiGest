@@ -30,8 +30,18 @@ import {
   consultarRucRegistroAction,
   registrarBoticaAction,
 } from './actions';
+import type { PlanSaasItem } from '@/features/superadmin/types';
 
-export function RegistroForm() {
+interface RegistroFormProps {
+  planes?: PlanSaasItem[];
+}
+
+export function RegistroForm({ planes = [] }: RegistroFormProps) {
+  const defaultPlan = React.useMemo(() => {
+    const hasPro = planes.find((p) => p.codigo === 'pro');
+    return hasPro ? hasPro.codigo : planes[0]?.codigo || 'pro';
+  }, [planes]);
+
   const [ruc, setRuc] = React.useState('');
   const [razonSocial, setRazonSocial] = React.useState('');
   const [nombreComercial, setNombreComercial] = React.useState('');
@@ -39,7 +49,12 @@ export function RegistroForm() {
   const [telefono, setTelefono] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [autorizacionDigemid, setAutorizacionDigemid] = React.useState('');
-  const [plan, setPlan] = React.useState<'basico' | 'pro' | 'cadena'>('pro');
+  const [plan, setPlan] = React.useState<string>(defaultPlan);
+
+  const selectedPlanInfo = React.useMemo(
+    () => planes.find((p) => p.codigo === plan),
+    [planes, plan]
+  );
 
   const [nombres, setNombres] = React.useState('');
   const [apellidos, setApellidos] = React.useState('');
@@ -235,16 +250,39 @@ export function RegistroForm() {
 
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-[#f5f5f7]">Plan Solicitado *</label>
-              <Select value={plan} onValueChange={(v: 'basico' | 'pro' | 'cadena') => setPlan(v)}>
+              <Select value={plan} onValueChange={(v) => setPlan(v)}>
                 <SelectTrigger className="rounded-xl border-white/10 bg-white/[0.03] text-[#f5f5f7]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="basico">Básico (1 Sede · 1 Caja)</SelectItem>
-                  <SelectItem value="pro">Pro (DIGEMID + SUNAT Completo)</SelectItem>
-                  <SelectItem value="cadena">Cadena (Multi-Sucursal)</SelectItem>
+                  {planes.length > 0 ? (
+                    planes.map((p) => (
+                      <SelectItem key={p.codigo} value={p.codigo}>
+                        {p.nombre} · S/ {p.precio_mensual}/mes (
+                        {p.max_sucursales ? `${p.max_sucursales} sede(s)` : 'Sedes ilimitadas'})
+                      </SelectItem>
+                    ))
+                  ) : (
+                    <>
+                      <SelectItem value="basico">Plan Básico (1 Sede · 1 Caja)</SelectItem>
+                      <SelectItem value="pro">Plan Pro (DIGEMID + SUNAT Completo)</SelectItem>
+                      <SelectItem value="cadena">Plan Cadena (Multi-Sucursal)</SelectItem>
+                    </>
+                  )}
                 </SelectContent>
               </Select>
+              {selectedPlanInfo && (
+                <p className="text-[11px] text-[#a1a1a6] leading-snug">
+                  {selectedPlanInfo.descripcion} ·{' '}
+                  {selectedPlanInfo.max_usuarios
+                    ? `Hasta ${selectedPlanInfo.max_usuarios} usuarios`
+                    : 'Usuarios ilimitados'}{' '}
+                  ·{' '}
+                  {selectedPlanInfo.max_cajas
+                    ? `${selectedPlanInfo.max_cajas} caja(s)`
+                    : 'Cajas ilimitadas'}
+                </p>
+              )}
             </div>
 
             <div className="space-y-1.5">

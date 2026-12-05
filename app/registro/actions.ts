@@ -17,7 +17,7 @@ const registroBoticaSchema = z.object({
   telefono: z.string().trim().min(6, 'Ingrese un teléfono o WhatsApp de contacto.'),
   email: z.string().trim().email('Ingrese un correo electrónico válido.'),
   autorizacion_digemid: z.string().trim().optional().default(''),
-  plan: z.enum(['basico', 'pro', 'cadena']).default('pro'),
+  plan: z.string().trim().min(2).max(40).default('pro'),
   propietario_nombres: z.string().trim().min(2, 'Ingrese los nombres del propietario.'),
   propietario_apellidos: z.string().trim().min(2, 'Ingrese los apellidos del propietario.'),
   propietario_dni: z
@@ -92,7 +92,20 @@ export async function registrarBoticaAction(input: RegistroBoticaInput): Promise
       };
     }
 
-    // 3. Crear Tenant en estado 'pendiente' y activo = false
+    // 3. Verificar que el plan solicitado exista y esté activo
+    const planRes = await client.query<{ codigo: string }>(
+      'SELECT codigo FROM public.planes_saas WHERE codigo = $1 AND activo = true LIMIT 1',
+      [data.plan]
+    );
+    if (planRes.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return {
+        success: false,
+        error: 'El plan seleccionado no está disponible actualmente.',
+      };
+    }
+
+    // 4. Crear Tenant en estado 'pendiente' y activo = false
     const tenantConfig = {
       max_descuento_cajero_pct: 10,
       igv_pct: 18,

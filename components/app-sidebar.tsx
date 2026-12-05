@@ -26,6 +26,8 @@ import {
   Globe,
   Layers,
   Crown,
+  CreditCard,
+  BarChart3,
 } from "lucide-react"
 
 import { NavMain, type NavMainGroup } from "@/components/nav-main"
@@ -297,6 +299,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               icon: Crown,
               badge: "SAAS",
               badgeColor: "bg-[#0071e3]/15 text-[#0071e3] dark:text-[#2997ff]",
+            },
+            {
+              title: "Métricas SaaS",
+              url: "/superadmin/metricas",
+              icon: BarChart3,
+            },
+            {
+              title: "Planes & Límites",
+              url: "/superadmin/planes",
+              icon: CreditCard,
             },
             {
               title: "Mi Cuenta Superadmin",

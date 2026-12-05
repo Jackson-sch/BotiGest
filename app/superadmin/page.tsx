@@ -2,7 +2,11 @@ import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
 import { getSessionUser } from '@/lib/auth';
-import { obtenerBoticasSuperadmin, SuperadminDashboard } from '@/features/superadmin';
+import {
+  obtenerBoticasSuperadmin,
+  obtenerPlanesSuperadmin,
+  SuperadminDashboard,
+} from '@/features/superadmin';
 
 async function SuperadminContent() {
   await connection();
@@ -11,9 +15,12 @@ async function SuperadminContent() {
     redirect('/sin-acceso?ruta=/superadmin');
   }
 
-  const boticas = await obtenerBoticasSuperadmin();
+  const [boticas, planes] = await Promise.all([
+    obtenerBoticasSuperadmin(),
+    obtenerPlanesSuperadmin(),
+  ]);
 
-  return <SuperadminDashboard initialBoticas={boticas} />;
+  return <SuperadminDashboard initialBoticas={boticas} planes={planes} />;
 }
 
 export default function SuperadminPage() {

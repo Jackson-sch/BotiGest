@@ -1,12 +1,21 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { BotiGestLogo } from '@/components/ui/botigest-logo';
 import { RegistroForm } from './registro-form';
 import { ShieldCheck } from 'lucide-react';
+import { obtenerPlanesPublicosRegistro } from '@/lib/plan-limits';
 
 export const metadata: Metadata = {
   title: 'Registrar Botica · BotiGest',
   description: 'Solicitud de alta para nuevas boticas y farmacias en BotiGest',
 };
+
+async function RegistroContent() {
+  await connection();
+  const planes = await obtenerPlanesPublicosRegistro();
+  return <RegistroForm planes={planes} />;
+}
 
 export default function RegistroPage() {
   return (
@@ -22,7 +31,13 @@ export default function RegistroPage() {
       </header>
 
       <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex-1 flex items-center">
-        <RegistroForm />
+        <Suspense
+          fallback={
+            <div className="w-full h-96 rounded-3xl bg-white/[0.03] border border-white/[0.06] animate-pulse" />
+          }
+        >
+          <RegistroContent />
+        </Suspense>
       </main>
 
       <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-5 text-center text-[11px] text-[#86868b] border-t border-white/[0.06]">

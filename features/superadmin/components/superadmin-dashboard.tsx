@@ -1,6 +1,8 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Crown,
@@ -18,6 +20,10 @@ import {
   ShieldAlert,
   Loader2,
   RotateCcw,
+  CreditCard,
+  CalendarClock,
+  Save,
+  BarChart3,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card } from '@/components/ui/card';
@@ -37,21 +43,52 @@ import {
   rechazarBoticaAction,
   suspenderBoticaAction,
   cambiarPlanBoticaAction,
+  actualizarVencimientoPlanAction,
 } from '../actions';
-import type { BoticaTenantSummary, PlanBotica } from '../types';
+import type { BoticaTenantSummary, PlanBotica, PlanSaasItem } from '../types';
 
 interface SuperadminDashboardProps {
   initialBoticas: BoticaTenantSummary[];
+  planes: PlanSaasItem[];
 }
 
 type FiltroEstado = 'todas' | 'pendiente' | 'aprobado' | 'inactivas';
 
 export function SuperadminDashboard({
   initialBoticas,
+  planes,
 }: SuperadminDashboardProps) {
+  const router = useRouter();
   const [filtro, setFiltro] = React.useState<FiltroEstado>('pendiente');
   const [busqueda, setBusqueda] = React.useState('');
   const [loadingId, setLoadingId] = React.useState<string | null>(null);
+  const [venceDrafts, setVenceDrafts] = React.useState<Record<string, string>>(() => {
+    const map: Record<string, string> = {};
+    for (const b of initialBoticas) {
+      map[b.id] = b.plan_vence_at || '';
+    }
+    return map;
+  });
+
+  React.useEffect(() => {
+    setVenceDrafts((prev) => {
+      const next = { ...prev };
+      for (const b of initialBoticas) {
+        if (next[b.id] === undefined) {
+          next[b.id] = b.plan_vence_at || '';
+        }
+      }
+      return next;
+    });
+  }, [initialBoticas]);
+
+  const planByCodigo = React.useMemo(() => {
+    const map = new Map<string, PlanSaasItem>();
+    for (const p of planes) {
+      map.set(p.codigo, p);
+    }
+    return map;
+  }, [planes]);
 
   // Modal de rechazo
   const [rejectTarget, setRejectTarget] = React.useState<BoticaTenantSummary | null>(null);
@@ -139,8 +176,25 @@ export function SuperadminDashboard({
       const res = await cambiarPlanBoticaAction(botica.id, plan);
       if (res.success) {
         toast.success(`${botica.nombre_comercial}: ${res.message}`);
+        router.refresh();
       } else {
         toast.error(res.error || 'No se pudo cambiar el plan.');
+      }
+    } finally {
+      setLoadingId(null);
+    }
+  };
+
+  const handleGuardarVigencia = async (botica: BoticaTenantSummary) => {
+    setLoadingId(botica.id);
+    try {
+      const fecha = venceDrafts[botica.id]?.trim() || null;
+      const res = await actualizarVencimientoPlanAction(botica.id, fecha);
+      if (res.success) {
+        toast.success(`${botica.nombre_comercial}: ${res.message}`);
+        router.refresh();
+      } else {
+        toast.error(res.error || 'No se pudo actualizar la vigencia.');
       }
     } finally {
       setLoadingId(null);
@@ -177,6 +231,29 @@ export function SuperadminDashboard({
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Aprueba solicitudes de nuevas boticas, asigna planes y controla el acceso a la plataforma.
           </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Button
+            asChild
+            variant="outline"
+            className="h-9 rounded-xl border-border/60 bg-white/[0.03] hover:bg-white/[0.08] gap-1.5 text-xs shrink-0"
+          >
+            <Link href="/superadmin/metricas">
+              <BarChart3 className="h-4 w-4 text-emerald-400" />
+              <span>Métricas SaaS</span>
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            className="h-9 rounded-xl border-[#0071e3]/30 bg-[#0071e3]/10 text-[#2997ff] hover:bg-[#0071e3]/15 gap-1.5 text-xs shrink-0"
+          >
+            <Link href="/superadmin/planes">
+              <CreditCard className="h-4 w-4" />
+              <span>Configurar Planes</span>
+            </Link>
+          </Button>
         </div>
       </div>
 
@@ -271,6 +348,18 @@ export function SuperadminDashboard({
         <div className="grid grid-cols-1 gap-3.5">
           {boticasFiltradas.map((botica) => {
             const isBusy = loadingId === botica.id;
+            const planInfo = planByCodigo.get(botica.plan);
+            const hoyIso = new Date().toISOString().slice(0, 10);
+            const venceStatus = (() => {
+              if (!botica.plan_vence_at) return null;
+              if (botica.plan_vence_at < hoyIso) return 'vencido';
+              const diffDays = Math.ceil(
+                (new Date(botica.plan_vence_at).getTime() - new Date(hoyIso).getTime()) /
+                  (1000 * 60 * 60 * 24)
+              );
+              if (diffDays <= 7) return 'por_vencer';
+              return 'vigente';
+            })();
 
             return (
               <Card
@@ -306,6 +395,16 @@ export function SuperadminDashboard({
                         Rechazada
                       </Badge>
                     )}
+                    {venceStatus === 'vencido' && (
+                      <Badge variant="destructive" className="text-[10px] gap-1">
+                        <CalendarClock className="h-3 w-3" /> Suscripción Vencida
+                      </Badge>
+                    )}
+                    {venceStatus === 'por_vencer' && (
+                      <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px] gap-1">
+                        <CalendarClock className="h-3 w-3" /> Por vencer
+                      </Badge>
+                    )}
                   </div>
 
                   <p className="text-xs text-muted-foreground">{botica.razon_social}</p>
@@ -330,9 +429,14 @@ export function SuperadminDashboard({
                         <Mail className="h-3 w-3" /> {botica.contacto_email}
                       </span>
                     )}
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3 w-3" /> {botica.total_sucursales} sede(s) ·{' '}
-                      {botica.total_usuarios} usuario(s)
+                    <span className="flex items-center gap-1 font-mono">
+                      <MapPin className="h-3 w-3" />
+                      {botica.total_sucursales}
+                      {planInfo?.max_sucursales ? `/${planInfo.max_sucursales}` : ''} sede(s) ·{' '}
+                      {botica.total_usuarios}
+                      {planInfo?.max_usuarios ? `/${planInfo.max_usuarios}` : ''} usuario(s) ·{' '}
+                      {botica.total_cajas}
+                      {planInfo?.max_cajas ? `/${planInfo.max_cajas}` : ''} caja(s)
                     </span>
                     <span className="font-mono">Registro: {botica.created_at}</span>
                   </div>
@@ -347,18 +451,54 @@ export function SuperadminDashboard({
 
                 {/* Controles y Acciones */}
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-1">
+                    <Input
+                      type="date"
+                      title="Fecha de vencimiento del plan"
+                      value={venceDrafts[botica.id] ?? ''}
+                      onChange={(e) =>
+                        setVenceDrafts((prev) => ({ ...prev, [botica.id]: e.target.value }))
+                      }
+                      disabled={isBusy}
+                      className="h-9 w-36 rounded-xl text-xs font-mono"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      disabled={isBusy}
+                      onClick={() => handleGuardarVigencia(botica)}
+                      title="Guardar fecha de vencimiento"
+                      className="h-9 w-9 rounded-xl shrink-0"
+                    >
+                      <Save className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+
                   <Select
                     value={botica.plan}
                     onValueChange={(val: PlanBotica) => handleCambiarPlan(botica, val)}
                     disabled={isBusy}
                   >
-                    <SelectTrigger className="w-32 h-9 rounded-xl text-xs">
+                    <SelectTrigger className="w-40 h-9 rounded-xl text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="basico">Plan Básico</SelectItem>
-                      <SelectItem value="pro">Plan Pro</SelectItem>
-                      <SelectItem value="cadena">Plan Cadena</SelectItem>
+                      {planes.length > 0 ? (
+                        planes
+                          .filter((p) => p.activo || p.codigo === botica.plan)
+                          .map((p) => (
+                            <SelectItem key={p.codigo} value={p.codigo}>
+                              {p.nombre} · S/{p.precio_mensual}
+                            </SelectItem>
+                          ))
+                      ) : (
+                        <>
+                          <SelectItem value="basico">Plan Básico</SelectItem>
+                          <SelectItem value="pro">Plan Pro</SelectItem>
+                          <SelectItem value="cadena">Plan Cadena</SelectItem>
+                        </>
+                      )}
                     </SelectContent>
                   </Select>
 

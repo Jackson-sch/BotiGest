@@ -2,6 +2,7 @@
 
 import { pool } from '@/lib/db';
 import { getSessionUser, hashPin, signSession, AUTH_COOKIE_NAME } from '@/lib/auth';
+import { validarCuotaUsuarios, validarCuotaCajas } from '@/lib/plan-limits';
 import { cookies } from 'next/headers';
 import {
   guardarUsuarioSchema,
@@ -53,6 +54,11 @@ export async function guardarUsuarioAction(
       tenantId = tRes.rows[0]?.id;
     }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
+
+    const cuotaCajas = await validarCuotaCajas(tenantId);
+    if (!cuotaCajas.allowed) {
+      throw new Error(cuotaCajas.error || 'Se alcanzó el límite de cajas de tu plan.');
+    }
 
     let userId = input.id;
 
@@ -133,6 +139,13 @@ export async function guardarUsuarioAction(
         throw new Error(`Ya existe un usuario registrado con el DNI ${input.dni}.`);
       }
 
+      if (input.activo !== false) {
+        const cuota = await validarCuotaUsuarios(tenantId);
+        if (!cuota.allowed) {
+          throw new Error(cuota.error || 'Se alcanzó el límite de usuarios de tu plan.');
+        }
+      }
+
       const hashed = await hashPin(input.pin.trim());
       const insRes = await client.query(
         `insert into public.perfiles (
@@ -198,6 +211,16 @@ export async function toggleEstadoUsuarioAction(
     return { success: false, error: 'No puede desactivar su propio perfil activo.' };
   }
 
+  if (activo) {
+    const cuota = await validarCuotaUsuarios(currentUser.tenantId);
+    if (!cuota.allowed) {
+      return {
+        success: false,
+        error: cuota.error || 'Se alcanzó el límite de usuarios activos de tu plan.',
+      };
+    }
+  }
+
   const client = await pool.connect();
   try {
     const res = await client.query(
@@ -251,6 +274,11 @@ export async function guardarCajaAction(
       tenantId = tRes.rows[0]?.id;
     }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
+
+    const cuotaCajas = await validarCuotaCajas(tenantId);
+    if (!cuotaCajas.allowed) {
+      throw new Error(cuotaCajas.error || 'Se alcanzó el límite de cajas de tu plan.');
+    }
 
     // 1. Crear caja
     const insCaja = await client.query(
