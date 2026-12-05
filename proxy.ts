@@ -27,6 +27,15 @@ function getRedirectUrl(pathname: string, request: NextRequest): URL {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/sw.js' ||
+    pathname === '/offline'
+  ) {
+    return NextResponse.next();
+  }
+
   const sessionToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
   const isPublicAuthPage = pathname === '/login' || pathname === '/registro';
@@ -91,6 +100,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|webmanifest)$).*)',
   ],
 };

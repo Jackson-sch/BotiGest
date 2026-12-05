@@ -1,22 +1,30 @@
 // BotiGest Service Worker - Offline Resilience & Fast POS Caching
-const CACHE_NAME = 'botigest-cache-v1';
+const CACHE_NAME = 'botigest-cache-v2';
 
 const STATIC_PRECACHE = [
-  '/',
-  '/pos',
   '/offline',
+  '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/apple-touch-icon.png',
 ];
 
-// Instalar y precachear recursos esenciales
+// Instalar y precachear recursos esenciales (tolerante a fallos individuales)
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_PRECACHE))
+      .then((cache) =>
+        Promise.allSettled(
+          STATIC_PRECACHE.map(async (url) => {
+            const res = await fetch(url, { cache: 'reload' });
+            if (res.ok && !res.redirected) {
+              await cache.put(url, res);
+            }
+          })
+        )
+      )
       .then(() => self.skipWaiting())
       .catch((err) => console.warn('[PWA] Fallo en precacheo inicial:', err))
   );
@@ -51,8 +59,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // No interceptar llamadas API internas o de autenticación para no congelar datos dinámicos
-  if (url.pathname.startsWith('/api/')) {
+  // No interceptar llamadas API, Service Worker ni Manifiesto para permitir actualizaciones limpias
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname === '/sw.js' ||
+    url.pathname === '/manifest.webmanifest'
+  ) {
     return;
   }
 
@@ -61,8 +73,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Si la respuesta es válida, clonar a caché
-          if (response && response.status === 200) {
+          // Solo cachear respuestas válidas propias y no redirigidas (evita cachear redirects a /login)
+          if (response && response.status === 200 && !response.redirected && response.type === 'basic') {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
           }
@@ -97,7 +109,7 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cachedResponse) => {
         const fetchPromise = fetch(request)
           .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
+            if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
               const responseClone = networkResponse.clone();
               caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
             }

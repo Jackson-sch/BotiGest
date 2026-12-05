@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Download, WifiOff, X, RefreshCw } from 'lucide-react';
+import { Share, WifiOff, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { BotiGestIcon } from '@/components/ui/botigest-logo';
@@ -15,16 +15,21 @@ interface BeforeInstallPromptEvent extends Event {
 export function PwaManager() {
   const [deferredPrompt, setDeferredPrompt] = React.useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallBanner, setShowInstallBanner] = React.useState(false);
+  const [showIosHint, setShowIosHint] = React.useState(false);
   const [isOffline, setIsOffline] = React.useState(false);
 
-  // 1. Registro del Service Worker
+  // 1. Registro del Service Worker y detección de plataforma
   React.useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      // Registrar el service worker en la raíz
+    if (typeof window === 'undefined') return;
+
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+
+    if ('serviceWorker' in navigator) {
       navigator.serviceWorker
         .register('/sw.js', { scope: '/' })
         .then((reg) => {
-          // Detectar nuevas versiones del service worker
           reg.onupdatefound = () => {
             const installingWorker = reg.installing;
             if (installingWorker) {
@@ -53,29 +58,41 @@ export function PwaManager() {
       toast.warning('Sin conexión. Trabajando en modo local (PWA Offline).');
     };
 
-    if (typeof window !== 'undefined') {
-      setIsOffline(!navigator.onLine);
-      window.addEventListener('online', handleOnline);
-      window.addEventListener('offline', handleOffline);
+    setIsOffline(!navigator.onLine);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    // 3. Captura del evento de instalación PWA (Chrome/Edge/Android) o guía iOS Safari
+    const dismissed = sessionStorage.getItem('pwa_install_dismissed');
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (isIos && !isStandalone && !dismissed) {
+      setShowIosHint(true);
     }
 
-    // 3. Captura del evento de instalación PWA
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
+      if (isStandalone) return;
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      // No mostrar inmediatamente si ya fue descartado en esta sesión
-      const dismissed = sessionStorage.getItem('pwa_install_dismissed');
-      if (!dismissed) {
+      if (!sessionStorage.getItem('pwa_install_dismissed')) {
         setShowInstallBanner(true);
       }
     };
 
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null);
+      setShowInstallBanner(false);
+      setShowIosHint(false);
+    };
+
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
 
@@ -92,6 +109,7 @@ export function PwaManager() {
 
   const handleDismissInstall = () => {
     setShowInstallBanner(false);
+    setShowIosHint(false);
     sessionStorage.setItem('pwa_install_dismissed', 'true');
   };
 
@@ -109,12 +127,12 @@ export function PwaManager() {
         </aside>
       )}
 
-      {/* Banner flotante elegante para instalar PWA */}
+      {/* Banner flotante elegante para instalar PWA (Android / Chrome / Desktop) */}
       {showInstallBanner && (
         <aside
           role="region"
           aria-label="Instalación de aplicación BotiGest"
-          className="fixed bottom-4 right-4 z-50 max-w-sm p-4 rounded-3xl apple-glass border border-white/[0.12] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 flex items-center gap-3.5"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 z-50 sm:max-w-sm p-4 rounded-3xl apple-glass border border-white/[0.12] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 flex items-center gap-3.5"
         >
           <BotiGestIcon size={40} className="shadow-md" />
           <div className="flex-1 min-w-0">
@@ -122,7 +140,7 @@ export function PwaManager() {
               Instalar BotiGest
             </h2>
             <p className="text-[11px] text-muted-foreground leading-snug">
-              Acceso rápido desde el escritorio o tablet, con soporte sin conexión.
+              Acceso rápido como app nativa en tu móvil o tablet, con soporte sin conexión.
             </p>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -133,15 +151,44 @@ export function PwaManager() {
             >
               Instalar
             </Button>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={handleDismissInstall}
-              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
+              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
               aria-label="Cerrar aviso"
             >
               <X className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
+        </aside>
+      )}
+
+      {/* Guía rápida de instalación en iOS Safari */}
+      {showIosHint && !showInstallBanner && (
+        <aside
+          role="region"
+          aria-label="Instalar BotiGest en iPhone o iPad"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 z-50 sm:max-w-sm p-4 rounded-3xl apple-glass border border-white/[0.12] shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 flex items-center gap-3.5"
+        >
+          <BotiGestIcon size={40} className="shadow-md" />
+          <div className="flex-1 min-w-0">
+            <h2 className="text-xs font-semibold text-foreground tracking-tight">
+              Instalar BotiGest en iOS
+            </h2>
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              Toca <Share className="inline h-3.5 w-3.5 mx-0.5 text-[#0071e3]" /> <strong>Compartir</strong> y elige <strong>Agregar a inicio</strong>.
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleDismissInstall}
+            className="h-7 w-7 rounded-lg text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+            aria-label="Cerrar aviso"
+          >
+            <X className="h-4 w-4" />
+          </Button>
         </aside>
       )}
     </>
