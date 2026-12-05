@@ -137,6 +137,7 @@ export async function obtenerDirectorTecnico() {
     from public.perfiles p
     join public.sucursales s on s.director_tecnico_id = p.id
     where p.rol = 'director_tecnico'
+      and coalesce(p.es_superadmin, false) = false
     limit 1;
   `;
 

@@ -20,19 +20,27 @@ export async function obtenerBoticasSuperadmin(): Promise<BoticaTenantSummary[]>
         (
           select p.nombres || ' ' || p.apellidos
           from public.perfiles p
-          where p.tenant_id = t.id and p.rol in ('propietario', 'administrador')
+          where p.tenant_id = t.id
+            and p.rol in ('propietario', 'administrador')
+            and coalesce(p.es_superadmin, false) = false
           order by (case when p.rol = 'propietario' then 0 else 1 end), p.created_at asc
           limit 1
         ) as propietario_nombre,
         (
           select p.dni
           from public.perfiles p
-          where p.tenant_id = t.id and p.rol in ('propietario', 'administrador')
+          where p.tenant_id = t.id
+            and p.rol in ('propietario', 'administrador')
+            and coalesce(p.es_superadmin, false) = false
           order by (case when p.rol = 'propietario' then 0 else 1 end), p.created_at asc
           limit 1
         ) as propietario_dni,
         (select count(*)::int from public.sucursales s where s.tenant_id = t.id) as total_sucursales,
-        (select count(*)::int from public.perfiles u where u.tenant_id = t.id) as total_usuarios
+        (
+          select count(*)::int
+          from public.perfiles u
+          where u.tenant_id = t.id and coalesce(u.es_superadmin, false) = false
+        ) as total_usuarios
       from public.tenants t
       order by
         case coalesce(t.estado_aprobacion, 'aprobado')

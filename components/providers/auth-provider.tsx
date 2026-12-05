@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const canAccess = React.useCallback(
     (route: string) => {
       if (!user) return false;
-      return isRouteAllowed(route, user.rol);
+      return isRouteAllowed(route, user.rol, user.isSuperAdmin);
     },
     [user]
   );

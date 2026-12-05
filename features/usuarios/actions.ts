@@ -27,6 +27,13 @@ export async function guardarUsuarioAction(
     return { success: false, error: 'Debe iniciar sesión para administrar usuarios.' };
   }
 
+  if (currentUser.isSuperAdmin) {
+    return {
+      success: false,
+      error: 'El Superadministrador no administra personal interno de boticas.',
+    };
+  }
+
   if (currentUser.rol !== 'administrador' && currentUser.rol !== 'propietario') {
     return {
       success: false,
@@ -50,6 +57,29 @@ export async function guardarUsuarioAction(
     let userId = input.id;
 
     if (userId) {
+      // Verificar que pertenezca a esta botica y que no sea una cuenta Superadmin
+      const targetRes = await client.query(
+        `select id, coalesce(es_superadmin, false) as es_superadmin
+         from public.perfiles
+         where id = $1 and tenant_id = $2`,
+        [userId, tenantId]
+      );
+      if (targetRes.rows.length === 0) {
+        throw new Error('Usuario no encontrado en esta botica.');
+      }
+      if (targetRes.rows[0].es_superadmin) {
+        throw new Error('No está permitido modificar la cuenta del Superadministrador.');
+      }
+
+      // Verificar DNI único global (el acceso usa DNI como identificador principal)
+      const dniConflict = await client.query(
+        `select id from public.perfiles where dni = $1 and id <> $2 limit 1`,
+        [input.dni.trim(), userId]
+      );
+      if (dniConflict.rows.length > 0) {
+        throw new Error(`Ya existe otro usuario registrado con el DNI ${input.dni}.`);
+      }
+
       // 1. ACTUALIZAR USUARIO
       if (input.pin && input.pin.trim().length >= 4) {
         const hashed = await hashPin(input.pin.trim());
@@ -57,7 +87,7 @@ export async function guardarUsuarioAction(
           `update public.perfiles
            set nombres = $1, apellidos = $2, dni = $3, cqfp = $4,
                rol = $5, pin_hash = $6, activo = $7, updated_at = now()
-           where id = $8 and tenant_id = $9`,
+           where id = $8 and tenant_id = $9 and coalesce(es_superadmin, false) = false`,
           [
             input.nombres.trim(),
             input.apellidos.trim(),
@@ -75,7 +105,7 @@ export async function guardarUsuarioAction(
           `update public.perfiles
            set nombres = $1, apellidos = $2, dni = $3, cqfp = $4,
                rol = $5, activo = $6, updated_at = now()
-           where id = $7 and tenant_id = $8`,
+           where id = $7 and tenant_id = $8 and coalesce(es_superadmin, false) = false`,
           [
             input.nombres.trim(),
             input.apellidos.trim(),
@@ -94,10 +124,10 @@ export async function guardarUsuarioAction(
         throw new Error('Debe asignar un PIN de acceso numérico (mínimo 4 dígitos) para el nuevo usuario.');
       }
 
-      // Verificar DNI único
+      // Verificar DNI único global
       const exist = await client.query(
-        `select id from public.perfiles where dni = $1 and tenant_id = $2`,
-        [input.dni.trim(), tenantId]
+        `select id from public.perfiles where dni = $1 limit 1`,
+        [input.dni.trim()]
       );
       if (exist.rows.length > 0) {
         throw new Error(`Ya existe un usuario registrado con el DNI ${input.dni}.`);
@@ -155,7 +185,12 @@ export async function toggleEstadoUsuarioAction(
   activo: boolean
 ): Promise<{ success: boolean; error?: string }> {
   const currentUser = await getSessionUser();
-  if (!currentUser || (currentUser.rol !== 'administrador' && currentUser.rol !== 'propietario')) {
+  if (
+    !currentUser ||
+    currentUser.isSuperAdmin ||
+    !currentUser.tenantId ||
+    (currentUser.rol !== 'administrador' && currentUser.rol !== 'propietario')
+  ) {
     return { success: false, error: 'No autorizado para cambiar el estado de usuarios.' };
   }
 
@@ -165,10 +200,18 @@ export async function toggleEstadoUsuarioAction(
 
   const client = await pool.connect();
   try {
-    await client.query(
-      `update public.perfiles set activo = $1, updated_at = now() where id = $2`,
-      [activo, userId]
+    const res = await client.query(
+      `update public.perfiles
+          set activo = $1, updated_at = now()
+        where id = $2
+          and tenant_id = $3
+          and coalesce(es_superadmin, false) = false`,
+      [activo, userId, currentUser.tenantId]
     );
+
+    if (res.rowCount === 0) {
+      return { success: false, error: 'Usuario no encontrado o protegido.' };
+    }
 
     revalidatePath('/usuarios');
     return { success: true };
@@ -298,10 +341,10 @@ export async function actualizarPerfilQFAction(
 
   const client = await pool.connect();
   try {
-    // 1. Verificar si el DNI ya pertenece a otro usuario
+    // 1. Verificar si el DNI ya pertenece a otro usuario en la plataforma
     const checkDni = await client.query(
-      `select id from public.perfiles where dni = $1 and id <> $2 and tenant_id = $3 limit 1`,
-      [dni, currentUser.id, currentUser.tenantId]
+      `select id from public.perfiles where dni = $1 and id <> $2 limit 1`,
+      [dni, currentUser.id]
     );
     if (checkDni.rows.length > 0) {
       return { success: false, error: `Ya existe otro usuario registrado con el DNI ${dni}.` };

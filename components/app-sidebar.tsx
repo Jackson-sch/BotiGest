@@ -207,8 +207,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     setMounted(true)
   }, [])
 
-  // Cargar sucursales reales y sede activa desde la API
+  // Cargar sucursales reales y sede activa desde la API (solo para usuarios de botica)
   React.useEffect(() => {
+    if (!currentUser || currentUser.isSuperAdmin) return
     async function loadSucursales() {
       try {
         const res = await fetch('/api/sucursales')
@@ -223,7 +224,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       }
     }
     loadSucursales()
-  }, [])
+  }, [currentUser?.id, currentUser?.isSuperAdmin])
 
   // Cambiar de sucursal activa con persistencia en cookie y recarga de datos en tiempo real
   const handleSelectSucursal = async (id: string, nombre: string) => {
@@ -256,10 +257,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     return found ? found.nombre : (currentUser?.sucursalNombre || 'Sede Principal')
   }, [activeSucursalId, sucursales, currentUser])
 
+  const isSuperAdmin = Boolean(mounted && currentUser?.isSuperAdmin)
+
   const displayUser = currentUser
     ? {
         name: currentUser.nombreCompleto,
-        email: currentUser.cqfp
+        email: currentUser.isSuperAdmin
+          ? "Superadministrador SaaS"
+          : currentUser.cqfp
           ? currentUser.cqfp
           : currentUser.rol === "administrador"
           ? "Administrador General"
@@ -269,47 +274,71 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           ? "Responsable de Almacén & Lotes"
           : "Personal Farmacéutico",
         avatar: "",
-        role: currentUser.cqfp ? `${currentUser.cqfp} · ${currentUser.rol}` : currentUser.rol,
+        role: currentUser.isSuperAdmin
+          ? "Consola Global · Superadmin"
+          : currentUser.cqfp
+          ? `${currentUser.cqfp} · ${currentUser.rol}`
+          : currentUser.rol,
       }
     : boticaData.user
 
-  // Filtrar grupos y módulos según los permisos del rol del usuario
+  // Filtrar grupos y módulos según los permisos del rol del usuario (aislamiento total para Superadmin)
   const filteredNavGroups = React.useMemo(() => {
     if (!currentUser) return boticaData.navGroups
 
-    const baseGroups = boticaData.navGroups
-      .map((group) => ({
-        ...group,
-        items: group.items.filter((item) => isRouteAllowed(item.url, currentUser.rol)),
-      }))
-      .filter((group) => group.items.length > 0)
-
-    if (mounted && currentUser.isSuperAdmin) {
+    if (isSuperAdmin) {
       return [
-        ...baseGroups,
         {
           label: "PLATAFORMA SAAS",
           items: [
             {
-              title: "Panel Superadmin",
+              title: "Panel de Boticas",
               url: "/superadmin",
               icon: Crown,
               badge: "SAAS",
               badgeColor: "bg-[#0071e3]/15 text-[#0071e3] dark:text-[#2997ff]",
             },
+            {
+              title: "Mi Cuenta Superadmin",
+              url: "/perfil",
+              icon: ShieldCheck,
+            },
           ],
         },
-      ]
+      ] as NavMainGroup[]
     }
 
-    return baseGroups
-  }, [currentUser, mounted])
+    return boticaData.navGroups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => isRouteAllowed(item.url, currentUser.rol, false)),
+      }))
+      .filter((group) => group.items.length > 0)
+  }, [currentUser, isSuperAdmin])
 
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
+            {isSuperAdmin ? (
+              <SidebarMenuButton size="lg" className="cursor-default hover:bg-transparent">
+                <BotiGestIcon size={32} className="rounded-lg shadow-sm" />
+                <div className="grid flex-1 text-left text-xs leading-tight">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate font-bold text-foreground tracking-tight">
+                      Boti<span className="text-primary">Gest</span>
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 rounded bg-[#0071e3]/15 text-[#2997ff] border border-[#0071e3]/30">
+                      SAAS
+                    </span>
+                  </div>
+                  <span className="truncate text-muted-foreground text-[11px]">
+                    Consola Superadmin
+                  </span>
+                </div>
+              </SidebarMenuButton>
+            ) : (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
@@ -392,17 +421,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
+            )}
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
       <SidebarContent>
         <NavMain groups={filteredNavGroups} />
-        <NavSecondary items={boticaData.navSecondary} className="mt-auto" />
+        {!isSuperAdmin && <NavSecondary items={boticaData.navSecondary} className="mt-auto" />}
       </SidebarContent>
 
       <SidebarFooter>
-        <NavUser user={displayUser} />
+        <NavUser user={displayUser} isSuperAdmin={isSuperAdmin} />
       </SidebarFooter>
     </Sidebar>
   )

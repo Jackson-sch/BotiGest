@@ -42,14 +42,12 @@ import type { BoticaTenantSummary, PlanBotica } from '../types';
 
 interface SuperadminDashboardProps {
   initialBoticas: BoticaTenantSummary[];
-  currentTenantId: string;
 }
 
 type FiltroEstado = 'todas' | 'pendiente' | 'aprobado' | 'inactivas';
 
 export function SuperadminDashboard({
   initialBoticas,
-  currentTenantId,
 }: SuperadminDashboardProps) {
   const [filtro, setFiltro] = React.useState<FiltroEstado>('pendiente');
   const [busqueda, setBusqueda] = React.useState('');
@@ -272,7 +270,6 @@ export function SuperadminDashboard({
       ) : (
         <div className="grid grid-cols-1 gap-3.5">
           {boticasFiltradas.map((botica) => {
-            const isSelf = botica.id === currentTenantId;
             const isBusy = loadingId === botica.id;
 
             return (
@@ -307,11 +304,6 @@ export function SuperadminDashboard({
                     {botica.estado_aprobacion === 'rechazado' && (
                       <Badge variant="destructive" className="text-[10px]">
                         Rechazada
-                      </Badge>
-                    )}
-                    {isSelf && (
-                      <Badge className="bg-[#0071e3]/15 text-[#2997ff] border-[#0071e3]/30 text-[10px]">
-                        Botica Matriz (Principal)
                       </Badge>
                     )}
                   </div>
@@ -394,7 +386,7 @@ export function SuperadminDashboard({
                     </Button>
                   )}
 
-                  {botica.estado_aprobacion === 'pendiente' && !isSelf && (
+                  {botica.estado_aprobacion === 'pendiente' && (
                     <Button
                       type="button"
                       size="sm"
@@ -411,7 +403,7 @@ export function SuperadminDashboard({
                     </Button>
                   )}
 
-                  {botica.estado_aprobacion === 'aprobado' && botica.activo && !isSelf && (
+                  {botica.estado_aprobacion === 'aprobado' && botica.activo && (
                     <Button
                       type="button"
                       size="sm"

@@ -54,7 +54,7 @@ const ROUTE_INFO: Record<string, { title: string; category: string }> = {
 function AppShellContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { canAccess } = useAuth();
+  const { user: currentUser, canAccess } = useAuth();
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false);
   const [searchDialogOpen, setSearchDialogOpen] = React.useState(false);
   const [headerQuery, setHeaderQuery] = React.useState('');
@@ -64,9 +64,11 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
+  const isSuperAdmin = Boolean(mounted && currentUser?.isSuperAdmin);
+
   // Listener Global de Atajos de Teclado (F4, F8, F9, F7, F1, Ctrl+K)
   React.useEffect(() => {
-    if (pathname === '/login' || pathname === '/registro' || pathname === '/offline') return;
+    if (isSuperAdmin || pathname === '/login' || pathname === '/registro' || pathname === '/offline') return;
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       // F4: Acceso directo al Punto de Venta desde cualquier módulo
@@ -122,7 +124,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
 
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [pathname, router, canAccess]);
+  }, [pathname, router, canAccess, isSuperAdmin]);
 
   // En las pantallas públicas de autenticación o sin conexión, no mostrar la barra lateral ni la cabecera
   if (pathname === '/login' || pathname === '/registro' || pathname === '/offline') {
@@ -130,12 +132,14 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
   }
 
   const currentRoute =
-    ROUTE_INFO[pathname] ||
-    (pathname.startsWith('/productos/')
-      ? { title: 'Ficha de Medicamento', category: 'Catálogo Maestro' }
-      : { title: 'BotiGest', category: 'Farmacia' });
+    isSuperAdmin && pathname === '/perfil'
+      ? { title: 'Mi Perfil & Credenciales', category: 'Plataforma SaaS' }
+      : ROUTE_INFO[pathname] ||
+        (pathname.startsWith('/productos/')
+          ? { title: 'Ficha de Medicamento', category: 'Catálogo Maestro' }
+          : { title: 'BotiGest', category: 'Farmacia' });
 
-  const showPosButton = mounted && pathname !== '/pos' && canAccess('/pos');
+  const showPosButton = mounted && !isSuperAdmin && pathname !== '/pos' && canAccess('/pos');
 
   return (
     <SidebarProvider defaultOpen={pathname !== '/pos'}>
@@ -150,7 +154,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
               <BreadcrumbList>
                 <BreadcrumbItem className="hidden sm:block">
                   <BreadcrumbLink
-                    href="/"
+                    href={isSuperAdmin ? '/superadmin' : '/'}
                     className="text-xs text-muted-foreground hover:text-foreground font-medium"
                   >
                     {currentRoute.category}
@@ -168,51 +172,59 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
 
           {/* Quick Search & Actions */}
           <div className="flex items-center gap-2.5">
-            <div
-              onClick={() => setSearchDialogOpen(true)}
-              className="relative hidden md:flex items-center cursor-pointer group"
-            >
-              <Search className="absolute left-2.5 h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors pointer-events-none" />
-              <input
-                id="global-search"
-                name="global-search"
-                type="text"
-                value={headerQuery}
-                onChange={(e) => {
-                  setHeaderQuery(e.target.value);
-                  setSearchDialogOpen(true);
-                }}
-                onFocus={() => setSearchDialogOpen(true)}
-                placeholder="Buscar medicamento, lote o DNI..."
-                className="w-52 lg:w-64 pl-8 pr-10 py-1 rounded-lg border border-sidebar-border/60 bg-sidebar/50 text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all cursor-pointer select-none"
-              />
-              <kbd className="absolute right-2 px-1 py-0.2 rounded bg-white/[0.06] text-[10px] font-mono text-muted-foreground pointer-events-none">
-                ⌘K
-              </kbd>
-            </div>
+            {isSuperAdmin ? (
+              <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#0071e3]/12 text-[#2997ff] border border-[#0071e3]/25">
+                Consola SaaS Multi-Botica
+              </span>
+            ) : (
+              <>
+                <div
+                  onClick={() => setSearchDialogOpen(true)}
+                  className="relative hidden md:flex items-center cursor-pointer group"
+                >
+                  <Search className="absolute left-2.5 h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors pointer-events-none" />
+                  <input
+                    id="global-search"
+                    name="global-search"
+                    type="text"
+                    value={headerQuery}
+                    onChange={(e) => {
+                      setHeaderQuery(e.target.value);
+                      setSearchDialogOpen(true);
+                    }}
+                    onFocus={() => setSearchDialogOpen(true)}
+                    placeholder="Buscar medicamento, lote o DNI..."
+                    className="w-52 lg:w-64 pl-8 pr-10 py-1 rounded-lg border border-sidebar-border/60 bg-sidebar/50 text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all cursor-pointer select-none"
+                  />
+                  <kbd className="absolute right-2 px-1 py-0.2 rounded bg-white/[0.06] text-[10px] font-mono text-muted-foreground pointer-events-none">
+                    ⌘K
+                  </kbd>
+                </div>
 
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShortcutsOpen(true)}
-              className="h-8 w-8 p-0 rounded-lg text-muted-foreground hover:text-foreground hidden sm:flex items-center justify-center transition-colors"
-              title="Mapa de Atajos de Teclado [F1]"
-            >
-              <Keyboard className="h-4 w-4" />
-            </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShortcutsOpen(true)}
+                  className="h-8 w-8 p-0 rounded-lg text-muted-foreground hover:text-foreground hidden sm:flex items-center justify-center transition-colors"
+                  title="Mapa de Atajos de Teclado [F1]"
+                >
+                  <Keyboard className="h-4 w-4" />
+                </Button>
 
-            {showPosButton && (
-              <Button
-                asChild
-                size="sm"
-                className="h-8 rounded-lg px-3 gap-1.5 font-medium bg-primary hover:bg-primary-hover text-primary-foreground shadow-sm text-xs apple-press-feedback"
-              >
-                <Link href="/pos">
-                  <ShoppingCart className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Punto de Venta</span>
-                  <span className="text-[10px] opacity-80 font-mono">(F4)</span>
-                </Link>
-              </Button>
+                {showPosButton && (
+                  <Button
+                    asChild
+                    size="sm"
+                    className="h-8 rounded-lg px-3 gap-1.5 font-medium bg-primary hover:bg-primary-hover text-primary-foreground shadow-sm text-xs apple-press-feedback"
+                  >
+                    <Link href="/pos">
+                      <ShoppingCart className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">Punto de Venta</span>
+                      <span className="text-[10px] opacity-80 font-mono">(F4)</span>
+                    </Link>
+                  </Button>
+                )}
+              </>
             )}
           </div>
         </header>
@@ -231,18 +243,22 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
         {/* Barra de Navegación Inferior Nativa PWA (Solo Móviles) */}
         <MobileBottomNav />
 
-        {/* Modal de Atajos de Teclado F1 */}
-        <ShortcutsModal isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+        {!isSuperAdmin && (
+          <>
+            {/* Modal de Atajos de Teclado F1 */}
+            <ShortcutsModal isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
-        {/* Modal de Búsqueda Global Universal */}
-        <GlobalSearchDialog
-          isOpen={searchDialogOpen}
-          onClose={() => {
-            setSearchDialogOpen(false);
-            setHeaderQuery('');
-          }}
-          initialQuery={headerQuery}
-        />
+            {/* Modal de Búsqueda Global Universal */}
+            <GlobalSearchDialog
+              isOpen={searchDialogOpen}
+              onClose={() => {
+                setSearchDialogOpen(false);
+                setHeaderQuery('');
+              }}
+              initialQuery={headerQuery}
+            />
+          </>
+        )}
       </SidebarInset>
     </SidebarProvider>
   );

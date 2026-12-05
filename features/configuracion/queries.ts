@@ -102,7 +102,10 @@ export async function obtenerConfiguracionBotica(): Promise<{
         coalesce(cqfp, 'S/C') as cqfp,
         coalesce(dni, '') as dni
       from public.perfiles
-      where tenant_id = $1 and rol in ('director_tecnico', 'administrador', 'propietario') and activo = true
+      where tenant_id = $1
+        and rol in ('director_tecnico', 'administrador', 'propietario')
+        and activo = true
+        and coalesce(es_superadmin, false) = false
       order by nombres asc;
     `;
     const qfRows = await query(qfSql, [row.tenant_id]);

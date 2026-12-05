@@ -1,10 +1,12 @@
 import * as React from 'react';
 import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { Users, Shield, Store, Building2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { getPersonalUsuarios, getSucursalesYCajas, UsuariosTabs } from '@/features/usuarios';
 
 async function UsuariosContent() {
+  await connection();
   const [usuarios, sucursales] = await Promise.all([
     getPersonalUsuarios(),
     getSucursalesYCajas(),

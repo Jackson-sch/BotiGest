@@ -1,9 +1,14 @@
 import { query } from '@/lib/db';
+import { getSessionUser } from '@/lib/auth';
 import type { PerfilUsuarioItem, SucursalItem } from './types';
 
 export async function getPersonalUsuarios(): Promise<PerfilUsuarioItem[]> {
   try {
-    const rows = await query<any>(`
+    const user = await getSessionUser();
+    if (!user?.tenantId) return [];
+
+    const rows = await query<any>(
+      `
       select 
         p.id,
         p.nombres,
@@ -18,8 +23,12 @@ export async function getPersonalUsuarios(): Promise<PerfilUsuarioItem[]> {
       from public.perfiles p
       left join public.usuario_sucursal us on us.perfil_id = p.id
       left join public.sucursales s on s.id = us.sucursal_id
+      where p.tenant_id = $1
+        and coalesce(p.es_superadmin, false) = false
       order by p.activo desc, p.rol asc, p.nombres asc
-    `);
+      `,
+      [user.tenantId]
+    );
 
     return rows.map((r) => ({
       id: r.id,
@@ -41,22 +50,37 @@ export async function getPersonalUsuarios(): Promise<PerfilUsuarioItem[]> {
 
 export async function getSucursalesYCajas(): Promise<SucursalItem[]> {
   try {
+    const user = await getSessionUser();
+    if (!user?.tenantId) return [];
+
     const [sucRows, cajaRows, serieRows] = await Promise.all([
-      query<any>(`
+      query<any>(
+        `
         select id, codigo, nombre, direccion, codigo_establecimiento_sunat, autorizacion_digemid, activo
         from public.sucursales
+        where tenant_id = $1
         order by codigo asc
-      `),
-      query<any>(`
+        `,
+        [user.tenantId]
+      ),
+      query<any>(
+        `
         select id, sucursal_id, nombre, activo
         from public.cajas
+        where tenant_id = $1
         order by nombre asc
-      `),
-      query<any>(`
+        `,
+        [user.tenantId]
+      ),
+      query<any>(
+        `
         select id, caja_id, tipo, serie, ultimo_numero
         from public.series_comprobante
+        where tenant_id = $1
         order by tipo asc
-      `),
+        `,
+        [user.tenantId]
+      ),
     ]);
 
     const seriesByCaja = new Map<string, any[]>();

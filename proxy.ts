@@ -66,9 +66,9 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  // Si el usuario ya está autenticado e intenta ir a /login o /registro, redirigir al inicio
+  // Si el usuario ya está autenticado e intenta ir a /login o /registro, redirigir a su panel correspondiente
   if (isPublicAuthPage) {
-    const homeUrl = getRedirectUrl('/', request);
+    const homeUrl = getRedirectUrl(user.isSuperAdmin ? '/superadmin' : '/', request);
     return NextResponse.redirect(homeUrl);
   }
 
@@ -77,18 +77,27 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Rutas exclusivas de Superadministrador SaaS
-  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) {
-    if (!user.isSuperAdmin) {
-      const sinAccesoUrl = getRedirectUrl('/sin-acceso', request);
-      sinAccesoUrl.searchParams.set('ruta', pathname);
-      return NextResponse.redirect(sinAccesoUrl);
+  // Aislamiento estricto del Superadministrador en su Consola SaaS (/superadmin y /perfil)
+  if (user.isSuperAdmin) {
+    const isAllowedForSuperAdmin =
+      pathname === '/superadmin' ||
+      pathname.startsWith('/superadmin/') ||
+      pathname === '/perfil';
+    if (!isAllowedForSuperAdmin) {
+      return NextResponse.redirect(getRedirectUrl('/superadmin', request));
     }
     return NextResponse.next();
   }
 
+  // Bloquear rutas exclusivas de Superadministrador SaaS a usuarios de boticas
+  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) {
+    const sinAccesoUrl = getRedirectUrl('/sin-acceso', request);
+    sinAccesoUrl.searchParams.set('ruta', pathname);
+    return NextResponse.redirect(sinAccesoUrl);
+  }
+
   // 3. Verificación de permisos por rol (RBAC Sanitario)
-  const allowed = isRouteAllowed(pathname, user.rol);
+  const allowed = isRouteAllowed(pathname, user.rol, false);
   if (!allowed) {
     const sinAccesoUrl = getRedirectUrl('/sin-acceso', request);
     sinAccesoUrl.searchParams.set('ruta', pathname);

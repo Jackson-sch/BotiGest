@@ -6,6 +6,7 @@ import { logoutAction } from "@/app/login/actions"
 import {
   ChevronsUpDown,
   CircleDollarSign,
+  Crown,
   FileCheck2,
   LogOut,
   Settings,
@@ -35,6 +36,7 @@ import {
 
 export function NavUser({
   user,
+  isSuperAdmin = false,
 }: {
   user: {
     name: string
@@ -42,6 +44,7 @@ export function NavUser({
     avatar?: string
     role?: string
   }
+  isSuperAdmin?: boolean
 }) {
   const { isMobile } = useSidebar()
   const initials = user.name
@@ -100,41 +103,60 @@ export function NavUser({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="bg-sidebar-border" />
-            <DropdownMenuGroup>
-              <DropdownMenuItem className="text-xs cursor-pointer py-2">
-                <div className="flex items-center gap-2 w-full">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-medium text-emerald-400">Turno Caja: Abierto</span>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
-                <Link href="/caja">
-                  <CircleDollarSign className="size-4 text-muted-foreground" />
-                  <span>Arqueo & Cierre de Caja</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
-                <Link href="/controlados">
-                  <FileCheck2 className="size-4 text-muted-foreground" />
-                  <span>Libro Oficial DIGEMID</span>
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator className="bg-sidebar-border" />
-            <DropdownMenuGroup>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
-                <Link href="/perfil">
-                  <UserCheck className="size-4 text-purple-400" />
-                  <span className="font-medium text-foreground">Perfil & Matrícula Q.F.</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
-                <Link href="/configuracion">
-                  <Settings className="size-4 text-muted-foreground" />
-                  <span>Configuración de Sede</span>
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
+            {isSuperAdmin ? (
+              <DropdownMenuGroup>
+                <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                  <Link href="/superadmin">
+                    <Crown className="size-4 text-[#2997ff]" />
+                    <span className="font-medium text-foreground">Panel de Boticas</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                  <Link href="/perfil">
+                    <UserCheck className="size-4 text-purple-400" />
+                    <span className="font-medium text-foreground">Mi Perfil & Credenciales</span>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            ) : (
+              <>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem className="text-xs cursor-pointer py-2">
+                    <div className="flex items-center gap-2 w-full">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-medium text-emerald-400">Turno Caja: Abierto</span>
+                    </div>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                    <Link href="/caja">
+                      <CircleDollarSign className="size-4 text-muted-foreground" />
+                      <span>Arqueo & Cierre de Caja</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                    <Link href="/controlados">
+                      <FileCheck2 className="size-4 text-muted-foreground" />
+                      <span>Libro Oficial DIGEMID</span>
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator className="bg-sidebar-border" />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                    <Link href="/perfil">
+                      <UserCheck className="size-4 text-purple-400" />
+                      <span className="font-medium text-foreground">Perfil & Matrícula Q.F.</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="text-xs cursor-pointer py-2">
+                    <Link href="/configuracion">
+                      <Settings className="size-4 text-muted-foreground" />
+                      <span>Configuración de Sede</span>
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </>
+            )}
             <DropdownMenuSeparator className="bg-sidebar-border" />
             <DropdownMenuItem
               onClick={async () => {

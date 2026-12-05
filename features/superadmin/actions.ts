@@ -45,7 +45,9 @@ export async function aprobarBoticaAction(tenantId: string): Promise<SuperadminA
       `UPDATE public.perfiles
           SET activo = true,
               updated_at = now()
-        WHERE tenant_id = $1 AND rol IN ('propietario', 'administrador')`,
+        WHERE tenant_id = $1
+          AND rol IN ('propietario', 'administrador')
+          AND coalesce(es_superadmin, false) = false`,
       [tenantId]
     );
 
@@ -67,9 +69,6 @@ export async function rechazarBoticaAction(
   const user = await assertSuperadmin();
   if (!user) {
     return { success: false, error: 'Acceso denegado: reservado al Superadministrador.' };
-  }
-  if (tenantId === user.tenantId) {
-    return { success: false, error: 'No puedes rechazar la botica principal del Superadministrador.' };
   }
 
   const cleanMotivo = motivo.trim();
@@ -114,9 +113,6 @@ export async function suspenderBoticaAction(tenantId: string): Promise<Superadmi
   const user = await assertSuperadmin();
   if (!user) {
     return { success: false, error: 'Acceso denegado: reservado al Superadministrador.' };
-  }
-  if (tenantId === user.tenantId) {
-    return { success: false, error: 'No puedes suspender tu propia botica principal.' };
   }
 
   try {

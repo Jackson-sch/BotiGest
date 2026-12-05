@@ -106,7 +106,24 @@ export const ROUTE_PERMISSIONS: Record<string, { roles: UserRole[]; label: strin
 /**
  * Verifica si un rol tiene autorización para acceder a una ruta determinada.
  */
-export function isRouteAllowed(pathname: string, role?: UserRole): boolean {
+export function isRouteAllowed(
+  pathname: string,
+  role?: UserRole,
+  isSuperAdmin?: boolean
+): boolean {
+  if (isSuperAdmin) {
+    return (
+      pathname === '/superadmin' ||
+      pathname.startsWith('/superadmin/') ||
+      pathname === '/perfil' ||
+      pathname === '/sin-acceso'
+    );
+  }
+
+  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) {
+    return false;
+  }
+
   if (!role) return false;
   if (role === 'administrador' || role === 'propietario') return true;
 
@@ -122,7 +139,8 @@ export function isRouteAllowed(pathname: string, role?: UserRole): boolean {
 /**
  * Retorna la primera ruta autorizada por defecto para un rol.
  */
-export function getDefaultRouteForRole(role?: UserRole): string {
+export function getDefaultRouteForRole(role?: UserRole, isSuperAdmin?: boolean): string {
+  if (isSuperAdmin) return '/superadmin';
   if (role === 'cajero') return '/pos';
   if (role === 'almacenero') return '/inventario';
   return '/';

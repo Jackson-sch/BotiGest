@@ -9,6 +9,8 @@ import {
   Receipt,
   Boxes,
   LayoutGrid,
+  Crown,
+  UserCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSidebar } from '@/components/ui/sidebar';
@@ -28,9 +30,14 @@ const MOBILE_NAV_ITEMS: MobileNavItem[] = [
   { label: 'Lotes', href: '/inventario', icon: Boxes },
 ];
 
+const SUPERADMIN_MOBILE_NAV_ITEMS: MobileNavItem[] = [
+  { label: 'Boticas', href: '/superadmin', icon: Crown, highlight: true },
+  { label: 'Perfil', href: '/perfil', icon: UserCheck },
+];
+
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { canAccess } = useAuth();
+  const { user, canAccess } = useAuth();
   const { toggleSidebar } = useSidebar();
   const [mounted, setMounted] = React.useState(false);
 
@@ -47,9 +54,12 @@ export function MobileBottomNav() {
     return null;
   }
 
-  const visibleItems = mounted
-    ? MOBILE_NAV_ITEMS.filter((item) => canAccess(item.href))
-    : MOBILE_NAV_ITEMS;
+  const visibleItems =
+    mounted && user?.isSuperAdmin
+      ? SUPERADMIN_MOBILE_NAV_ITEMS
+      : mounted
+      ? MOBILE_NAV_ITEMS.filter((item) => canAccess(item.href))
+      : MOBILE_NAV_ITEMS;
 
   return (
     <nav

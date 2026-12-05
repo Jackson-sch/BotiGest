@@ -13,12 +13,7 @@ async function SuperadminContent() {
 
   const boticas = await obtenerBoticasSuperadmin();
 
-  return (
-    <SuperadminDashboard
-      initialBoticas={boticas}
-      currentTenantId={user.tenantId}
-    />
-  );
+  return <SuperadminDashboard initialBoticas={boticas} />;
 }
 
 export default function SuperadminPage() {

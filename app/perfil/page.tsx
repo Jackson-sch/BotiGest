@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { getSessionUser } from '@/lib/auth';
 import { PerfilQfView } from '@/features/usuarios/components';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -46,6 +47,7 @@ function PerfilSkeleton() {
 }
 
 async function PerfilContent() {
+  await connection();
   const user = await getSessionUser();
 
   if (!user) {

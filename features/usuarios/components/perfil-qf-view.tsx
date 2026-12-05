@@ -103,12 +103,19 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
     ? `${nombres[0] || ''}${apellidos[0] || ''}`.toUpperCase()
     : 'QF';
 
-  const isDirectorTecnico = currentUser.rol === 'director_tecnico';
-  const roleConfig = ROLES_INFO[currentUser.rol] || {
-    label: currentUser.rol,
-    badgeClass: 'bg-primary/10 text-primary border-primary/20',
-    descripcion: 'Usuario del sistema farmacéutico.',
-  };
+  const isSuperAdmin = Boolean(currentUser.isSuperAdmin);
+  const isDirectorTecnico = !isSuperAdmin && currentUser.rol === 'director_tecnico';
+  const roleConfig = isSuperAdmin
+    ? {
+        label: 'Superadministrador SaaS',
+        badgeClass: 'bg-[#0071e3]/10 text-[#2997ff] border-[#0071e3]/25',
+        descripcion: 'Administración global de boticas registradas, aprobaciones y planes SaaS.',
+      }
+    : ROLES_INFO[currentUser.rol] || {
+        label: currentUser.rol,
+        badgeClass: 'bg-primary/10 text-primary border-primary/20',
+        descripcion: 'Usuario del sistema farmacéutico.',
+      };
 
   const handleGuardar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -178,16 +185,18 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
             asChild
             className="h-9 w-9 rounded-xl border border-border/60 hover:bg-muted"
           >
-            <Link href="/" title="Volver al Panel">
+            <Link href={isSuperAdmin ? '/superadmin' : '/'} title="Volver al Panel">
               <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              <span>Perfil & Matrícula Q.F.</span>
+              <span>{isSuperAdmin ? 'Perfil de Superadministrador' : 'Perfil & Matrícula Q.F.'}</span>
             </h1>
             <p className="text-xs text-muted-foreground">
-              Acreditación profesional CQFP, Dirección Técnica y credenciales de acceso farmacéutico.
+              {isSuperAdmin
+                ? 'Credenciales de acceso y PIN de la Consola SaaS Multi-Botica.'
+                : 'Acreditación profesional CQFP, Dirección Técnica y credenciales de acceso farmacéutico.'}
             </p>
           </div>
         </div>
@@ -239,26 +248,41 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
             <p className="text-xs text-muted-foreground flex items-center gap-2">
               <span>DNI: <strong className="font-mono text-foreground">{dni || '---'}</strong></span>
               <span>·</span>
-              <span className="flex items-center gap-1">
-                <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
-                {currentUser.sucursalNombre || 'Sede Principal'}
-              </span>
-              <span>·</span>
-              <span className="font-medium text-foreground">{currentUser.tenantNombre}</span>
+              {isSuperAdmin ? (
+                <span className="font-medium text-foreground">Consola Global Multi-Botica · BotiGest</span>
+              ) : (
+                <>
+                  <span className="flex items-center gap-1">
+                    <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    {currentUser.sucursalNombre || 'Sede Principal'}
+                  </span>
+                  <span>·</span>
+                  <span className="font-medium text-foreground">{currentUser.tenantNombre}</span>
+                </>
+              )}
             </p>
           </div>
         </div>
 
         {/* Badges de Validación Regulatoria */}
         <div className="flex flex-wrap items-center gap-2 pt-2 md:pt-0">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-600 dark:text-purple-400">
-            <Award className="h-3.5 w-3.5" />
-            <span>{cqfp ? `CQFP ${cqfp}` : 'Colegiatura en Trámite'}</span>
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>DIGEMID Habilitado</span>
-          </div>
+          {isSuperAdmin ? (
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0071e3]/10 border border-[#0071e3]/25 text-xs font-semibold text-[#2997ff]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Acceso Global SaaS</span>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-600 dark:text-purple-400">
+                <Award className="h-3.5 w-3.5" />
+                <span>{cqfp ? `CQFP ${cqfp}` : 'Colegiatura en Trámite'}</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>DIGEMID Habilitado</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -267,6 +291,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
         {/* Columna Izquierda: Matrícula CQFP & Sello Regulatorio (7 columnas) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Card: Matrícula & Dirección Técnica */}
+          {!isSuperAdmin && (
           <div className="bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-border/60">
               <div className="flex items-center gap-2.5">
@@ -370,6 +395,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
               </p>
             </div>
           </div>
+          )}
 
           {/* Card: Seguridad & PIN de Acceso */}
           <div className="bg-white dark:bg-[#161618] border border-border/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
