@@ -32,9 +32,12 @@ export async function guardarProductoAction(rawInput: GuardarProductoInput): Pro
   try {
     await client.query('BEGIN');
 
-    // Obtener tenantId
-    const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
-    const tenantId = tRes.rows[0]?.id;
+    // Obtener tenantId desde la sesión del usuario autenticado
+    let tenantId = user.tenantId;
+    if (!tenantId) {
+      const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
+      tenantId = tRes.rows[0]?.id;
+    }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
 
     let productoId = input.id;
@@ -318,9 +321,12 @@ export async function importarProductosExcelAction(
   try {
     await client.query('BEGIN');
 
-    // 1. Obtener tenant activo
-    const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
-    const tenantId = tRes.rows[0]?.id;
+    // 1. Obtener tenant activo desde la sesión
+    let tenantId = user.tenantId;
+    if (!tenantId) {
+      const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
+      tenantId = tRes.rows[0]?.id;
+    }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
 
     // 2. Pre-cargar caches para resolución ágil en memoria

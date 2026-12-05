@@ -36,9 +36,12 @@ export async function guardarProveedorAction(input: ProveedorInput): Promise<Act
 
   const client = await pool.connect();
   try {
-    // 1. Obtener tenant_id activo
-    const tenantRes = await client.query('select id from public.tenants where activo = true limit 1');
-    const tenantId = tenantRes.rows[0]?.id;
+    // 1. Obtener tenant_id activo desde la sesión
+    let tenantId = user.tenantId;
+    if (!tenantId) {
+      const tenantRes = await client.query('select id from public.tenants where activo = true limit 1');
+      tenantId = tenantRes.rows[0]?.id;
+    }
     if (!tenantId) {
       return { success: false, error: 'No se encontró una organización activa.' };
     }

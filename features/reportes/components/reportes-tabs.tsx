@@ -16,6 +16,7 @@ import type {
   OppfItem,
   BalanceTrimestralItem,
   SireVentaItem,
+  SireCompraItem,
   MetricasGerenciales,
 } from '../types';
 
@@ -26,6 +27,7 @@ interface ReportesTabsProps {
   oppfItems: OppfItem[];
   balanceControlados: BalanceTrimestralItem[];
   sireVentas: SireVentaItem[];
+  sireCompras: SireCompraItem[];
   metricas: MetricasGerenciales;
 }
 
@@ -33,6 +35,7 @@ export function ReportesTabs({
   oppfItems,
   balanceControlados,
   sireVentas,
+  sireCompras,
   metricas,
 }: ReportesTabsProps) {
   const [activeTab, setActiveTab] = useQueryState(
@@ -86,9 +89,9 @@ export function ReportesTabs({
           }`}
         >
           <Receipt className="h-4 w-4 text-[#2997ff]" />
-          <span>SUNAT SIRE (RVIE)</span>
+          <span>SUNAT SIRE (RVIE / RCE)</span>
           <span className="text-[10px] px-1.5 py-0.2 rounded-full font-mono bg-[#0071e3]/10 text-[#2997ff]">
-            {sireVentas.length}
+            {sireVentas.length + sireCompras.length}
           </span>
         </button>
 
@@ -109,7 +112,7 @@ export function ReportesTabs({
       {/* Tab Panels */}
       {activeTab === 'oppf' && <OppfExportCard items={oppfItems} />}
       {activeTab === 'balance' && <BalanceTrimestralCard items={balanceControlados} />}
-      {activeTab === 'sire' && <SireSunatCard ventas={sireVentas} />}
+      {activeTab === 'sire' && <SireSunatCard ventas={sireVentas} compras={sireCompras} />}
       {activeTab === 'gerencial' && <MetricasGerencialesView metricas={metricas} />}
     </div>
   );

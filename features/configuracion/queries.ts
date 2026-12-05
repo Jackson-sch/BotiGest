@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { getSessionUser } from '@/lib/auth';
 import type { BoticaConfiguracion } from './types';
 
 export interface FarmaceuticoOption {
@@ -16,6 +17,12 @@ export async function obtenerConfiguracionBotica(): Promise<{
   farmaceuticos: FarmaceuticoOption[];
 }> {
   try {
+    const user = await getSessionUser();
+    const params: any[] = [];
+    const whereTenant = user?.tenantId
+      ? (params.push(user.tenantId), 'where t.id = $1')
+      : 'where t.activo = true';
+
     // 1. Obtener tenant y sucursal principal
     const sql = `
       select 
@@ -37,11 +44,11 @@ export async function obtenerConfiguracionBotica(): Promise<{
       from public.tenants t
       left join public.sucursales s on s.tenant_id = t.id and s.codigo_establecimiento_sunat = '0000' and s.activo = true
       left join public.perfiles p on p.id = s.director_tecnico_id
-      where t.activo = true
+      ${whereTenant}
       limit 1;
     `;
 
-    const rows = await query(sql);
+    const rows = await query(sql, params);
     if (rows.length === 0) {
       return { configuracion: null, farmaceuticos: [] };
     }

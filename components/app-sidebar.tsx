@@ -25,6 +25,7 @@ import {
   Settings,
   Globe,
   Layers,
+  Crown,
 } from "lucide-react"
 
 import { NavMain, type NavMainGroup } from "@/components/nav-main"
@@ -276,13 +277,33 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const filteredNavGroups = React.useMemo(() => {
     if (!currentUser) return boticaData.navGroups
 
-    return boticaData.navGroups
+    const baseGroups = boticaData.navGroups
       .map((group) => ({
         ...group,
         items: group.items.filter((item) => isRouteAllowed(item.url, currentUser.rol)),
       }))
       .filter((group) => group.items.length > 0)
-  }, [currentUser])
+
+    if (mounted && currentUser.isSuperAdmin) {
+      return [
+        ...baseGroups,
+        {
+          label: "PLATAFORMA SAAS",
+          items: [
+            {
+              title: "Panel Superadmin",
+              url: "/superadmin",
+              icon: Crown,
+              badge: "SAAS",
+              badgeColor: "bg-[#0071e3]/15 text-[#0071e3] dark:text-[#2997ff]",
+            },
+          ],
+        },
+      ]
+    }
+
+    return baseGroups
+  }, [currentUser, mounted])
 
   return (
     <Sidebar variant="inset" {...props}>

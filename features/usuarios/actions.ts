@@ -40,8 +40,11 @@ export async function guardarUsuarioAction(
   try {
     await client.query('BEGIN');
 
-    const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
-    const tenantId = tRes.rows[0]?.id;
+    let tenantId = currentUser.tenantId;
+    if (!tenantId) {
+      const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
+      tenantId = tRes.rows[0]?.id;
+    }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
 
     let userId = input.id;
@@ -199,8 +202,11 @@ export async function guardarCajaAction(
   try {
     await client.query('BEGIN');
 
-    const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
-    const tenantId = tRes.rows[0]?.id;
+    let tenantId = currentUser.tenantId;
+    if (!tenantId) {
+      const tRes = await client.query(`select id from public.tenants where activo = true limit 1`);
+      tenantId = tRes.rows[0]?.id;
+    }
     if (!tenantId) throw new Error('Tenant activo no encontrado.');
 
     // 1. Crear caja

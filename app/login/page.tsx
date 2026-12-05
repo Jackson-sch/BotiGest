@@ -102,16 +102,16 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Metadatos de la Sede Activa */}
+            {/* Metadatos de Plataforma */}
             <div className="pt-2 flex items-center gap-4 text-xs text-[#86868b]">
               <div className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#30d158]" />
-                <span className="font-medium text-[#f5f5f7]">Botica San Martín</span>
-                <span>(Sede Principal · Av. Grau)</span>
+                <span className="font-medium text-[#f5f5f7]">Plataforma Cloud Multi-Botica</span>
+                <span>· Acceso Verificado</span>
               </div>
               <span className="text-white/10">·</span>
               <div className="font-mono text-[11px] text-[#86868b]">
-                Turno: <span className="text-[#f5f5f7]">Continuo</span>
+                Disponibilidad: <span className="text-[#f5f5f7]">24/7 + Offline</span>
               </div>
             </div>
           </div>

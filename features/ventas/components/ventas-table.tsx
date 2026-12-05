@@ -154,6 +154,13 @@ export function VentasTable({
             <span>Transf.</span>
           </span>
         );
+      case 'convenio':
+        return (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+            <Building2 className="h-3 w-3" />
+            <span>Convenio</span>
+          </span>
+        );
       case 'efectivo':
       default:
         return (

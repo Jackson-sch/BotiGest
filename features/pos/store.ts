@@ -54,6 +54,8 @@ export interface PosState {
   addItem: (product: PosProductItem, presentacionId?: string) => void;
   updateQuantity: (itemId: string, cantidad: number) => void;
   updatePresentacion: (itemId: string, presentacionId: string) => void;
+  updateItemDiscount: (itemId: string, descuento: number) => void;
+  applyGlobalDiscountPct: (pct: number) => void;
   removeItem: (itemId: string) => void;
   clearCart: () => void;
 
@@ -257,8 +259,10 @@ export const usePosStore = create<PosState>((set, get) => ({
     set((state) => ({
       items: state.items.map((item) => {
         if (item.id === itemId) {
-          const total = Math.max(0, cantidad * item.precio_unitario - item.descuento);
-          return { ...item, cantidad, total };
+          const newGross = Number((cantidad * item.precio_unitario).toFixed(2));
+          const descuento = Math.min(item.descuento, newGross);
+          const total = Math.max(0, Number((newGross - descuento).toFixed(2)));
+          return { ...item, cantidad, descuento, total };
         }
         return item;
       }),
@@ -271,17 +275,46 @@ export const usePosStore = create<PosState>((set, get) => ({
         if (item.id === itemId) {
           const newPres = item.presentaciones.find((p) => p.id === presentacionId);
           if (!newPres) return item;
-          const total = Math.max(0, item.cantidad * newPres.precio_venta - item.descuento);
+          const newGross = Number((item.cantidad * newPres.precio_venta).toFixed(2));
+          const descuento = Math.min(item.descuento, newGross);
+          const total = Math.max(0, Number((newGross - descuento).toFixed(2)));
           return {
             ...item,
             presentacion_id: newPres.id,
             presentacion_nombre: newPres.nombre,
             factor_base: newPres.factor_base,
             precio_unitario: newPres.precio_venta,
+            descuento,
             total,
           };
         }
         return item;
+      }),
+    }));
+  },
+
+  updateItemDiscount: (itemId, descuento) => {
+    set((state) => ({
+      items: state.items.map((item) => {
+        if (item.id === itemId) {
+          const gross = Number((item.cantidad * item.precio_unitario).toFixed(2));
+          const clamped = Number(Math.min(Math.max(0, descuento), gross).toFixed(2));
+          const total = Math.max(0, Number((gross - clamped).toFixed(2)));
+          return { ...item, descuento: clamped, total };
+        }
+        return item;
+      }),
+    }));
+  },
+
+  applyGlobalDiscountPct: (pct) => {
+    const safePct = Math.min(Math.max(0, pct), 100);
+    set((state) => ({
+      items: state.items.map((item) => {
+        const gross = item.cantidad * item.precio_unitario;
+        const desc = Number(((gross * safePct) / 100).toFixed(2));
+        const total = Math.max(0, Number((gross - desc).toFixed(2)));
+        return { ...item, descuento: desc, total };
       }),
     }));
   },

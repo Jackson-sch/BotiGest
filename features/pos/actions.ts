@@ -167,6 +167,7 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
     let subtotalGravado = 0;
     let subtotalExonerado = 0;
     let totalIgv = 0;
+    let totalDescuento = 0;
     let totalVenta = 0;
 
     // Validación Sanitaria Regulatoria (DIGEMID): Fármacos Controlados y Sujetos a Receta Médica
@@ -194,8 +195,9 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
 
       const precioUnit = Number(pres.precio_venta);
       const cant = item.cantidad;
-      const desc = item.descuento || 0;
+      const desc = Number(Math.min(Math.max(0, item.descuento || 0), precioUnit * cant).toFixed(2));
       const totalItem = Number(((precioUnit * cant) - desc).toFixed(2));
+      totalDescuento = Number((totalDescuento + desc).toFixed(2));
       const factorBase = Number(pres.factor_base) || 1;
       const cantBaseTotal = cant * factorBase;
 
@@ -241,8 +243,8 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
       ) values (
         $1, $2, $3, $4, $5, $6,
         $7, $8, $9, now(), 'PEN',
-        $10, $11, 0, $12, 0, $13,
-        'completada', $14, $15
+        $10, $11, 0, $12, $13, $14,
+        'completada', $15, $16
       ) returning id`,
       [
         tenantId,
@@ -257,6 +259,7 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
         subtotalGravado,
         subtotalExonerado,
         totalIgv,
+        totalDescuento,
         totalVenta,
         Boolean(validation.data.receta),
         validation.data.pagos[0]?.metodo || 'efectivo',
@@ -442,7 +445,7 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
       subtotalExonerado,
       subtotalInafecto: 0,
       totalIgv,
-      totalDescuento: 0,
+      totalDescuento,
       totalVenta,
     };
 

@@ -38,6 +38,21 @@ export interface SireVentaItem {
   estado_sunat: string;
 }
 
+export interface SireCompraItem {
+  id: string;
+  fecha_emision: string;
+  fecha_emision_iso: string;
+  tipo_documento: string;
+  serie_numero: string;
+  proveedor_ruc: string;
+  proveedor_nombre: string;
+  moneda: string;
+  subtotal: number;
+  igv: number;
+  total: number;
+  estado: string;
+}
+
 export interface MetricasGerenciales {
   ventasMesTotal: number;
   comprasMesTotal: number;

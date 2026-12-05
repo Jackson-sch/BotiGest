@@ -29,12 +29,12 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
-  const isLoginPage = pathname === '/login';
+  const isPublicAuthPage = pathname === '/login' || pathname === '/registro';
   const isSinAccesoPage = pathname === '/sin-acceso';
 
   // 1. Si no hay token de sesión
   if (!sessionToken) {
-    if (isLoginPage) {
+    if (isPublicAuthPage) {
       return NextResponse.next();
     }
     const loginUrl = getRedirectUrl('/login', request);
@@ -46,20 +46,35 @@ export async function proxy(request: NextRequest) {
 
   // Si el token es inválido o expiró, limpiar y mandar a login
   if (!user) {
+    if (isPublicAuthPage) {
+      const response = NextResponse.next();
+      response.cookies.delete(AUTH_COOKIE_NAME);
+      return response;
+    }
     const loginUrl = getRedirectUrl('/login', request);
     const response = NextResponse.redirect(loginUrl);
     response.cookies.delete(AUTH_COOKIE_NAME);
     return response;
   }
 
-  // Si el usuario ya está autenticado e intenta ir a /login, redirigir al inicio
-  if (isLoginPage) {
+  // Si el usuario ya está autenticado e intenta ir a /login o /registro, redirigir al inicio
+  if (isPublicAuthPage) {
     const homeUrl = getRedirectUrl('/', request);
     return NextResponse.redirect(homeUrl);
   }
 
   // La página de información de acceso restringido es pública para logueados
   if (isSinAccesoPage) {
+    return NextResponse.next();
+  }
+
+  // Rutas exclusivas de Superadministrador SaaS
+  if (pathname === '/superadmin' || pathname.startsWith('/superadmin/')) {
+    if (!user.isSuperAdmin) {
+      const sinAccesoUrl = getRedirectUrl('/sin-acceso', request);
+      sinAccesoUrl.searchParams.set('ruta', pathname);
+      return NextResponse.redirect(sinAccesoUrl);
+    }
     return NextResponse.next();
   }
 

@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button';
 import { AuthProvider, useAuth } from '@/components/providers/auth-provider';
 import { ShortcutsModal } from './shortcuts-modal';
 import { GlobalSearchDialog } from './global-search-dialog';
+import { MobileBottomNav } from './mobile-bottom-nav';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -46,6 +47,7 @@ const ROUTE_INFO: Record<string, { title: string; category: string }> = {
   '/usuarios': { title: 'Personal, Sedes & Cajas', category: 'Administración' },
   '/configuracion': { title: 'Configuración Botica', category: 'Administración' },
   '/perfil': { title: 'Perfil & Matrícula Q.F.', category: 'Personal Farmacéutico' },
+  '/superadmin': { title: 'Panel Superadmin SaaS', category: 'Plataforma' },
   '/sin-acceso': { title: 'Módulo Restringido', category: 'Seguridad' },
 };
 
@@ -122,8 +124,8 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [pathname, router, canAccess]);
 
-  // En la pantalla de login, no mostrar la barra lateral ni la cabecera
-  if (pathname === '/login') {
+  // En las pantallas públicas de autenticación, no mostrar la barra lateral ni la cabecera
+  if (pathname === '/login' || pathname === '/registro') {
     return <main className="min-h-screen bg-sidebar flex flex-col justify-center">{children}</main>;
   }
 
@@ -216,9 +218,18 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Contenido de la Página dentro del marco Inset */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto w-full">
+        <div
+          className={`flex-1 flex flex-col min-w-0 overflow-y-auto w-full ${
+            pathname !== '/pos' && pathname !== '/registro'
+              ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 print:pb-0'
+              : ''
+          }`}
+        >
           {children}
         </div>
+
+        {/* Barra de Navegación Inferior Nativa PWA (Solo Móviles) */}
+        <MobileBottomNav />
 
         {/* Modal de Atajos de Teclado F1 */}
         <ShortcutsModal isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />

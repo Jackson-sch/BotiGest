@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Search,
   Loader2,
+  Handshake,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -304,6 +305,13 @@ export function PosCheckoutModal() {
         setTimeout(() => refOperacionInputRef.current?.focus(), 50);
         return;
       }
+      // Alt+4 o Alt+O -> Convenio / EPS
+      if (isAltOrMeta && (e.key === '4' || e.key.toLowerCase() === 'o')) {
+        e.preventDefault();
+        setMetodo('convenio');
+        setTimeout(() => refOperacionInputRef.current?.focus(), 50);
+        return;
+      }
 
       // Enter: Cobro ágil inmediato
       if (e.key === 'Enter') {
@@ -431,6 +439,11 @@ export function PosCheckoutModal() {
                   </div>
                   <div className="text-right text-xs text-muted-foreground">
                     <p>IGV (18%): {formatMoney(totales.igv)}</p>
+                    {totales.descuentoTotal > 0 && (
+                      <p className="text-emerald-500 font-medium">
+                        Descuento: -{formatMoney(totales.descuentoTotal)}
+                      </p>
+                    )}
                     <p>{totales.totalItemsCount} unidades</p>
                   </div>
                 </div>
@@ -505,11 +518,12 @@ export function PosCheckoutModal() {
                 {/* Métodos de Pago */}
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-foreground">Método de Pago</label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
                       { id: 'efectivo', label: 'Efectivo', icon: Banknote, shortcut: 'Alt+1' },
                       { id: 'yape', label: 'Yape / Plin', icon: Smartphone, shortcut: 'Alt+2' },
                       { id: 'tarjeta', label: 'Tarjeta', icon: CreditCard, shortcut: 'Alt+3' },
+                      { id: 'convenio', label: 'Convenio', icon: Handshake, shortcut: 'Alt+4' },
                     ].map((m) => {
                       const Icon = m.icon;
                       const active = metodo === m.id;
@@ -624,15 +638,21 @@ export function PosCheckoutModal() {
                   </div>
                 )}
 
-                {/* Controles para Yape / Plin / Tarjeta */}
+                {/* Controles para Yape / Plin / Tarjeta / Convenio */}
                 {metodo !== 'efectivo' && (
                   <div className="space-y-2">
                     <label className="text-xs font-medium text-foreground">
-                      Número de Operación / Referencia
+                      {metodo === 'convenio'
+                        ? 'Convenio / Código de Asegurado o Empresa'
+                        : 'Número de Operación / Referencia'}
                     </label>
                     <Input
                       ref={refOperacionInputRef}
-                      placeholder="Ej. 987654 (Opcional)"
+                      placeholder={
+                        metodo === 'convenio'
+                          ? 'Ej. Convenio EPS Pacífico · Cód. 44812'
+                          : 'Ej. 987654 (Opcional)'
+                      }
                       value={numOperacion}
                       onChange={(e) => setNumOperacion(e.target.value)}
                       onKeyDown={(e) => {
@@ -664,7 +684,7 @@ export function PosCheckoutModal() {
                       <span className="opacity-40">•</span>
                       <span className="flex items-center gap-1">
                         <kbd className="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-foreground font-mono font-semibold text-[10px] border border-border">
-                          Alt + 1..3
+                          Alt + 1..4
                         </kbd>
                         <span>Métodos</span>
                       </span>

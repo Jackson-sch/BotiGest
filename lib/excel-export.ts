@@ -627,6 +627,100 @@ export async function exportSireSunatToExcel(ventas: SireExcelItem[]): Promise<v
   await downloadWorkbook(wb, `SIRE_RVIE_SUNAT_${new Date().toISOString().slice(0, 10)}.xlsx`);
 }
 
+// ─────────────────────────────────────────────────────────────
+// 5B. EXPORTACIÓN: SIRE RCE 8.1 SUNAT (REGISTRO DE COMPRAS)
+// ─────────────────────────────────────────────────────────────
+
+export interface SireCompraExcelItem {
+  fecha_emision: string;
+  fecha_emision_iso?: string;
+  tipo_documento: string;
+  serie_numero: string;
+  proveedor_ruc: string;
+  proveedor_nombre: string;
+  moneda?: string;
+  subtotal: number;
+  igv: number;
+  total: number;
+  estado?: string;
+}
+
+export async function exportSireComprasToExcel(compras: SireCompraExcelItem[]): Promise<void> {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'BotiGest SIRE RCE 8.1 SUNAT';
+
+  const ws = wb.addWorksheet('SIRE RCE 8.1 SUNAT', {
+    views: [{ state: 'frozen', ySplit: 4 }],
+  });
+
+  ws.mergeCells('A1:J1');
+  const title = ws.getCell('A1');
+  title.value = 'LIBRO ELECTRÓNICO DE COMPRAS (SIRE RCE 8.1 - SUNAT)';
+  title.font = { name: 'Segoe UI', size: 13, bold: true, color: { argb: '059669' } };
+  title.alignment = { vertical: 'middle', horizontal: 'left' };
+  ws.getRow(1).height = 26;
+
+  ws.mergeCells('A2:J2');
+  const sub = ws.getCell('A2');
+  sub.value = `Estructura compatible para conciliación contable SIRE RCE · Generado el ${new Date().toLocaleDateString('es-PE')}`;
+  sub.font = { name: 'Segoe UI', size: 9, italic: true, color: { argb: '64748B' } };
+  ws.getRow(2).height = 18;
+
+  const headerRow = ws.getRow(4);
+  headerRow.values = [
+    'Periodo',
+    'Fecha Emisión',
+    'Tipo Comprobante (Tabla 10)',
+    'Serie - Número',
+    'RUC Proveedor',
+    'Razón Social Proveedor',
+    'Moneda',
+    'Base Imponible',
+    'IGV (18%)',
+    'Importe Total',
+  ];
+  applyHeaderStyles(headerRow);
+
+  compras.forEach((c, idx) => {
+    const codTipo = c.tipo_documento?.toLowerCase() === 'boleta' ? '03' : '01';
+    const periodo = c.fecha_emision_iso
+      ? c.fecha_emision_iso.slice(0, 7).replace('-', '')
+      : c.fecha_emision.slice(0, 7).replace('-', '');
+
+    const row = ws.addRow([
+      periodo,
+      c.fecha_emision,
+      `${codTipo} - ${(c.tipo_documento || 'FACTURA').toUpperCase()}`,
+      c.serie_numero,
+      c.proveedor_ruc,
+      c.proveedor_nombre,
+      c.moneda || 'PEN',
+      Number(c.subtotal) || 0,
+      Number(c.igv) || 0,
+      Number(c.total) || 0,
+    ]);
+
+    applyDataRowStyles(row, idx % 2 === 1);
+
+    row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(3).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(5).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(7).alignment = { horizontal: 'center', vertical: 'middle' };
+    row.getCell(8).alignment = { horizontal: 'right', vertical: 'middle' };
+    row.getCell(9).alignment = { horizontal: 'right', vertical: 'middle' };
+    row.getCell(10).alignment = { horizontal: 'right', vertical: 'middle' };
+
+    row.getCell(8).numFmt = '"S/" #,##0.00';
+    row.getCell(9).numFmt = '"S/" #,##0.00';
+    row.getCell(10).numFmt = '"S/" #,##0.00';
+  });
+
+  autoFitColumns(ws, 12);
+  await downloadWorkbook(wb, `SIRE_RCE_COMPRAS_8_1_${new Date().toISOString().slice(0, 10)}.xlsx`);
+}
+
 /**
  * Exporta el directorio de Proveedores y Droguerías a formato Excel profesional
  */

@@ -103,7 +103,11 @@ export async function authenticateWithDniAndPin(
   try {
     const sql = `
       SELECT p.id, p.tenant_id, p.nombres, p.apellidos, p.dni, p.cqfp, p.rol, p.pin_hash, p.activo,
+             coalesce(p.es_superadmin, false) as es_superadmin,
              t.nombre_comercial as tenant_nombre, t.ruc as tenant_ruc,
+             t.activo as tenant_activo,
+             coalesce(t.estado_aprobacion, 'aprobado') as tenant_estado_aprobacion,
+             t.motivo_rechazo as tenant_motivo_rechazo,
              s.id as sucursal_id, s.nombre as sucursal_nombre
         FROM public.perfiles p
         JOIN public.tenants t ON t.id = p.tenant_id
@@ -118,6 +122,29 @@ export async function authenticateWithDniAndPin(
     if (!profile) {
       recordFailedAttempt(cleanDni);
       return { success: false, error: 'DNI no encontrado o no registrado en el sistema.' };
+    }
+
+    if (!profile.es_superadmin) {
+      if (profile.tenant_estado_aprobacion === 'pendiente') {
+        return {
+          success: false,
+          error: 'Tu solicitud de botica está pendiente de aprobación por el Superadministrador.',
+        };
+      }
+      if (profile.tenant_estado_aprobacion === 'rechazado') {
+        return {
+          success: false,
+          error:
+            'Tu solicitud de registro fue rechazada.' +
+            (profile.tenant_motivo_rechazo ? ` Motivo: ${profile.tenant_motivo_rechazo}` : ''),
+        };
+      }
+      if (profile.tenant_estado_aprobacion === 'suspendido' || !profile.tenant_activo) {
+        return {
+          success: false,
+          error: 'Esta botica se encuentra suspendida. Contacte al soporte de BotiGest.',
+        };
+      }
     }
 
     if (!profile.activo) {
@@ -165,6 +192,7 @@ export async function authenticateWithDniAndPin(
       dni: profile.dni,
       cqfp: profile.cqfp,
       rol: profile.rol,
+      isSuperAdmin: Boolean(profile.es_superadmin),
       exp: Date.now() + 1000 * 60 * 60 * 24 * 7, // 7 días de sesión
     };
 

@@ -46,13 +46,6 @@ export async function loginAction(prevState: any, formData?: FormData) {
 }
 
 /**
- * Server Action: Acceso directo 1-clic para botones demo
- */
-export async function loginDirectAction(formData: FormData): Promise<void> {
-  await loginAction(null, formData);
-}
-
-/**
  * Server Action: Cerrar Sesión Farmacéutica
  */
 export async function logoutAction() {

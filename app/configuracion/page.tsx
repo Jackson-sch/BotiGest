@@ -1,9 +1,11 @@
 import * as React from 'react';
 import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { obtenerConfiguracionBotica, ConfiguracionForm } from '@/features/configuracion';
 import { ComprasSkeleton } from '@/components/shared/module-skeletons';
 
 async function ConfiguracionContent() {
+  await connection();
   const { configuracion, farmaceuticos } = await obtenerConfiguracionBotica();
 
   if (!configuracion) {

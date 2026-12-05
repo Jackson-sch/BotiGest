@@ -15,8 +15,10 @@ import {
   ChevronDown,
   Clock,
   Sparkles,
+  Percent,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -32,17 +34,21 @@ import { formatMoney } from '@/lib/utils';
 import { usePosStore, type CartItem } from '@/stores/use-pos-store';
 import { PosHeldCartsModal } from './pos-held-carts-modal';
 import { toast } from 'sonner';
+import { useAuth } from '@/components/providers/auth-provider';
 import type { TipoComprobante } from '@/types/database';
 
 interface PosCartProps {
   hasActiveTurn?: boolean;
+  maxDescuentoCajeroPct?: number;
 }
 
-export function PosCart({ hasActiveTurn = true }: PosCartProps) {
+export function PosCart({ hasActiveTurn = true, maxDescuentoCajeroPct = 10 }: PosCartProps) {
+  const { user } = useAuth();
   const {
     items,
     updateQuantity,
     updatePresentacion,
+    applyGlobalDiscountPct,
     removeItem,
     clearCart,
     tipo_comprobante,
@@ -64,11 +70,33 @@ export function PosCart({ hasActiveTurn = true }: PosCartProps) {
   } = usePosStore();
 
   const [mounted, setMounted] = React.useState(false);
+  const [discountPct, setDiscountPct] = React.useState<number>(0);
+
+  const isSupervisor = Boolean(
+    mounted && user && ['administrador', 'propietario', 'director_tecnico'].includes(user.rol)
+  );
+  const effectiveMaxPct = isSupervisor ? 50 : Math.max(0, Math.min(50, maxDescuentoCajeroPct));
 
   React.useEffect(() => {
     setMounted(true);
     initHeldCarts();
   }, [initHeldCarts]);
+
+  React.useEffect(() => {
+    if (items.length === 0) {
+      setDiscountPct(0);
+    }
+  }, [items.length]);
+
+  const handleApplyDiscountPct = (rawPct: number) => {
+    const clean = Number.isNaN(rawPct) ? 0 : Math.max(0, rawPct);
+    if (clean > effectiveMaxPct) {
+      toast.warning(`Límite máximo autorizado para tu rol: ${effectiveMaxPct}%`);
+    }
+    const clamped = Math.min(clean, effectiveMaxPct);
+    setDiscountPct(clamped);
+    applyGlobalDiscountPct(clamped);
+  };
 
   const totales = getTotales();
 
@@ -448,6 +476,53 @@ export function PosCart({ hasActiveTurn = true }: PosCartProps) {
 
       {/* Resumen de Totales y Cobro */}
       <div className="pt-3 border-t border-border space-y-3">
+        {items.length > 0 && effectiveMaxPct > 0 && (
+          <div className="p-2.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-border/70 space-y-2">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-semibold text-foreground flex items-center gap-1.5">
+                <Percent className="h-3 w-3 text-[#0071e3] dark:text-[#2997ff]" />
+                <span>Descuento / Convenio</span>
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground">
+                Máx. {effectiveMaxPct}%
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {[0, 5, 10, ...(effectiveMaxPct >= 15 ? [15] : [])].map((pct) => (
+                <Button
+                  key={pct}
+                  type="button"
+                  size="sm"
+                  variant={discountPct === pct ? 'default' : 'outline'}
+                  onClick={() => handleApplyDiscountPct(pct)}
+                  className={`h-7 px-2 text-[11px] font-mono rounded-lg flex-1 ${
+                    discountPct === pct
+                      ? 'bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold'
+                      : 'border-border/70 text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {pct}%
+                </Button>
+              ))}
+              <div className="relative w-16 shrink-0">
+                <Input
+                  type="number"
+                  min={0}
+                  max={effectiveMaxPct}
+                  value={discountPct === 0 ? '' : discountPct}
+                  onChange={(e) => handleApplyDiscountPct(parseFloat(e.target.value) || 0)}
+                  placeholder="0%"
+                  className="h-7 px-2 pr-5 text-[11px] font-mono text-right rounded-lg"
+                />
+                <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-muted-foreground pointer-events-none">
+                  %
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="space-y-1.5 text-xs text-muted-foreground">
           <div className="flex justify-between">
             <span>Subtotal Gravado</span>
@@ -463,6 +538,12 @@ export function PosCart({ hasActiveTurn = true }: PosCartProps) {
             <span>IGV (18%)</span>
             <span className="font-mono text-foreground">{formatMoney(totales.igv)}</span>
           </div>
+          {totales.descuentoTotal > 0 && (
+            <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+              <span>Descuento aplicado ({discountPct}%)</span>
+              <span className="font-mono">-{formatMoney(totales.descuentoTotal)}</span>
+            </div>
+          )}
           <div className="flex justify-between pt-1 border-t border-border font-semibold text-sm text-foreground">
             <span>Total a Pagar</span>
             <span className="font-mono text-lg font-bold text-[#0071e3] dark:text-[#2997ff]">

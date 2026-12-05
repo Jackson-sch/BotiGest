@@ -18,6 +18,7 @@ export interface UserSession {
   dni: string;
   cqfp: string | null;
   rol: UserRole;
+  isSuperAdmin?: boolean;
   exp: number;
 }
 

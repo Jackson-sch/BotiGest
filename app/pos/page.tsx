@@ -16,6 +16,7 @@ import { PosSkeleton } from '@/components/shared/module-skeletons';
 
 import { getSessionUser } from '@/lib/auth';
 import { obtenerSucursalActivaId, obtenerSucursalActiva } from '@/lib/sucursales';
+import { queryOne } from '@/lib/db';
 import { AlertTriangle, Building2 } from 'lucide-react';
 
 async function PosContent() {
@@ -23,10 +24,15 @@ async function PosContent() {
   const activeSucursalId = await obtenerSucursalActivaId();
   const activeSucursal = await obtenerSucursalActiva();
 
-  const [productos, turno] = await Promise.all([
+  const [productos, turno, tenantCfg] = await Promise.all([
     obtenerProductosPos(activeSucursalId),
     obtenerTurnoActivo(user?.id, activeSucursalId),
+    queryOne<{ max_desc: string | number | null }>(
+      `SELECT (configuracion->>'max_descuento_cajero_pct')::numeric as max_desc FROM public.tenants WHERE activo = true LIMIT 1`
+    ).catch(() => null),
   ]);
+
+  const maxDescuentoPct = Number(tenantCfg?.max_desc ?? 10);
 
   const cajeroNombre = user ? `${user.nombres} ${user.apellidos}` : (turno?.cajero_nombre || 'Cajero');
   const turnoEstado = turno ? 'Turno Abierto' : 'Sin Turno Abierto';
@@ -113,7 +119,7 @@ async function PosContent() {
 
         {/* Carrito de Compra y Cobro */}
         <aside className="w-full lg:w-96 shrink-0 h-full flex flex-col min-h-0">
-          <PosCart hasActiveTurn={Boolean(turno)} />
+          <PosCart hasActiveTurn={Boolean(turno)} maxDescuentoCajeroPct={maxDescuentoPct} />
         </aside>
       </main>
 

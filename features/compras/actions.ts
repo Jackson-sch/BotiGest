@@ -49,11 +49,14 @@ export async function registrarCompraAction(input: RegistrarCompraInput): Promis
   try {
     await client.query('BEGIN');
 
-    // 1. Obtener tenant y sucursal predeterminada si no fue especificada
-    const tenantRes = await client.query(
-      `select id from public.tenants where activo = true limit 1`
-    );
-    const tenantId = tenantRes.rows[0]?.id;
+    // 1. Obtener tenant desde la sesión y sucursal predeterminada si no fue especificada
+    let tenantId = user.tenantId;
+    if (!tenantId) {
+      const tenantRes = await client.query(
+        `select id from public.tenants where activo = true limit 1`
+      );
+      tenantId = tenantRes.rows[0]?.id;
+    }
 
     let sucursalId = validation.data.sucursal_id;
     if (!sucursalId) {

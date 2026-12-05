@@ -3,6 +3,7 @@ import type {
   OppfItem,
   BalanceTrimestralItem,
   SireVentaItem,
+  SireCompraItem,
   MetricasGerenciales,
 } from './types';
 
@@ -131,6 +132,49 @@ export async function getSireVentas(): Promise<SireVentaItem[]> {
     }));
   } catch (err) {
     console.error('Error en getSireVentas:', err);
+    return [];
+  }
+}
+
+export async function getSireCompras(): Promise<SireCompraItem[]> {
+  try {
+    const rows = await query<any>(`
+      select
+        c.id,
+        c.fecha_emision,
+        to_char(c.fecha_emision, 'YYYY-MM-DD') as fecha_emision_iso,
+        c.tipo_documento,
+        c.serie_numero,
+        p.ruc as proveedor_ruc,
+        p.razon_social as proveedor_nombre,
+        c.moneda,
+        c.subtotal::float as subtotal,
+        c.igv::float as igv,
+        c.total::float as total,
+        c.estado
+      from public.compras c
+      join public.proveedores p on p.id = c.proveedor_id
+      where c.estado = 'recibida'
+      order by c.fecha_emision desc
+      limit 100
+    `);
+
+    return rows.map((r) => ({
+      id: r.id,
+      fecha_emision: new Date(r.fecha_emision).toLocaleDateString('es-PE'),
+      fecha_emision_iso: r.fecha_emision_iso,
+      tipo_documento: r.tipo_documento,
+      serie_numero: r.serie_numero,
+      proveedor_ruc: r.proveedor_ruc,
+      proveedor_nombre: r.proveedor_nombre,
+      moneda: r.moneda || 'PEN',
+      subtotal: r.subtotal,
+      igv: r.igv,
+      total: r.total,
+      estado: r.estado,
+    }));
+  } catch (err) {
+    console.error('Error en getSireCompras:', err);
     return [];
   }
 }

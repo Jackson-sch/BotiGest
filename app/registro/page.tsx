@@ -1,0 +1,33 @@
+import type { Metadata } from 'next';
+import { BotiGestLogo } from '@/components/ui/botigest-logo';
+import { RegistroForm } from './registro-form';
+import { ShieldCheck } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Registrar Botica · BotiGest',
+  description: 'Solicitud de alta para nuevas boticas y farmacias en BotiGest',
+};
+
+export default function RegistroPage() {
+  return (
+    <div className="relative min-h-screen w-full bg-[#000000] text-[#f5f5f7] flex flex-col justify-between overflow-x-hidden selection:bg-[#0071e3]/30 selection:text-white">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(0,113,227,0.12),transparent_75%)] pointer-events-none" />
+
+      <header className="relative z-10 w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+        <BotiGestLogo size="md" showTagline={true} />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] text-[#a1a1a6] backdrop-blur-xl">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#30d158]" />
+          <span>Alta Verificada SaaS</span>
+        </div>
+      </header>
+
+      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex-1 flex items-center">
+        <RegistroForm />
+      </main>
+
+      <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-5 text-center text-[11px] text-[#86868b] border-t border-white/[0.06]">
+        © 2026 BotiGest · Plataforma Farmacéutica Integral DIGEMID & SUNAT
+      </footer>
+    </div>
+  );
+}

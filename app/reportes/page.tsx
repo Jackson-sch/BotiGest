@@ -6,6 +6,7 @@ import {
   getDatosOppfDigemid,
   getBalanceTrimestralControlados,
   getSireVentas,
+  getSireCompras,
   getMetricasGerenciales,
   ReportesTabs,
 } from '@/features/reportes';
@@ -13,10 +14,11 @@ import { connection } from 'next/server';
 
 async function ReportesContent() {
   await connection();
-  const [oppfItems, balanceControlados, sireVentas, metricas] = await Promise.all([
+  const [oppfItems, balanceControlados, sireVentas, sireCompras, metricas] = await Promise.all([
     getDatosOppfDigemid(),
     getBalanceTrimestralControlados(),
     getSireVentas(),
+    getSireCompras(),
     getMetricasGerenciales(),
   ]);
 
@@ -25,6 +27,7 @@ async function ReportesContent() {
       oppfItems={oppfItems}
       balanceControlados={balanceControlados}
       sireVentas={sireVentas}
+      sireCompras={sireCompras}
       metricas={metricas}
     />
   );
