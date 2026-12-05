@@ -34,13 +34,18 @@ import type { PlanSaasItem } from '@/features/superadmin/types';
 
 interface RegistroFormProps {
   planes?: PlanSaasItem[];
+  initialPlan?: string;
 }
 
-export function RegistroForm({ planes = [] }: RegistroFormProps) {
+export function RegistroForm({ planes = [], initialPlan }: RegistroFormProps) {
   const defaultPlan = React.useMemo(() => {
+    if (initialPlan) {
+      const requested = planes.find((p) => p.codigo === initialPlan);
+      if (requested) return requested.codigo;
+    }
     const hasPro = planes.find((p) => p.codigo === 'pro');
     return hasPro ? hasPro.codigo : planes[0]?.codigo || 'pro';
-  }, [planes]);
+  }, [planes, initialPlan]);
 
   const [ruc, setRuc] = React.useState('');
   const [razonSocial, setRazonSocial] = React.useState('');

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'BotiGest · Sistema Farmacéutico Inteligente',
     short_name: 'BotiGest',
     description: 'Gestión integral para farmacias y boticas: POS, kardex FEFO, recetas y facturación SUNAT',
-    start_url: '/',
+    start_url: '/dashboard',
     scope: '/',
     display: 'standalone',
     orientation: 'any',

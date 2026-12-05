@@ -349,7 +349,7 @@ export async function recibirCompraAction(input: RecibirCompraInput): Promise<Co
     revalidatePath('/inventario');
     revalidatePath('/pos');
     revalidatePath('/controlados');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return { success: true, compraId: validation.data.compra_id };
   } catch (err: any) {
@@ -558,7 +558,7 @@ export async function anularCompraAction(input: AnularCompraInput): Promise<Comp
       revalidatePath('/inventario');
       revalidatePath('/pos');
       revalidatePath('/controlados');
-      revalidatePath('/');
+      revalidatePath('/dashboard');
 
       return { success: true, compraId: compra.id };
     }

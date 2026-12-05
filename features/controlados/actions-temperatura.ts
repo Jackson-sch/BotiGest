@@ -75,7 +75,7 @@ export async function guardarRegistroTemperaturaAction(input: GuardarRegistroTem
     ]);
 
     revalidatePath('/controlados');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
     return { success: true, conformidad };
   } catch (error: any) {
     console.error('Error al guardar registro BPA:', error);

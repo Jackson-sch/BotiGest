@@ -26,7 +26,7 @@ interface MobileNavItem {
 }
 
 const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-  { label: 'Inicio', href: '/', icon: Home },
+  { label: 'Inicio', href: '/dashboard', icon: Home },
   { label: 'POS', href: '/pos', icon: ShoppingCart, highlight: true },
   { label: 'Ventas', href: '/ventas', icon: Receipt },
   { label: 'Lotes', href: '/inventario', icon: Boxes },
@@ -50,6 +50,7 @@ export function MobileBottomNav() {
   }, []);
 
   if (
+    pathname === '/' ||
     pathname === '/pos' ||
     pathname === '/login' ||
     pathname === '/registro' ||
@@ -74,8 +75,8 @@ export function MobileBottomNav() {
         {visibleItems.map((item) => {
           const Icon = item.icon;
           const isActive =
-            item.href === '/'
-              ? pathname === '/'
+            item.href === '/dashboard'
+              ? pathname === '/dashboard'
               : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (

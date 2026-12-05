@@ -415,7 +415,7 @@ export async function actualizarPerfilQFAction(
       maxAge: 60 * 60 * 24 * 7,
     });
 
-    revalidatePath('/');
+    revalidatePath('/dashboard');
     revalidatePath('/usuarios');
     revalidatePath('/controlados');
     revalidatePath('/perfil');

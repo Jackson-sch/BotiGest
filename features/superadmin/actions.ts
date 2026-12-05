@@ -276,6 +276,7 @@ export async function guardarPlanSaasAction(
     revalidatePath('/superadmin');
     revalidatePath('/superadmin/planes');
     revalidatePath('/registro');
+    revalidatePath('/');
     return { success: true, message: `Plan "${d.nombre}" actualizado correctamente.` };
   } catch (err: any) {
     return { success: false, error: err.message || 'Error al guardar el plan.' };
@@ -341,6 +342,7 @@ export async function crearPlanSaasAction(
     revalidatePath('/superadmin');
     revalidatePath('/superadmin/planes');
     revalidatePath('/registro');
+    revalidatePath('/');
     return { success: true, message: `Plan "${d.nombre}" creado correctamente.` };
   } catch (err: any) {
     return { success: false, error: err.message || 'Error al crear el plan.' };

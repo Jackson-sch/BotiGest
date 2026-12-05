@@ -106,7 +106,7 @@ export async function actualizarConfiguracionBoticaAction(
     revalidatePath('/pos');
     revalidatePath('/inventario');
     revalidatePath('/reportes');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return {
       success: true,

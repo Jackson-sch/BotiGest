@@ -156,7 +156,7 @@ export async function anularVentaAction(input: AnularVentaInput): Promise<Anulac
     revalidatePath('/ventas');
     revalidatePath('/inventario');
     revalidatePath('/pos');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return { success: true };
   } catch (err: any) {

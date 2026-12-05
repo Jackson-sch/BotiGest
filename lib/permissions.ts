@@ -38,7 +38,7 @@ export const AUTH_SECRET = (() => {
  * Matriz de Permisos por Ruta y Rol Farmacéutico
  */
 export const ROUTE_PERMISSIONS: Record<string, { roles: UserRole[]; label: string; motivo?: string }> = {
-  '/': {
+  '/dashboard': {
     roles: ['propietario', 'administrador', 'director_tecnico', 'cajero', 'almacenero', 'contador'],
     label: 'Panel de Control',
   },
@@ -111,6 +111,8 @@ export function isRouteAllowed(
   role?: UserRole,
   isSuperAdmin?: boolean
 ): boolean {
+  if (pathname === '/') return true;
+
   if (isSuperAdmin) {
     return (
       pathname === '/superadmin' ||
@@ -143,7 +145,7 @@ export function getDefaultRouteForRole(role?: UserRole, isSuperAdmin?: boolean):
   if (isSuperAdmin) return '/superadmin';
   if (role === 'cajero') return '/pos';
   if (role === 'almacenero') return '/inventario';
-  return '/';
+  return '/dashboard';
 }
 
 // ───────────── CRIPTOGRAFÍA PURA (Web Crypto API para Node y Proxy) ─────────────

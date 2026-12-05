@@ -30,7 +30,7 @@ interface AppShellProps {
 }
 
 const ROUTE_INFO: Record<string, { title: string; category: string }> = {
-  '/': { title: 'Panel de Control', category: 'Operaciones' },
+  '/dashboard': { title: 'Panel de Control', category: 'Operaciones' },
   '/pos': { title: 'Punto de Venta POS', category: 'Operaciones' },
   '/caja': { title: 'Caja & Turnos', category: 'Operaciones' },
   '/caja/arqueo': { title: 'Arqueo Ciego & Cierre', category: 'Caja & Turnos' },
@@ -70,7 +70,13 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
 
   // Listener Global de Atajos de Teclado (F4, F8, F9, F7, F1, Ctrl+K)
   React.useEffect(() => {
-    if (isSuperAdmin || pathname === '/login' || pathname === '/registro' || pathname === '/offline') return;
+    if (
+      isSuperAdmin ||
+      pathname === '/' ||
+      pathname === '/login' ||
+      pathname === '/registro' ||
+      pathname === '/offline'
+    ) return;
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       // F4: Acceso directo al Punto de Venta desde cualquier módulo
@@ -128,7 +134,11 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [pathname, router, canAccess, isSuperAdmin]);
 
-  // En las pantallas públicas de autenticación o sin conexión, no mostrar la barra lateral ni la cabecera
+  // En la Landing Page y pantallas públicas de autenticación/offline, no mostrar sidebar ni cabecera de la app
+  if (pathname === '/') {
+    return <>{children}</>;
+  }
+
   if (pathname === '/login' || pathname === '/registro' || pathname === '/offline') {
     return <main className="min-h-screen bg-sidebar flex flex-col justify-center">{children}</main>;
   }
@@ -156,7 +166,7 @@ function AppShellContent({ children }: { children: React.ReactNode }) {
               <BreadcrumbList className="min-w-0 flex-nowrap">
                 <BreadcrumbItem className="hidden sm:block shrink-0">
                   <BreadcrumbLink
-                    href={isSuperAdmin ? '/superadmin' : '/'}
+                    href={isSuperAdmin ? '/superadmin' : '/dashboard'}
                     className="text-xs text-muted-foreground hover:text-foreground font-medium"
                   >
                     {currentRoute.category}

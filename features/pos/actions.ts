@@ -495,7 +495,7 @@ export async function registrarVentaAction(input: RegistrarVentaInput): Promise<
     revalidatePath('/ventas');
     revalidatePath('/inventario');
     revalidatePath('/controlados');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return {
       success: true,

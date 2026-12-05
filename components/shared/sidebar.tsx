@@ -86,7 +86,7 @@ export function Sidebar({
       <div className="p-3.5 border-b border-border/40">
         <div className="flex items-center justify-between gap-2">
           <Link
-            href="/"
+            href="/dashboard"
             onClick={onCloseMobile}
             className="flex items-center gap-2.5 group overflow-hidden"
           >

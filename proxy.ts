@@ -36,6 +36,20 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // La Landing Page pública en '/' es accesible con o sin sesión
+  if (pathname === '/') {
+    const rawToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
+    if (rawToken) {
+      const valid = await verifySession(rawToken);
+      if (!valid) {
+        const response = NextResponse.next();
+        response.cookies.delete(AUTH_COOKIE_NAME);
+        return response;
+      }
+    }
+    return NextResponse.next();
+  }
+
   const sessionToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
   const isPublicAuthPage = pathname === '/login' || pathname === '/registro';
@@ -68,7 +82,7 @@ export async function proxy(request: NextRequest) {
 
   // Si el usuario ya está autenticado e intenta ir a /login o /registro, redirigir a su panel correspondiente
   if (isPublicAuthPage) {
-    const homeUrl = getRedirectUrl(user.isSuperAdmin ? '/superadmin' : '/', request);
+    const homeUrl = getRedirectUrl(user.isSuperAdmin ? '/superadmin' : '/dashboard', request);
     return NextResponse.redirect(homeUrl);
   }
 

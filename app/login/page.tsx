@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import {
   ShieldCheck,
   ThermometerSnowflake,
@@ -26,7 +27,9 @@ export default function LoginPage() {
 
       {/* ── Barra Superior Ambiental Estilo Apple ── */}
       <header className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-2">
-        <BotiGestLogo size="md" showTagline={true} />
+        <Link href="/" className="hover:opacity-90 transition-opacity">
+          <BotiGestLogo size="md" showTagline={true} />
+        </Link>
 
         {/* Badges de Estado Regulatorio Oficial */}
         <div className="flex items-center gap-2.5">

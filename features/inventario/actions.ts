@@ -221,7 +221,7 @@ export async function lanzarOfertaLoteAction(
 
     revalidatePath('/inventario');
     revalidatePath('/pos');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return { success: true, nuevoPrecio };
   } catch (err: any) {
@@ -346,7 +346,7 @@ export async function devolverLoteAction(
     revalidatePath('/inventario');
     revalidatePath('/pos');
     revalidatePath('/controlados');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return { success: true };
   } catch (err: any) {
@@ -484,7 +484,7 @@ export async function darDeBajaLoteAction(input: {
     revalidatePath('/inventario');
     revalidatePath('/pos');
     revalidatePath('/controlados');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return { success: true };
   } catch (err: any) {

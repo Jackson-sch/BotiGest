@@ -623,7 +623,7 @@ export function PerfilQfView({ initialUser }: PerfilQfViewProps) {
               asChild
               className="rounded-xl text-xs"
             >
-              <Link href="/">Volver al Panel</Link>
+              <Link href={isSuperAdmin ? '/superadmin' : '/dashboard'}>Volver al Panel</Link>
             </Button>
             <Button
               type="submit"

@@ -85,7 +85,7 @@ export async function abrirTurnoAction(input: AbrirTurnoInput): Promise<CajaActi
     revalidatePath('/caja');
     revalidatePath('/caja', 'page');
     revalidatePath('/pos');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
     return { success: true, turnoId: res?.id };
   } catch (error: any) {
     console.error('Error al abrir turno:', error);
@@ -338,7 +338,7 @@ export async function cerrarTurnoAction(input: CerrarTurnoInput): Promise<CajaAc
     revalidatePath('/caja/arqueo');
     revalidatePath('/caja/arqueo', 'page');
     revalidatePath('/pos');
-    revalidatePath('/');
+    revalidatePath('/dashboard');
 
     return {
       success: true,

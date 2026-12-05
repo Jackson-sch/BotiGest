@@ -18,7 +18,7 @@ export default async function SinAccesoPage({
   const user = await getCurrentUser();
 
   const routeInfo = ruta ? ROUTE_PERMISSIONS[ruta] : null;
-  const defaultRoute = getDefaultRouteForRole(user?.rol);
+  const defaultRoute = getDefaultRouteForRole(user?.rol, user?.isSuperAdmin);
 
   const roleLabels: Record<string, string> = {
     propietario: 'Propietario de Botica',
@@ -85,7 +85,7 @@ export default async function SinAccesoPage({
           <Button asChild variant="outline" className="w-full sm:w-auto h-9 rounded-xl text-xs gap-1.5 border-sidebar-border hover:bg-sidebar">
             <Link href="/">
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Volver al Inicio</span>
+              <span>Ir a la página principal</span>
             </Link>
           </Button>
         </div>

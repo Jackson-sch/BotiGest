@@ -42,7 +42,7 @@ export async function loginAction(prevState: any, formData?: FormData) {
     maxAge: 60 * 60 * 24 * 7, // 7 días de validez
   });
 
-  redirect(result.user.isSuperAdmin ? '/superadmin' : '/');
+  redirect(result.user.isSuperAdmin ? '/superadmin' : '/dashboard');
 }
 
 /**

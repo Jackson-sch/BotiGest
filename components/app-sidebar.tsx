@@ -85,7 +85,7 @@ const boticaData = {
       items: [
         {
           title: "Panel de Control",
-          url: "/",
+          url: "/dashboard",
           icon: Store,
         },
         {
